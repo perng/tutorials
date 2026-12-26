@@ -1,0 +1,370 @@
+\startpart{I \quad Groups and permutations}
+\lesson{What is a group?}
+
+Cut an equilateral triangle from paper. Write $1,2,3$ at its corners
+in counterclockwise order. Trace its outline on a table. A
+\term{symmetry} is a rigid motion that fits the triangle back into the
+outline. You may turn the paper over.
+
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \offset/\u/\v/\w/\caption in
+ {0/1/2/3/{Start},4.9/3/1/2/{Rotate by $120^\circ$},9.8/1/3/2/{Reflect across the altitude}}{
+ \begin{scope}[xshift=\offset cm]
+   \draw[fill=Wash,draw=Teal,thick] (90:1.15)--(210:1.15)--(330:1.15)--cycle;
+   \ifdim\offset pt>9pt
+    \draw[dashed,Rust,thick] (0,1.48)--(0,-.92);
+   \else
+    \ifdim\offset pt>1pt\draw[arrow,Rust] (110:1.39) arc(110:192:1.39);\fi
+   \fi
+   \foreach \ang/\lab in {90/\u,210/\v,330/\w}{
+     \ifnum\lab=1\node[point,fill=Teal,text=white] at (\ang:1.15) {$\lab$};
+     \else\node[point,fill=white] at (\ang:1.15) {$\lab$};\fi}
+   \node[note] at (0,-1.33) {\caption};
+ \end{scope}}
+\end{tikzpicture}
+\end{diagram}
+Where can corner $1$ go? There are three choices. Corner $2$ has two
+places left, and then corner $3$ has only one. All $3\cdot2=6$ placements
+are possible. There are three rotations, including the motion that does
+nothing, and three reflections.
+
+\subhead{The rules behind the moves}
+Write $gh$ for the move that does $h$ first and then $g$, just as
+$(g\circ h)(x)=g(h(x))$. A \term{group} consists of a set $G$ and
+a multiplication with four properties. For all $g,h,k\in G$,
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+\Th{Property}&\Th{Rule}&\Th{Meaning for the triangle}\\
+\midrule
+Closure & $gh\in G$ & Two moves give a legal move.\\[3pt]
+Associativity & $(gh)k=g(hk)$ & Grouping the moves changes nothing.\\[3pt]
+Identity & $eg=ge=g$ & One move $e$ does nothing.\\[3pt]
+Inverses & $gg^{-1}=g^{-1}g=e$ & Every move can be undone.\\
+\bottomrule
+\end{tabularx}
+\subhead{Does order matter?}
+Associativity follows from composition. Either way of grouping three
+moves sends $x$ to $g(h(k(x)))$. What if we change the \emph{order}
+of two moves instead?
+
+Let $r$ be the rotation shown above and $s$ the reflection. Track corner
+$1$ by its original position. Under $rs$ it goes to position $2$.
+Under $sr$ it goes to position $3$. Thus $rs\ne sr$.
+
+A group in which $gh=hg$ for every pair is \term{abelian}. The
+triangle group is nonabelian. The integers under addition are abelian,
+with identity $0$ and inverse $-n$ for each $n$.
+
+\tryit{For the triangle, what are $r^3$, $s^2$, and $r^{-1}$? Do the
+positive integers under addition form a group?}
+
+\lesson{How to calculate with permutations}
+
+A \term{permutation} of a set is a bijection from the set to itself.
+Composition makes the permutations of $\{1,\ldots,n\}$ into the
+\term{symmetric group} $S_n$. Counting images as we did for the
+triangle gives $|S_n|=n!$. The size $|G|$ is the \term{order} of a
+finite group.
+
+\subhead{Cycle notation}
+The cycle $(1\,2\,3)$ sends $1$ to $2$, $2$ to $3$, and $3$ back to
+$1$. Labels outside the cycle stay put. A cycle of length two is a
+\term{transposition}, or swap. Our triangle moves are
+$r=(1\,2\,3)$ and $s=(2\,3)$. Follow each input down the table.
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\Th{Input $i$} & $1$ & $2$ & $3$\\
+\midrule
+After $s$ & $1$ & $3$ & $2$\\
+After $r$ acts on that result & $2$ & $1$ & $3$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+So $rs=(1\,2)$, whereas $sr=(1\,3)$. Every element of $S_3$ occurs
+as a triangle symmetry. The multiplication also agrees, so we can
+identify the two groups.
+
+\subhead{Two calculations we will reuse}
+Follow a label until it returns to its starting place, then do the same
+for any unused label. This decomposes a permutation into disjoint cycles.
+Every cycle in turn is a product of swaps. For example,
+\[
+ (1\,2\,3\,4)=(1\,4)(1\,3)(1\,2).
+\]
+The same recipe works for any length. Thus swaps \term{generate}
+$S_n$, meaning their products give every element.
+
+What does $\sigma(a\,b)\sigma^{-1}$ do? It takes $\sigma(a)$ back to
+$a$, swaps $a$ with $b$, then sends $b$ to $\sigma(b)$. Repeating
+the check for the other labels gives the \term{conjugation rule}
+\[
+ \sigma(a\,b)\sigma^{-1}=(\sigma(a)\,\sigma(b)).
+\]
+\aside{Change the labels}{Conjugating a cycle replaces each label by
+its image under $\sigma$. For example, $(1\,2\,3)(1\,2)(1\,2\,3)^{-1}
+=(2\,3)$. We will use this to turn one swap of roots into many.}
+
+\tryit{Compute $(1\,2\,3)(3\,4)$ by following all four labels.
+Next, conjugate the swap $(1\,4)$ by $(1\,2\,3)$.}
+
+\lesson{Orbits, stabilizers, and counting}
+
+Let $G$ be a group of permutations of a set $X$. A \term{subgroup}
+$H\le G$ is a subset containing the identity and closed under products
+and inverses. For instance, the rotations $\{e,r,r^2\}$ form a
+subgroup of the six symmetries of the triangle.
+
+\subhead{Two questions about a point}
+Where can $x\in X$ go? Which moves keep it still? The answers are its
+\term{orbit} and its \term{stabilizer}.
+\[
+ Gx=\{g(x):g\in G\},\qquad G_x=\{g\in G:g(x)=x\}.
+\]
+The orbit consists of points in $X$. The stabilizer is a subgroup of
+$G$. If every point can reach every other, the action is
+\term{transitive}. Rotations alone act transitively on the triangle.
+
+\subhead{Count by destination}
+In $S_3$, exactly two moves take $1$ to each possible destination.
+They are grouped below, with $H=G_1=\{e,(2\,3)\}$.
+\begin{diagram}
+\begin{tikzpicture}
+\foreach \x/\dest/\first/\second/\coset in
+ {0/1/{e}/{(2\,3)}/{H},4.4/2/{(1\,2)}/{(1\,2\,3)}/{rH},8.8/3/{(1\,3)}/{(1\,3\,2)}/{r^2H}}{
+ \begin{scope}[xshift=\x cm]
+  \node[note] at (0,1.03) {$1\longmapsto\dest$};
+  \filldraw[fill=Wash,draw=Hair] (-1.76,-.32) rectangle (1.76,.64);
+  \node at (0,.16) {$\first\quad\second$};
+  \node[Teal] at (0,-.76) {$\coset$};
+ \end{scope}}
+\end{tikzpicture}
+\end{diagram}
+For any subgroup $H$, a \term{left coset} $gH$ is the set of all
+$gh$ with $h\in H$. It has $|H|$ elements because multiplication by
+$g$ can be undone. Two cosets that meet are identical. Indeed, if
+$gh=g'h'$, then $g'=gh(h')^{-1}$ and $g'H=gH$.
+
+Thus cosets partition a finite $G$ into equal parts. This proves
+\term{Lagrange's theorem}, $|H|$ divides $|G|$. For $H=G_x$, two
+moves have the same destination precisely when $g^{-1}g'$ fixes $x$.
+So each destination gives one coset, proving
+\[
+ |G|=|Gx|\cdot |G_x|\qquad\text{(orbit--stabilizer).}
+\]
+
+\subhead{How long before a move repeats?}
+For $g$ in a finite group, its powers must repeat. Cancelling gives
+$g^k=e$ for some $k>0$. The least such $k$ is the \term{order of $g$}.
+The powers $e,g,\ldots,g^{k-1}$ form a subgroup of size $k$, called
+the \term{cyclic subgroup} generated by $g$. Thus $k$ divides $|G|$,
+so $g^{|G|}=e$. We will use this in \lessonlink{16}.
+
+\tryit{A square has eight symmetries. How many fix the top-left
+corner? How many send it to the opposite corner?}
+
+\lesson{What can a map forget?}
+
+Imagine reporting only whether a triangle move flips the paper over.
+A rotation gets $+1$ and a reflection gets $-1$. Two flips restore the original orientation.
+The sign of a product is the product of the signs.
+
+\subhead{Homomorphisms and kernels}
+A map $\phi:G\to K$ of groups is a \term{homomorphism} if
+$\phi(gh)=\phi(g)\phi(h)$. It sends identities to identities and
+inverses to inverses. Its \term{kernel} consists of the moves that look
+like doing nothing in $K$.
+\[
+ N=\ker\phi=\{g\in G:\phi(g)=e_K\}.
+\]
+For our report, the kernel is the rotation subgroup. Every kernel is
+\term{normal}, written $N\trianglelefteq G$. This means $gNg^{-1}=N$
+for all $g$. Indeed $\phi(gng^{-1})=\phi(g)e_K\phi(g)^{-1}=e_K$
+for $n\in N$, and conjugating back gives the reverse inclusion.
+
+If two elements have the same report, $g^{-1}g'\in N$. The cosets
+of $N$ therefore record the different reports. For any normal $N$,
+the cosets form the \term{quotient group} $G/N$ with multiplication
+$(gN)(hN)=ghN$. Normality lets us move a factor $n\in N$ past $h$
+by writing $nh=h(h^{-1}nh)$, so the product is independent of our
+choices of representatives.
+
+\subhead{A sign for every permutation}
+Write a permutation as a product of swaps. Call it \emph{even} if
+the number of swaps is even, and \emph{odd} otherwise. How do we know
+that a different expression would give the same answer?
+
+Take distinct numbers $u_1,\ldots,u_n$ and form the product of all
+differences $\Delta=\prod_{i<j}(u_i-u_j)$. Swapping two adjacent
+entries reverses the sign of one factor and only reorders the others.
+Swapping entries $d$ positions apart takes $d$ adjacent swaps going
+out and $d-1$ coming back, so it too changes the sign.
+
+The final sign change depends only on the resulting list. This gives a
+homomorphism $\sgn:S_n\to\{+1,-1\}$, whose kernel is the
+\term{alternating group} $A_n$. For $n\ge2$ exactly half the permutations
+are even, since multiplying by one fixed swap pairs the two kinds.
+
+\tryit{What is the sign of a $k$-cycle? How many elements of $S_5$
+are even?}
+
+\lesson{Measuring the failure to commute}
+
+The three complex cube roots of a nonzero number differ by rotations
+through multiples of $120^\circ$. Those rotations commute. We will
+see in Lesson~13 why each radical gives a similar test. To prepare,
+we need a way to measure what survives when we require moves to commute.
+
+For $g,h\in G$, define the \term{commutator}
+\[
+  [g,h]=ghg^{-1}h^{-1}=gh(hg)^{-1}.
+\]
+It is the identity exactly when $gh=hg$. The \term{derived subgroup}
+$G'$ is generated by all these commutators. We include their products
+and inverses, so the result really is a subgroup.
+
+\subhead{Repeat the test}
+Start with $\derived{G}{0}=G$ and put
+$\derived{G}{i+1}=(\derived{G}{i})'$. This descending chain is the
+\term{derived series}. A group is \term{solvable} if the series reaches
+the trivial group $\{e\}$ in finitely many steps.
+
+Every abelian group is solvable in one step. The triangle group is
+nonabelian, but it is still solvable. Since signs commute, each
+commutator has sign $+1$, so $S_3'\le A_3$. Conversely,
+\[
+ [(1\,2),(2\,3)]=\big((1\,2)(2\,3)\big)^2=(1\,3\,2).
+\]
+This cycle and its powers give all of $A_3$. Rotations commute, so
+the next derived subgroup is trivial.
+\[
+ \underbrace{S_3}_{6\text{ moves}}\ \supset\
+ \underbrace{A_3}_{3\text{ rotations}}\ \supset\
+ \underbrace{\{e\}}_{1\text{ move}}.
+\]
+
+\subhead{Three facts that save work}
+\term{Subgroups inherit solvability.} If $H\le G$, then $H'\le G'$.
+Repeat to get $\derived{H}{i}\le\derived{G}{i}$ for every $i$.
+
+\term{Maps preserve commutators.} For any homomorphism $\phi$,
+\[
+ \phi([g,h])=[\phi(g),\phi(h)],\qquad \phi(G')=\phi(G)'.
+\]
+The second equality follows because both sides are generated by the
+same elements. In particular, a map to an abelian group kills $G'$,
+and a homomorphic image of a solvable group is solvable.
+
+\term{Each stage is normal in $G$.} Conjugating by a fixed $g$
+is an invertible homomorphism of $G$ onto itself. The equality above,
+applied repeatedly, shows that it carries each stage onto itself.
+
+\tryit{Why is $G/G'$ abelian? If $N$ is normal and $G/N$ is abelian,
+what must be true of $G'$?}
+
+\lesson{Three ways to pair four labels}
+
+We could list all $24$ permutations of four objects and compute hundreds
+of commutators. Instead, watch how a permutation moves three particular
+objects. They are the three ways to divide four labels into two pairs.
+
+\begin{diagram}
+\begin{tikzpicture}
+\foreach \off/\name/\a/\b/\c/\d in
+ {0/P/1/2/3/4,4.55/Q/1/3/2/4,9.1/R/1/4/2/3}{
+ \begin{scope}[xshift=\off cm]
+  \foreach \i/\x/\y in {1/-1/.77,2/1/.77,3/1/-.77,4/-1/-.77}
+     \node[point,fill=white] (s\i) at (\x,\y) {$\i$};
+  \draw[Teal,line width=1.6pt] (s\a)--(s\b);
+  \draw[Rust,line width=1.6pt,preaction={draw=white,line width=4pt}] (s\c)--(s\d);
+  \node[note] at (0,-1.55) {$\name=\a\b\mid\c\d$};
+ \end{scope}}
+\end{tikzpicture}
+\end{diagram}
+Pairs are unordered, and the two colors just help the eye. The swap
+$(1\,2)$ fixes $P$ and exchanges $Q$ and $R$. Relabeling after
+relabeling is the same as applying the product. Thus we have a
+homomorphism $\phi:S_4\to S_3$, where $S_3$ acts on $P,Q,R$.
+
+\subhead{Find exactly what the map loses}
+The swap $(1\,3)$ fixes $Q$ and exchanges $P$ and $R$. These two
+different swaps generate $S_3$, since conjugating one by the other gives
+the third. Thus all six reports occur. The kernel has $24/6=4$
+elements, by the coset count of Lesson~3.
+
+Check the four moves below. Each keeps all three pairings in place,
+though it may interchange the two pairs within a pairing.
+\[
+ V=\{e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3)\}.
+\]
+We have found the entire kernel. This is the \term{Klein four-group}.
+It is abelian. Each nonidentity element squares to $e$, and the product
+of any two different nonidentity elements is the third in either order.
+
+\subhead{Why the calculation ends}
+Because $\phi$ maps onto $S_3$, it takes $S_4''$ to $S_3''=\{e\}$.
+Consequently $S_4''\le V$. Every subgroup of $V$ is abelian, so
+$S_4'''=\{e\}$. This proves that $S_4$ is solvable.
+
+\aside{A preview of the quartic}{If four numbers are roots, each
+pairing $ab\mid cd$ suggests the value $ab+cd$. The three values
+are permuted just like the pairings. This is the reason a cubic
+equation can help solve an equation of degree four.}
+
+\tryit{Which pairing is fixed by $(1\,2\,3\,4)$? Determine its
+permutation of the other two pairings.}
+
+\lesson{The obstruction on five labels}
+
+On five labels an unexpected thing happens. Every three-cycle is a
+commutator of two other three-cycles. So when we pass to the next
+derived subgroup, all the three-cycles are still there.
+
+\subhead{A calculation with two spare labels}
+Choose five different labels $a,b,c,d,t$. Put $u=(a\,b\,d)$ and
+$v=(a\,c\,t)$. Conjugating $v$ by $u$ replaces $a$
+by $b$ and leaves $c,t$ alone. Therefore
+\[
+ \begin{aligned}
+ [u,v]&=(uvu^{-1})v^{-1}\\
+       &=(b\,c\,t)(a\,t\,c)\\
+       &=(a\,b\,c).
+ \end{aligned}
+\]
+For the last line, follow the labels from right to left.
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\Th{Input} & $a$ & $b$ & $c$ & $d$ & $t$\\
+\midrule
+After $(a\,t\,c)$ & $t$ & $b$ & $a$ & $d$ & $c$\\
+After $(b\,c\,t)$ & $b$ & $c$ & $a$ & $d$ & $t$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+Both $u$ and $v$ are three-cycles. Whenever a subgroup contains every
+three-cycle on these labels, its derived subgroup does too. Starting at
+$S_5$, induction shows that no stage can be trivial.
+
+\subhead{Exactly where the series stops shrinking}
+Three-cycles generate $A_5$. To see this, pair the swaps in an even
+permutation. Identical swaps cancel. Two that share just one label
+give a three-cycle. For disjoint swaps use
+\[
+ (a\,b)(c\,d)=(a\,c\,b)(a\,c\,d).
+\]
+Every commutator is even, so $S_5'=A_5$. Since $u$ and $v$ above
+are themselves even, we also have $A_5'=A_5$. The contrast is now
+visible in the derived series.
+\[
+ S_3\supset A_3\supset\{e\},\qquad
+ S_5\supset A_5=A_5'=A_5''=\cdots .
+\]
+This proves that $S_5$ is \term{not solvable}. The calculation needed
+two labels outside the desired three-cycle. With only four labels,
+that particular construction is impossible.
+
+\tryit{Write $(1\,2\,3)$ as a commutator of three-cycles in $A_5$.
+Why does the same argument prove that $S_n$ is not solvable for $n>5$?}

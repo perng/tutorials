@@ -1,0 +1,169 @@
+\startpart{Worked solutions}
+\auxpage{answers-a}{Solutions \quad 01--07}{From a triangle to five labels}
+Each solution heading links back to the question's lesson. For products
+of permutations, remember to start with the factor on the right.
+
+\answer{1}{Undoing moves.}
+Three turns by $120^\circ$ make one full turn. Reflecting twice returns
+every vertex to its starting position. Thus $r^3=s^2=e$, and
+$r^{-1}=r^2$ because $r^2r=rr^2=e$. Positive integers under addition
+have no identity. Even if we included $0$, the inverse of $1$ would
+still be missing.
+
+\answer{2}{Two different products.}
+First do $(3\,4)$, then $(1\,2\,3)$. The successive images are
+\[
+\begin{array}{c|cccc}
+\text{input}&1&2&3&4\\
+\text{after the swap}&1&2&4&3\\
+\text{after both moves}&2&3&4&1
+\end{array}
+\]
+Thus the product is $(1\,2\,3\,4)$. For conjugation, replace each
+label in $(1\,4)$ by its image under $(1\,2\,3)$. This gives
+$(1\,2\,3)(1\,4)(1\,2\,3)^{-1}=(2\,4)$.
+
+\answer{3}{A square.}
+Rotations alone can send a given corner to all four corners. Its
+stabilizer has size $8/4=2$. The identity and the reflection in the
+diagonal through that corner both fix it. A half-turn takes it to
+the opposite corner, as does reflection in the other diagonal.
+
+\answer{4}{Parity.}
+A $k$-cycle $(a_1\,a_2\,\cdots\,a_k)$ is the product
+$(a_1\,a_k)\cdots(a_1\,a_3)(a_1\,a_2)$ of $k-1$ swaps.
+Its sign is $(-1)^{k-1}$. Exactly $5!/2=60$ permutations of five
+labels are even. Multiplication by $(1\,2)$ pairs each with an odd one.
+
+\answer{5}{The smallest subgroup we must discard.}
+For a normal subgroup $N$, let $\pi(g)=gN$. Then
+$[\pi(g),\pi(h)]=\pi([g,h])$. For $N=G'$ the right side is always
+the identity, so every pair of cosets commutes. Conversely, if $G/N$
+is abelian, every commutator lies in $\ker\pi=N$. Since these generate
+$G'$, we get $G'\le N$.
+
+\answer{6}{Rotating the four labels.}
+The pairing $12\mid34$ goes to $23\mid41$, which is $R$.
+The pairing $14\mid23$ goes to $21\mid34$, which is $P$.
+Finally $13\mid24$ goes to $24\mid31$, the same pairing $Q$.
+The induced permutation is $(P\,R)$.
+
+\answer{7}{The two spare labels.}
+Take $u=(1\,2\,4)$ and $v=(1\,3\,5)$. Then
+$[u,v]=(2\,3\,5)(1\,5\,3)=(1\,2\,3)$. For $n>5$ we can use
+just the first five labels and fix all the others. This gives a
+subgroup isomorphic to $S_5$ inside $S_n$. A solvable group could
+have only solvable subgroups, so $S_n$ cannot be solvable.
+
+\auxpage{answers-b}{Solutions \quad 08--14}{From fields to radical towers}
+
+\answer{8}{Two square roots.}
+Completing the square gives $(x-\sqrt3)^2=2$. Adjoin $\sqrt3$
+to get the coefficient, then $\sqrt2$ to get both answers.
+\[
+ \Q\subset\Q(\sqrt3)\subset\Q(\sqrt3,\sqrt2),
+ \qquad x=\sqrt3+\sqrt2\quad\text{or}\quad x=\sqrt3-\sqrt2.
+\]
+The product of these answers is $3-2=1$, as the constant term predicts.
+
+\answer{9}{Reducing powers.}
+Since $\alpha^3=2$, we have $\alpha^7=(\alpha^3)^2\alpha=4\alpha$.
+For the inverse, use the factorization of a difference of cubes.
+\[
+ (\alpha-1)(\alpha^2+\alpha+1)=\alpha^3-1=1.
+\]
+So $1/(\alpha-1)=\alpha^2+\alpha+1$. No decimal approximation to
+$\alpha$ enters either calculation.
+
+\answer{10}{Changing the base field.}
+The new base field already contains all four roots. It equals the
+splitting field, so an automorphism fixing the base pointwise must
+be the identity. A Galois group depends on the choice of base field.
+
+\answer{11}{Repeated roots.}
+For polynomials the formal derivative satisfies
+$(gh)'=g'h+gh'$. Check the rule on $g=x^i$, $h=x^j$ using
+$i+j$ as the exponent of the product, then distribute over sums.
+
+If $f$ has a repeated root $a$, then $f=(x-a)^2q$ over $\C$.
+The product rule gives $f'(a)=0$. But if $f$ is irreducible over
+$F$, it is a constant times the minimal polynomial of $a$ over $F$.
+Thus $f$ divides $f'$ in $F[x]$. This is impossible because $f'$ is
+nonzero of smaller degree. Its leading coefficient is the leading
+coefficient of $f$ times the positive integer $\deg f$.
+
+\answer{12}{First adjoin the real cube root.}
+Only $\id$ and $s$ fix $a$. The other four permutations move $a$.
+The original $S_3$ is nonabelian and solvable, with derived series
+$S_3\supset A_3\supset\{\id\}$. Different radical steps can remove
+different symmetries. The whole group need not commute at once.
+
+\answer{13}{A moving multiplier.}
+We have $r(a)=\omega a$ and $s(a)=a$, giving $\chi(r)=\omega$
+and $\chi(s)=1$. But $sr(a)=s(\omega a)=\omega^2a$, so
+$\chi(sr)=\omega^2\ne\omega=\chi(s)\chi(r)$.
+It is precisely $s(\omega)=\omega^2$ that spoils multiplicativity.
+
+\answer{14}{Why take a larger field?}
+The radical extension $\Q(\sqrt[3]{2})$ lies in $\R$.
+The embedding taking $\sqrt[3]{2}$ to $\omega\sqrt[3]{2}$ has
+image outside that real field. A tower can leave out such conjugates
+even if it contains every root of the equation under study. Passing
+to $M$ includes the conjugates and makes the extension and restriction
+argument of Lesson~11 available.
+
+\auxpage{answers-c}{Solutions \quad 15--21}{From radicals to the quintic}
+
+\answer{15}{The three weighted averages.}
+Since $\sigma$ fixes $\omega$ and sends $z$ to $\omega z$, we
+have $\sigma^k(z)=\omega^k z$. Substitution gives
+\[
+ z_j=\frac{z}{3}\left(1+\omega^{1-j}+\omega^{2(1-j)}\right).
+\]
+For $j=1$ the parenthesis equals $3$. For $j=0$ and $j=2$ the sum
+is $1+\omega+\omega^2=0$ in some order. So $(z_0,z_1,z_2)=(0,z,0)$.
+
+\answer{16}{Two commuting sign changes.}
+Changing the sign of $\sqrt2$ takes $z$ to
+$1-\sqrt2+\sqrt3-\sqrt6$. The half-sum and half-difference are
+$1+\sqrt3$ and $\sqrt2+\sqrt6$. Splitting each again with the
+$\sqrt3$ sign change gives $1,\sqrt3,\sqrt2,\sqrt6$.
+
+To check that the signs can be chosen independently, suppose
+$\sqrt3=a+b\sqrt2$ with $a,b\in\Q$. Squaring forces $2ab=0$.
+Neither $3$ nor $3/2$ is a rational square, so neither choice works.
+Thus $x^2-3$ stays irreducible over $\Q(\sqrt2)$. By Lesson~11,
+either choice of image of $\sqrt2$ extends with either sign for $\sqrt3$.
+
+\answer{17}{Irreducibility without an obstruction.}
+In $x^5-2$ all coefficients below the leading one are even and
+$4$ does not divide $-2$. Thus the polynomial is irreducible and
+the orbit contains all five roots. Transitivity alone cannot settle
+solvability. Lesson~21 exhibits the radicals in this case.
+
+\answer{18}{A numerical root.}
+We have $f(0.50)=1/32>0$ and $f(0.51)=0.51^5-0.04<0$.
+At each midpoint keep the half whose endpoints have opposite signs.
+After $k$ halvings the width is $0.01/2^k$. We need $2^k>1000$,
+so the first sufficient value is $k=10$.
+
+\answer{19}{Disconnected diagonals.}
+A square symmetry sends opposite corners to opposite corners.
+The edges are $\{1,3\}$ and $\{2,4\}$. The point where the diagonals cross
+is outside the set of four vertices. The two components each have size two, a proper divisor
+of four. The group has eight elements, well short of $4!=24$.
+
+\answer{20}{The quadratic formula.}
+We have $(s-t)^2=(s+t)^2-4st=e_1^2-4e_2$.
+Adding and subtracting $s-t$ from $s+t$ gives $2s$ and $2t$.
+For $x^2-e_1x+e_2=0$ this gives
+\[
+        x=\frac{e_1\pm\sqrt{e_1^2-4e_2}}{2}.
+\]
+
+\answer{21}{Translate the roots.}
+Set $y=x-1$. The answers are
+$x=1+\sqrt[5]{2}\,\zeta_5^j$ for $j=0,1,2,3,4$.
+Any factorization into positive degrees over $\Q$ would give a
+factorization of $y^5-2$ on substituting $x=y+1$, contradicting
+Exercise~17.

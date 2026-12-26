@@ -7,6 +7,7 @@ Each tutorial has its own folder with a PDF to read and the source files to edit
 | Tutorial | Starting point | Materials |
 | --- | --- | --- |
 | [Type Theories](type-theories/) | Basic set theory and mathematical logic | [Read the PDF](type-theories/type-theories.pdf) · [LaTeX source](type-theories/main.tex) |
+| [The Quintic — From Group Theory to the Limits of Radical Formulas](galois-theory/) | School algebra, functions, and sets | [Read the PDF](galois-theory/galois-theory.pdf) · [LaTeX source](galois-theory/main.tex) |
 
 ## Build the PDFs
 
@@ -16,10 +17,11 @@ one, use its folder name.
 
 ```sh
 make type-theories
+make galois-theory
 ```
 
-This updates [type-theories/type-theories.pdf](type-theories/type-theories.pdf)
-after a successful build. Temporary files stay in the tutorial's `.build/` folder.
+Each command updates the PDF in the corresponding folder after a successful
+build. Temporary files stay in the tutorial's `.build/` folder.
 
 ## Add a tutorial
 

@@ -1,0 +1,246 @@
+\startpart{II \quad Fields and roots}
+\lesson{What is a radical formula?}
+
+Complete the square in $x^2-6x+7=0$. It gives $(x-3)^2=2$, so
+$x=3\pm\sqrt2$. We did arithmetic with the coefficients, paused
+to extract a square root, and did more arithmetic. Which numbers
+were available at each stage?
+
+\subhead{The numbers available for arithmetic}
+A \term{field} is a number system in which addition, subtraction,
+multiplication, and division by nonzero numbers stay inside the system.
+We use subfields of the complex numbers $\C$, containing $0$ and $1$.
+Examples are the rational numbers $\Q$, the real numbers $\R$, and $\C$
+itself. The integers fail the division test.
+
+For a field $F$ and a number $u$, write $F(u)$ for the smallest field
+containing $F$ and $u$. Its elements are fractions of polynomials in
+$u$ with coefficients in $F$ and nonzero denominator. We say we
+\term{adjoin} $u$ to $F$. For example,
+\[
+ \Q(\sqrt2)=\{a+b\sqrt2:a,b\in\Q\}.
+\]
+Powers reduce using $(\sqrt2)^2=2$. Inverses stay in the same form,
+since for $a+b\sqrt2\ne0$ we have
+\[
+ \frac{1}{a+b\sqrt2}=\frac{a-b\sqrt2}{a^2-2b^2}.
+\]
+The denominator cannot vanish because $\sqrt2$ is irrational.
+
+\subhead{An exact definition of the allowed operations}
+A \term{radical tower} over $F$ is a finite chain
+\[
+ F=F_0\subseteq F_1\subseteq\cdots\subseteq F_m,\qquad
+ F_i=F_{i-1}(u_i),\qquad u_i^{n_i}\in F_{i-1},\quad n_i\ge2 .
+\]
+Each step allows any choice of an $n_i$th root, even a complex one.
+For instance, $\sqrt[3]{1+\sqrt2}$ uses a tower with two steps, first
+a square root and then a cube root.
+
+\aside{Solving an equation}{A polynomial is \term{solvable by radicals}
+over $F$ if one such tower contains all its roots. A finite list of
+radical expressions gives a tower by adjoining their radicals in order.
+Conversely, each tower step uses just arithmetic and a root extraction.}
+
+\tryit{Exhibit a radical tower over $\Q$ containing both roots of
+$x^2-2\sqrt3\,x+1=0$. Which square roots do you need?}
+
+\lesson{Which relations must a root obey?}
+
+For a field $F$, write $F[x]$ for the polynomials in $x$ with
+coefficients in $F$. A nonconstant polynomial is \term{irreducible}
+over $F$ if it cannot be factored in $F[x]$ into two polynomials of
+positive degree. Thus $x^2-2$ is irreducible over $\Q$, but over
+$\Q(\sqrt2)$ it splits as $(x-\sqrt2)(x+\sqrt2)$.
+
+\subhead{One equation controls all the others}
+A number $\alpha$ is \term{algebraic over $F$} if some nonzero
+polynomial in $F[x]$ vanishes at $\alpha$. Choose such a polynomial
+$m$ of least degree, scaling its leading coefficient to $1$.
+This is its \term{minimal polynomial}. It must be irreducible, since
+otherwise one of its smaller factors would vanish at $\alpha$.
+
+If $p(\alpha)=0$, divide $p$ by $m$ to obtain $p=qm+r$, with $r=0$
+or $\deg r<\deg m$. Substitution gives $r(\alpha)=0$, forcing $r=0$.
+Thus
+\[
+          p(\alpha)=0\quad\Longleftrightarrow\quad m\mid p .
+\]
+In particular, the monic minimal polynomial is unique. If $\beta$ is
+another root of $m$, its minimal polynomial is also $m$. So every
+polynomial relation over $F$ true of $\alpha$ is true of $\beta$, and
+conversely.
+
+\subhead{Why a finite tower stays algebraic}
+If $m$ has degree $d$, every power of $\alpha$ reduces to a combination
+of $1,\alpha,\ldots,\alpha^{d-1}$ with coefficients in $F$. Even a
+denominator $q(\alpha)\ne0$ can be inverted this way. Since $m$ is
+irreducible and does not divide $q$, their only common divisors are
+constants. Repeatedly divide with remainder, starting with $q$ and $m$
+and replacing each pair by the divisor and remainder. Common divisors
+stay the same, and the degrees of the remainders decrease. The last
+nonzero remainder must be a constant.
+
+Each remainder is a polynomial combination of $q$ and $m$, since it is
+the dividend minus the quotient times the divisor. Scale the last one
+to get $u q+v m=1$. Evaluating yields $u(\alpha)q(\alpha)=1$.
+
+Adjoining another algebraic element gives another finite list of powers.
+Products of entries from the two lists span the enlarged field over $F$.
+After finitely many steps there is still a finite spanning list, say of
+length $D$. For any element $z$ in that field, the $D+1$ powers
+$1,z,\ldots,z^D$ must satisfy a nontrivial linear relation over $F$.
+This is a polynomial equation for $z$.
+
+\tip{The counting fact here follows from elimination. A homogeneous system
+with $D$ equations and $D+1$ unknown coefficients has a free variable.}
+
+\tryit{If $\alpha^3=2$, reduce $\alpha^7$ to degree below three. Find
+a polynomial in $\alpha$ equal to $1/(\alpha-1)$.}
+
+\lesson{The Galois group of an equation}
+
+Let $f\in F[x]$ be nonconstant, with distinct roots
+$\alpha_1,\ldots,\alpha_n$ listed once each in $\C$. Its
+\term{splitting field} $L=F(\alpha_1,\ldots,\alpha_n)$ is the smallest
+field over $F$ in which $f$ factors completely into linear factors.
+
+An \term{automorphism over $F$} is a bijection $\sigma:L\to L$
+that preserves addition and multiplication and fixes every element
+of $F$. These maps form a group under composition, the
+\term{Galois group} $\Gal(L/F)$ of the equation over $F$.
+
+\subhead{Why a field automorphism permutes the roots}
+Write $f(x)=\sum_i a_ix^i$. For every root $\alpha$,
+\[
+ 0=\sigma(f(\alpha))=\sum_i \underbrace{\sigma(a_i)}_{a_i}
+          \sigma(\alpha)^i=f(\sigma(\alpha)).
+\]
+So $\sigma$ sends roots to roots. Since $\sigma$ is injective, it
+permutes them. Once their images are known, arithmetic determines
+$\sigma$ on the whole of $L$. This identifies $\Gal(L/F)$ with a
+subgroup of $S_n$. Different ways of labeling the roots just conjugate
+this subgroup.
+
+\subhead{Four roots with only two allowed shuffles}
+Take $f(x)=(x^2-2)(x^2-8)$ over $\Q$. Set $a=\sqrt2$. Its roots
+are $a,-a,2a,-2a$, and $L=\Q(a)$. The image of $a$ must satisfy
+$x^2-2=0$. Its choice forces the image of $2a$.
+\begin{diagram}
+\begin{tikzpicture}
+ \foreach \x/\lab in {0/{-2a},2.65/{-a},7.05/{a},9.7/{2a}}{
+  \node[point,minimum size=9mm] at (\x,0) {$\lab$};}
+ \draw[arrow,Stealth-Stealth] (.36,.28) .. controls (2.3,1.58) and (7.4,1.58) .. (9.34,.28);
+ \draw[arrow,Rust,Stealth-Stealth] (3.03,.24) .. controls (4.15,.82) and (5.55,.82) .. (6.67,.24);
+ \node[note] at (4.85,-.83) {Both swaps occur together.};
+\end{tikzpicture}
+\end{diagram}
+Both choices work. Besides the identity, the rule
+$u+va\mapsto u-va$ for $u,v\in\Q$ preserves arithmetic because
+$a^2=2$. It is its own inverse. Thus only two of the $24$ permutations
+respect all the rational relations among the roots.
+
+\tryit{Keep the same polynomial and enlarge the base field to
+$\Q(\sqrt2)$. Which automorphisms remain?}
+
+\lesson{How to extend a symmetry}
+
+Suppose $\alpha$ and $\beta$ are roots of the same irreducible
+polynomial over $F$. Can a symmetry of its splitting field send
+$\alpha$ to $\beta$? The answer is yes, and we will use the reason
+three times.
+
+\subhead{Extend one root at a time}
+An \term{embedding} is an injective map of fields preserving arithmetic
+and $1$. By Lesson~9, substituting $\beta$ for $\alpha$ in any fraction
+\[
+    \frac{p(\alpha)}{q(\alpha)}\longmapsto
+    \frac{p(\beta)}{q(\beta)}
+\]
+defines an embedding $F(\alpha)\to\C$ fixing $F$. Denominators stay
+nonzero. Equal fractions stay equal because cross-multiplication gives
+a polynomial relation shared by both roots. Reversing the substitution
+on the image proves injectivity.
+
+More generally, suppose an embedding $\tau:K\to\C$ has already been
+chosen. To include a new algebraic element $u$, take its minimal
+polynomial over $K$ and apply $\tau$ to the coefficients. The new
+polynomial is irreducible over $\tau(K)$, since a factorization would
+pull back to one over $K$. Choose any complex root as the image of $u$.
+The same fraction argument extends $\tau$ to $K(u)$.
+
+\subhead{Three consequences for a splitting field}
+Let $L$ be a splitting field over $F$. Any embedding of $L$ fixing $F$
+permutes the finite set of defining roots. Its image is therefore $L$
+itself. An embedding of an intermediate field fixing $F$ extends to
+such an automorphism by adding the remaining roots one at a time.
+
+\term{Transitivity.} If $f$ is irreducible, start with the substitution
+$\alpha\mapsto\beta$ above and extend it. Any root can reach any other.
+
+\term{Restriction.} If $M$ is a larger splitting field over $F$ containing
+$L$, every automorphism of $M$ over $F$ preserves $L$, and every
+automorphism of $L$ over $F$ extends to $M$. Thus restriction gives
+a surjection $\Gal(M/F)\twoheadrightarrow\Gal(L/F)$.
+
+\term{Fixed elements.} Only elements of $F$ are fixed by every member of
+$\Gal(L/F)$. For $z\in L\setminus F$, its minimal polynomial has degree
+at least two and has distinct roots. Sending $z$ to a different root and
+extending gives an automorphism moving $z$.
+
+\tryit{Why are irreducible polynomials over $F\subseteq\C$ free of repeated
+roots? Use the formal derivative, defined by $(x^k)'=kx^{k-1}$ and
+linearity, with constants sent to zero.}
+
+\lesson{A cubic brings back the triangle}
+
+Put $a=\sqrt[3]{2}$, choosing the real cube root. The other roots of
+$x^3-2$ are obtained with $\omega=(-1+i\sqrt3)/2$, where $i^2=-1$.
+Check that $\omega^2+\omega+1=0$, hence $\omega^3=1$.
+\[
+      a,\qquad\omega a,\qquad\omega^2 a
+\]
+These three numbers lie at the corners of an equilateral triangle in
+the complex plane. The splitting field is $L=\Q(a,\omega)$, since
+$\omega$ is the ratio of the second root to the first.
+
+\begin{diagram}
+\begin{tikzpicture}
+ \draw[Hair,-Stealth] (-2.1,0)--(2.72,0) node[below=4pt,note]{real};
+ \draw[Hair,-Stealth] (0,-1.84)--(0,1.94) node[right,note]{imaginary};
+ \draw[draw=Teal,thick,fill=Wash,fill opacity=.6] (0:1.64)--(120:1.64)--(240:1.64)--cycle;
+ \foreach \ang/\lab/\pos in {0/a/above right,120/{\omega a}/left,240/{\omega^2a}/left}
+   \fill[Teal] (\ang:1.64) circle (2.7pt) node[\pos=3pt] {$\lab$};
+ \draw[arrow,Rust] (13:1.68) arc(13:112:1.68);
+ \draw[Stealth-Stealth,Rust,dashed,thick] (-1.02,1.25)--(-1.02,-1.25);
+ \node[align=left,anchor=west,text=Ink] at (3.15,.91)
+    {$r$ cycles the roots\\[3pt]$a\mapsto\omega a\mapsto\omega^2 a\mapsto a$.};
+ \node[align=left,anchor=west,text=Ink] at (3.15,-.93)
+    {$s$ is complex conjugation\\[3pt]$a\mapsto a,\quad\omega a\leftrightarrow\omega^2 a$.};
+\end{tikzpicture}
+\end{diagram}
+
+\subhead{Prove that the group has six elements}
+The cubic is irreducible over $\Q$. A reducible cubic has a linear
+factor and hence a rational root. A rational root in lowest terms of
+this monic cubic must be an integer dividing $2$, and none of
+$\pm1,\pm2$ works. By Lesson~11 the orbit of $a$ has size three.
+
+Complex conjugation sends $u+iv$ to $u-iv$ for real $u,v$. It
+preserves arithmetic, fixes $\Q$, and swaps the two nonreal roots.
+The stabilizer of $a$ contains at least the identity and conjugation.
+Orbit--stabilizer now gives at least $3\cdot2=6$ automorphisms.
+The group lies in $S_3$, so we have all six, including $r$.
+
+\subhead{Watch the group shrink as we learn numbers}
+Knowing $\omega$ first leaves the three rotations, since they preserve
+the ratio of consecutive roots. The reflections invert that ratio.
+Knowing $a$ as well leaves only the identity.
+\[
+ \Q\ \subset\ \Q(\omega)\ \subset\ L
+ \qquad\longleftrightarrow\qquad
+ S_3\ \supset\ A_3\ \supset\ \{\id\}.
+\]
+
+\tryit{If we adjoin $a$ first, which subgroup remains? Why can
+a nonabelian group still occur in an equation solved by radicals?}

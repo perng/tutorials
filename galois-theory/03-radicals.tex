@@ -1,0 +1,196 @@
+\startpart{III \quad Galois's criterion}
+\lesson{What one radical can do}
+
+Suppose $u^n=b\ne0$. A symmetry fixing $b$ may still move $u$, but
+the new value must have the same $n$th power. This small observation
+is the link between root extraction and groups.
+
+\aside{Galois's criterion in modern language}{Let $F\subseteq\C$ and
+let $L$ be the splitting field of a polynomial over $F$. All its roots
+can be expressed by radicals over $F$ if and only if $\Gal(L/F)$ is
+a solvable group.}
+
+\subhead{The possible multipliers}
+An \term{$n$th root of unity} is a complex number $z$ with $z^n=1$.
+Their set $\mu_n$ is a group under multiplication. They are the
+vertices of a regular $n$-gon on the unit circle. A turn by $2\pi/n$
+corresponds to multiplication by
+$\zeta_n=\cos(2\pi/n)+i\sin(2\pi/n)$. Its $n$ different powers
+$\zeta_n^0,\ldots,\zeta_n^{n-1}$ account for all of $\mu_n$.
+
+Every arithmetic symmetry $\sigma$ fixing $b$ satisfies
+\[
+ \left(\frac{\sigma(u)}{u}\right)^n
+ =\frac{\sigma(u^n)}{u^n}=\frac{b}{b}=1.
+\]
+Thus $\sigma(u)=\chi(\sigma)u$ for some $\chi(\sigma)\in\mu_n$.
+
+\subhead{When the multipliers themselves are fixed}
+Let $H$ be a group of symmetries of a field containing $u$ and $\mu_n$.
+Suppose every member fixes $b$ and each element of $\mu_n$. Then
+\[
+ \begin{aligned}
+ (\sigma\tau)(u)&=\sigma(\chi(\tau)u)\\
+   &=\chi(\tau)\chi(\sigma)u=\chi(\sigma)\chi(\tau)u.
+ \end{aligned}
+\]
+So $\chi:H\to\mu_n$ is a homomorphism to an abelian group.
+Every commutator in $H$ fixes $u$. In short, $H'$ fixes the new
+radical as soon as $H$ fixes the old data and the roots of unity.
+
+For the cubic in Lesson~12 the rotations fix $\omega$ and act on $a$
+by multipliers $1,\omega,\omega^2$. Complex conjugation moves
+$\omega$. Including it would invalidate the second line of the
+calculation above.
+
+\tryit{For the cubic take $\sigma=s$, $\tau=r$ as in Lesson~12.
+Compare $\chi(sr)$ with $\chi(s)\chi(r)$ for $u=a$.}
+
+\lesson{Why radical formulas force solvability}
+
+Assume a radical tower over $F$ contains the roots of $f$. Denote
+its nonzero generators by $u_1,\ldots,u_m$, with $u_i^{n_i}$ in the
+preceding field. Put $N=\prod_{i=1}^m n_i$. First adjoin a primitive
+$N$th root of unity $\zeta_N$. Its powers include every multiplier
+that any step might need.
+
+\subhead{Work in one field of symmetries}
+The tower might leave out some conjugates of its generators. For
+instance, $\Q(\sqrt[3]{2})$ contains only one root of $x^3-2$.
+Choose a common splitting field $M$ over $F$ for $f$, $x^N-1$,
+and the minimal polynomials over $F$ of all the $u_i$. These exist
+by Lesson~9. Taking the splitting field of the product works.
+
+Write $H=\Gal(M/F)$. Each $\sigma\in H$ takes $\zeta_N$ to a
+power $\zeta_N^{k_\sigma}$. On these powers, composing two symmetries
+multiplies their exponents modulo $N$. This commutes, so $H'$ fixes
+all the roots of unity we need.
+
+\subhead{One derived step per radical}
+Apply Lesson~13 repeatedly. Each row lists numbers fixed by every
+element in the group on its left.
+\[
+ \begin{array}{r@{\qquad}l}
+ H & F\\
+ H' & F,\ \zeta_N\\
+ H'' & F,\ \zeta_N,\ u_1\\
+ \vdots & \qquad\vdots\\
+ \derived{H}{m+1} & F,\ \zeta_N,\ u_1,\ldots,u_m
+ \end{array}
+\]
+Indeed, if $\derived{H}{i}$ fixes all the earlier generators, it fixes
+$u_i^{n_i}$. Its commutator subgroup fixes $u_i$ too. The last group
+therefore fixes the splitting field $L$ of $f$ pointwise.
+
+By Lesson~11, restriction maps $H$ onto $G=\Gal(L/F)$. A surjective
+homomorphism takes each derived subgroup onto the corresponding
+one. Thus $\derived{G}{m+1}=\{\id\}$, proving solvability.
+
+\aside{Even one root}{If $f$ is irreducible, a tower containing just
+one root $a$ suffices for this conclusion. The last group $D=\derived{H}{m+1}$
+fixes $a$ and is normal in $H$. Every root is $\tau(a)$ for some
+$\tau\in H$. For $d\in D$, we have
+$d(\tau(a))=\tau((\tau^{-1}d\tau)(a))=\tau(a)$.}
+
+\tryit{Why do we pass to $M$ instead of assuming that the top of
+the original radical tower is a splitting field over $F$?}
+
+\lesson{Recovering radicals from a symmetry}
+
+We already have the implication needed for the impossibility proof.
+The next two lessons prove the converse. To follow the quintic first,
+you can go straight to \lessonlink{17}.
+
+\subhead{Split a number into two parts}
+Let $\sigma$ be an automorphism with $\sigma^2=\id$. For any $z$,
+put
+\[
+        z_+=\frac{z+\sigma(z)}2,\qquad
+        z_-=\frac{z-\sigma(z)}2 .
+\]
+Then $z=z_++z_-$, with $\sigma(z_+)=z_+$ and $\sigma(z_-)=-z_-$.
+In particular, $z_-^2$ is fixed. If we know all the fixed numbers,
+we can recover $z$ by adding a square root to a fixed number.
+
+For $z=3+2\sqrt2$ and the symmetry reversing $\sqrt2$, this gives
+$z_+=3$ and $z_-=2\sqrt2$. The fixed number under the radical is
+$z_-^2=8$.
+
+\subhead{Split a number into $N$ parts}
+Suppose $\sigma^N=\id$, and the field contains a primitive $N$th
+root $\zeta$ fixed by $\sigma$. For $0\le j<N$ define the weighted
+average
+\[
+     z_j=\frac1N\sum_{k=0}^{N-1}\zeta^{-jk}\sigma^k(z).
+\]
+Why these weights? Applying $\sigma$ shifts each power $\sigma^k$
+to $\sigma^{k+1}$. Replacing the index $k+1$ by $l$ changes the
+weight to $\zeta^{-j(l-1)}=\zeta^j\zeta^{-jl}$. The last term wraps
+around because $\sigma^N=\id$. Thus $\sigma(z_j)=\zeta^j z_j$.
+
+Now add all the $z_j$. The coefficient of $z$ is $1$. Every other
+coefficient vanishes because, for $1\le k<N$,
+\[
+  1+\zeta^{-k}+\cdots+(\zeta^{-k})^{N-1}
+  =\frac{1-(\zeta^{-k})^N}{1-\zeta^{-k}}=0 .
+\]
+Hence $z=\sum_j z_j$. Each $z_j^N$ is fixed by $\sigma$ because
+$(\zeta^j)^N=1$. We have written $z$ as a sum of radicals of
+fixed elements.
+
+\tryit{Take $N=3$ and $\zeta=\omega$ from Lesson~12. If
+$\sigma(z)=\omega z$, which of $z_0,z_1,z_2$ equals $z$? What are
+the other two?}
+
+\lesson{When solvability produces formulas}
+
+Let $L$ be the splitting field of $f$ over $F$. Suppose $G=\Gal(L/F)$
+is solvable and put $N=|G|$. If $N=1$ then
+Lesson~11 gives $L=F$. Otherwise adjoin $\zeta=\zeta_N$, an allowed
+$N$th root of $1$, and put $K=F(\zeta)$ and $E=L(\zeta)$.
+
+The group $H=\Gal(E/K)$ embeds in $G$ by restriction to $L$.
+Indeed, it preserves the roots of $f$, and fixing $L$ as well as
+$\zeta$ forces a map to fix all of $E$. Thus $H$ is solvable.
+Every $\sigma\in H$ satisfies $\sigma^N=\id$ by Lagrange's theorem
+applied to the subgroup of $G$ generated by its restriction.
+
+\subhead{Reverse the chain}
+Write $H_i=\derived{H}{i}$, and let $K_i=E^{H_i}$ denote all elements
+fixed by all members of $H_i$. These form a field because fixed
+elements stay fixed under arithmetic. As the groups shrink, the fields
+grow.
+\[
+ \begin{array}{ccccccc}
+ H_0&\supseteq&H_1&\supseteq&\cdots&\supseteq&H_s=\{\id\}\\
+ K_0&\subseteq&K_1&\subseteq&\cdots&\subseteq&K_s=E
+ \end{array}
+\]
+Since $E$ is the splitting field of $f$ over $K$, Lesson~11 gives
+$K_0=K$. We need to cross each step from $K_i$ to $K_{i+1}$.
+
+\subhead{Why one step needs only radicals}
+On $K_{i+1}$ the maps in $H_i$ act as commuting symmetries.
+First, each such map preserves $K_{i+1}$ because $H_{i+1}$ is
+normal in $H_i$. Indeed, for $z\in K_{i+1}$, $\sigma\in H_i$, and
+$h\in H_{i+1}$, we have
+\[
+ h(\sigma(z))=\sigma((\sigma^{-1}h\sigma)(z))=\sigma(z).
+\]
+Second, every commutator of two such maps belongs to $H_{i+1}$ and
+hence acts as the identity there.
+
+Given $z\in K_{i+1}$, split it as in Lesson~15 using one member of
+$H_i$. Split every resulting term using the next member, and continue
+through this finite group. A relation $\sigma(w)=\zeta^j w$ survives
+splitting by $\tau$, since $\sigma$ commutes with $\tau$ here and
+fixes the weights. Indeed $\sigma(\tau^k w)=\zeta^j\tau^k w$.
+
+Each final term $w$ is therefore multiplied by an $N$th root of unity
+under \emph{every} member of $H_i$. Thus $w^N\in K_i$. Summing the
+terms expresses $z$ by radicals over $K_i$. Iterating gives all the roots
+by radicals over $F$.\proofend
+
+\tryit{Let $L=\Q(\sqrt2,\sqrt3)$ and $z=1+\sqrt2+\sqrt3+\sqrt6$.
+Split $z$ first by changing the sign of $\sqrt2$, then by changing
+the sign of $\sqrt3$. What four pieces result?}

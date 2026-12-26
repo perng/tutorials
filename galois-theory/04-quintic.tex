@@ -1,0 +1,276 @@
+\startpart{IV \quad The quintic}
+\lesson{Five roots in one orbit}
+
+Consider the polynomial
+\[
+                     f(x)=\examplepoly .
+\]
+We want to move any root to any other by a field automorphism over
+$\Q$. By Lesson~11, it is enough to prove that $f$ is irreducible.
+Checking for rational roots would only rule out a linear factor. A
+quintic might still split into a quadratic and a cubic.
+
+\subhead{First get rid of denominators}
+Suppose $f$ factors over $\Q$. Clearing denominators and dividing
+out common factors of coefficients gives
+\[
+                 f=c\,g h,\qquad c\in\Q,\quad g,h\in\Z[x],
+\]
+with $g,h$ of positive degree and each \term{primitive}, meaning no
+prime divides all its coefficients.
+
+Their product is primitive too. For any prime $p$, reduce coefficients
+modulo $p$, doing arithmetic with remainders. Both reduced polynomials
+are nonzero. Their leading coefficients multiply to a nonzero
+remainder, so the product is nonzero modulo $p$.
+
+Write $c$ in lowest terms. Its denominator must divide every coefficient
+of $gh$, hence is $1$. Its numerator divides the leading coefficient
+of $f$, hence is $\pm1$. By adjusting signs we obtain $f=gh$ with
+both factors monic, meaning their leading coefficients are $1$.
+This is the case of \term{Gauss's lemma} we need.
+
+\subhead{Reduce the alleged factorization modulo two}
+Use a bar for reduction modulo $2$. We get
+\[
+                 \bar g(x)\,\bar h(x)=x^5 .
+\]
+Both factors still have positive degree because they are monic.
+Each must be a pure power of $x$. Indeed, the lowest exponents of
+nonzero terms add under multiplication, just as the highest do. For
+the two sums to agree, each factor must have only one exponent.
+
+Thus $g(0)$ and $h(0)$ are both even. Their product $f(0)=2$ would
+have to be divisible by $4$. This contradiction proves irreducibility.
+
+\aside{Eisenstein's criterion at work}{All coefficients below the
+leading one are divisible by $2$, and the constant term is indivisible
+by $2^2$. The same argument works for any monic integer polynomial
+with these properties at a prime $p$ in place of $2$.}
+
+\tryit{Apply the same test to $x^5-2$. What does it tell us about
+the orbit of $\sqrt[5]{2}$? Does it settle solvability by radicals?}
+
+\lesson{Find a swap by counting real roots}
+
+Here is the graph of $f(x)=\examplepoly$ near its real zeros. The
+graph suggests three crossings. We can prove the count exactly.
+\begin{diagram}
+\begin{tikzpicture}[x=3.38cm,y=.405cm]
+ \foreach \y in {-2,2,4,6}{
+  \draw[Hair,very thin] (-1.94,\y)--(1.92,\y);
+  \node[note,anchor=east] at (-1.94,\y) {$\y$};}
+ \draw[Muted,-Stealth] (-2.07,0)--(2.13,0) node[right] {$x$};
+ \draw[Muted,-Stealth] (0,-2.65)--(0,6.67) node[above] {$f(x)$};
+ \foreach \x in {-2,-1,1,2}{\draw[Muted] (\x,-.14)--(\x,.14);}
+ \foreach \x in {-2,-1,2}{\node[note,below] at (\x,-.18) {$\x$};}
+ \node[note,below left] at (-.015,-.1) {$0$};
+ \node[note,above] at (1,.15) {$1$};
+ \begin{scope}
+  \clip (-1.9,-2.64) rectangle (1.92,6.57);
+  \draw[Teal,very thick,domain=-1.72:1.74,samples=165]
+    plot (\x,{\x*\x*\x*\x*\x-4*\x+2});
+ \end{scope}
+ \foreach \r in {-1.518512,.508499,1.243596}
+    \fill[Rust] (\r,0) circle (3pt);
+\end{tikzpicture}
+\end{diagram}
+\begin{center}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$x$&$-2$&$-1$&$0$&$1$&$2$\\
+$f(x)$&$-22$&$5$&$2$&$-1$&$26$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The sign changes give a root in each of $(-2,-1)$, $(0,1)$, and
+$(1,2)$ by continuity. Why can't there be two more?
+
+\subhead{At most one negative root}
+Write $x=-t$ with $t>0$. The equation becomes $t^4=4+2/t$.
+The left side increases strictly with $t$, while the right side
+decreases strictly. They can meet at most once.
+
+\subhead{At most two positive roots}
+For any two positive roots $u<v$, subtract their equations and divide
+by $v-u$ to get
+\[
+       4=\frac{v^5-u^5}{v-u}=v^4+v^3u+v^2u^2+vu^3+u^4 .
+\]
+If $u<v<w$ were three positive roots, using $v,w$ in place of $u,v$
+would make every term on the right larger, yet the sum would still be
+$4$. This is impossible. Also $f(0)\ne0$.
+
+\aside{The promised swap}{All five roots are distinct by irreducibility
+and Lesson~11. Exactly three are real. Complex conjugation fixes them
+and exchanges the other two. It preserves the splitting field and fixes
+$\Q$, so it gives a transposition in the Galois group.}
+
+\tryit{Check the signs at $0.50$ and $0.51$. Starting with that interval,
+how many halvings make its width less than $10^{-5}$?}
+
+\lesson{How one swap gives every permutation}
+
+Write $G$ for the Galois group of $f(x)=\examplepoly$ over $\Q$.
+We know that $G\le S_5$ is transitive and contains a swap $(a\,b)$.
+We have yet to justify the leap from these two facts to $G=S_5$.
+
+\subhead{Build a graph of available swaps}
+Draw a dot for each of the five roots. For every $g\in G$, draw an
+edge between $g(a)$ and $g(b)$. Each edge stands for a swap in $G$,
+by the conjugation rule of Lesson~2.
+\[
+                 g(a\,b)g^{-1}=(g(a)\,g(b)).
+\]
+Applying any $h\in G$ to this graph takes edges to edges, because
+$hg$ is again in $G$. Applying $h^{-1}$ takes them back.
+
+A \term{connected component} consists of a vertex and every vertex
+reachable from it along edges. A symmetry takes a whole component
+to a whole component. Transitivity lets us send any chosen vertex to
+any other, so all components have the same size.
+
+That size divides $5$, since the components partition the vertices.
+At least one edge exists, so the size exceeds one. Here we use the fact
+that \term{five is prime}. All five vertices must be connected.
+
+\subhead{Move along a path}
+Suppose $G$ contains both $(i\,j)$ and $(j\,k)$. Conjugate the
+second by the first to get the swap $(i\,k)$.
+\begin{diagram}
+\begin{tikzpicture}
+ \foreach \off/\lab in {0/{Two available swaps},7.2/{A swap of the endpoints}}{
+  \begin{scope}[xshift=\off cm]
+   \foreach \x/\t in {-2/i,0/j,2/k}{\node[point,fill=white] (\t) at (\x,0) {$\t$};}
+   \draw[Teal,very thick] (i)--(j)--(k);
+   \ifdim\off pt>1pt
+    \draw[Rust,line width=1.4pt] (i) to[bend left=32] (k);
+   \else
+    \node[Ink] at (0,.7) {$(i\,j)(j\,k)(i\,j)=(i\,k)$};
+   \fi
+   \node[note] at (0,-.68) {\lab};
+  \end{scope}}
+\end{tikzpicture}
+\end{diagram}
+Given a path with no repeated vertices, start with its first edge.
+The calculation extends a swap from the starting point one vertex
+farther along the path at each step. So $G$ contains the swap of
+any two vertices. Since swaps generate $S_5$, we have $G=S_5$.
+
+\aside{The first impossibility result}{The group has $120$ elements
+and is not solvable by Lesson~7. Since $f$ is irreducible, Lesson~14
+rules out even a single root expressible by radicals over $\Q$.}
+
+\tryit{Number a square's corners cyclically. Its symmetries act transitively
+and include $(1\,3)$. Draw all the edges obtained by conjugating that
+swap. Why does the argument fail here?}
+
+\lesson{Could a formula have exceptions?}
+
+One example rules out a radical formula over $\Q$ that always
+works. But perhaps a formula works on \emph{general} coefficients and
+merely divides by zero on our example. Let us deal with that possibility.
+
+\subhead{Choose roots with no accidental relations}
+Let $B$ be $\Q$, or $\Q$ enlarged by any finite list of fixed
+constants a proposed formula uses. Choose five numbers $t_1,\ldots,t_5$
+that are \term{algebraically independent} over $B$. This means no
+nonzero polynomial in five variables with coefficients in $B$ vanishes
+on this tuple.
+
+Why can we choose them? The field $B$ is countable. Every element
+has a finite description using rational numbers, the listed constants,
+and arithmetic. There are only countably many polynomials over $B$,
+and each nonzero polynomial in one variable has finitely many roots.
+Since the reals are uncountable, choose $t_1$ outside all these roots.
+
+Repeat over $B(t_1)$, which is still countable, then choose $t_3,t_4,t_5$
+the same way. Any first polynomial relation would make the last number
+appearing in it algebraic over the earlier ones. Indeed, at least one
+of its coefficients would remain nonzero by the earlier independence.
+
+\subhead{Keep the coefficients fixed}
+Form the monic polynomial
+\[
+ P(x)=\prod_{i=1}^{5}(x-t_i)
+     =x^5-e_1x^4+e_2x^3-e_3x^2+e_4x-e_5.
+\]
+Here $e_k$ is the sum of all products of $k$ different roots. Put
+$F=B(e_1,\ldots,e_5)$. The splitting field is $L=B(t_1,\ldots,t_5)$.
+
+Every permutation of the $t_i$ defines an automorphism of $L$. Just
+permute the variables in every fraction. Independence keeps nonzero
+denominators nonzero and ensures that equal fractions stay equal by
+cross-multiplication. The inverse permutation undoes the substitution.
+Each $e_k$ stays fixed, so the group over $F$ is all of $S_5$.
+
+\subhead{Why these really are general coefficients}
+A polynomial relation among the $e_k$ would, after substitution, be
+an identity in the $t_i$. It would hold for \emph{every} tuple of complex
+roots. Every monic complex quintic splits, so every coefficient tuple
+occurs. Only the zero polynomial vanishes everywhere, by applying the
+one-variable root bound one variable at a time.
+
+Transitivity makes $P$ irreducible. The roots of any proper nonconstant
+factor over $F$ would have to stay among themselves under every
+permutation. A general formula would put a root in a radical tower
+over $F$, impossible by Lessons 7 and 14.
+
+\tryit{For two roots $s,t$ set $e_1=s+t$ and $e_2=st$. Express
+$(s-t)^2$ using $e_1,e_2$, and recover the quadratic formula.}
+
+\lesson{Why the general formula ends at four}
+
+An equation of degree one through four has at most four distinct
+roots. Its Galois group is a subgroup of $S_4$, adding
+unused labels if needed. Lesson~6 and the subgroup rule of Lesson~5
+show that every such group is solvable. By Galois's criterion, radicals
+suffice. This applies even to general coefficients as in Lesson~20.
+
+\subhead{Two irreducible quintics, two different answers}
+Return to the equations on the first page. For $x^5-2=0$ put
+$a=\sqrt[5]{2}$ and choose a primitive fifth root of unity $\zeta$.
+The complete list of roots is
+\[
+             a,\quad a\zeta,\quad a\zeta^2,\quad
+             a\zeta^3,\quad a\zeta^4 .
+\]
+Both $a$ and $\zeta$ are radicals. For $\zeta$ we choose a fifth root
+of $1$ other than $1$ itself. We can even write it with square roots.
+Since $1+\zeta+\zeta^2+\zeta^3+\zeta^4=0$, division by $\zeta^2$
+shows that $t=\zeta+\zeta^{-1}$ satisfies $t^2+t-1=0$. Then solve
+$\zeta^2-t\zeta+1=0$ by the quadratic formula.
+
+This list of roots severely restricts its symmetries. If $\sigma(a)=a\zeta^v$ and
+$\sigma(\zeta)=\zeta^u$, then
+\[
+       \sigma(a\zeta^j)=a\zeta^{uj+v}.
+\]
+There are only four choices for $u$ and five for $v$, since exponents
+are read modulo $5$ and $\zeta$ cannot go to $1$. Thus there are at
+most $20$ possible permutations.
+
+For $\examplepoly=0$ all $120$ permutations occur. Commutators
+reduce this group to the $60$ even permutations, then leave those
+same $60$ at every stage. A radical tower would force the process to
+end at the identity. That is the contradiction.
+
+\aside{The Abel--Ruffini theorem}{There is no general formula for
+the roots of a fifth-degree polynomial using only its coefficients,
+arithmetic, and finitely many nested radicals, even allowing complex
+intermediate values.}
+
+\subhead{What Galois added}
+After earlier work by Paolo Ruffini, Niels Henrik Abel published a
+proof of the general impossibility in 1824. \'Evariste Galois asked a
+more precise question. \emph{Which individual equations can be solved
+by radicals?} His work, published posthumously in 1846, led to the
+group criterion we used here.
+
+The roots still exist. For example, repeated bisection gives the small
+positive root of $\examplepoly=0$ as approximately $0.50849948$.
+The limit we proved concerns the operations allowed in an exact formula.
+We found it by studying how the roots can move together.
+
+\tryit{Give all five roots of $(x-1)^5-2=0$. Why is this another
+irreducible quintic over $\Q$?}

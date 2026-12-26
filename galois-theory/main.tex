@@ -1,0 +1,114 @@
+% Run make galois-theory from the repository root, or latexmk -pdf main.tex here.
+% Each numbered file contains a group of lessons. All figures are drawn here
+% or in those files with TikZ, so the project needs no external artwork.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=158mm,top=26mm,bottom=25mm,headheight=16pt,headsep=11pt,footskip=30pt]{geometry}
+\usepackage{mathtools}
+\usepackage{newpxtext,newpxmath}
+% TeX Live 2026 renamed the font package. Keep older distributions usable.
+\IfFileExists{sourcesans.sty}{\usepackage[scaled=0.99]{sourcesans}}%
+  {\usepackage[scaled=0.99]{sourcesanspro}}
+\usepackage{microtype}
+\usepackage{array,booktabs,tabularx,fancyhdr}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{1E2744}
+\definecolor{Text}{HTML}{1B263C}
+\definecolor{Teal}{HTML}{284D91}
+\definecolor{Rust}{HTML}{A63D20}
+\definecolor{Muted}{HTML}{486174}
+\definecolor{Hair}{HTML}{BDCADE}
+\definecolor{Wash}{HTML}{EDF3FB}
+\hypersetup{pdftitle={The Quintic: From Group Theory to the Limits of Radical Formulas},
+ pdfsubject={A first course in group theory and Galois theory, with a proof of the Abel-Ruffini theorem},
+ pdfdisplaydoctitle=true,colorlinks=true,linkcolor=Teal,urlcolor=Teal,
+ bookmarksopen=true,bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt plus 1pt minus .5pt}
+\linespread{1.025}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\tabcolsep}{5pt}
+\setlength{\aboverulesep}{3pt}
+\setlength{\belowrulesep}{3pt}
+\raggedbottom
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\fontsize{9}{10}\selectfont\textls[95]{\MakeUppercase{#1}}}}
+\newcommand{\topic}{}
+\newcommand{\blockname}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hyperlink{contents}{\smallcap{The Quintic}}}
+\fancyhead[R]{{\color{Muted}\sffamily\small\blockname}}
+\renewcommand{\headrule}{\color{Hair}\hrule width\headwidth height .55pt}
+\fancyfoot[L]{\sffamily\small\color{Muted}\topic}
+\fancyfoot[R]{\sffamily\bfseries\color{Ink}\thepage}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\startpart}[1]{\clearpage\renewcommand{\blockname}{#1}}
+\newcommand{\heading}[1]{{\color{Ink}\sffamily\bfseries\fontsize{23}{25}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\lesson}[1]{%
+  \clearpage\refstepcounter{section}\label{lesson:\thesection}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \renewcommand{\topic}{#1}%
+  {\color{Rust}\smallcap{Lesson \ifnum\value{section}<10 0\fi\thesection}\par}
+  \heading{#1}}
+\newcommand{\auxpage}[3]{%
+ \clearpage\phantomsection\label{#1}\addcontentsline{toc}{section}{#3}%
+ \renewcommand{\topic}{#3}{\color{Rust}\smallcap{#2}\par}\heading{#3}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{Teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\term}[1]{{\bfseries\color{Ink}#1}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{Teal}#1}}
+\newcommand{\aside}[2]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}%
+ \colorbox{Wash}{\parbox{\dimexpr\linewidth-2\fboxsep}{\tagline{#1}\enspace #2}}\par\endgroup}
+\newcommand{\tryit}[1]{\par\vspace{4pt}\vfill
+  {\color{Hair}\hrule height .7pt}\vspace{5pt}%
+  \noindent{\color{Rust}\smallcap{Try it \thesection}}\hfill
+  \hyperref[sol:\thesection]{\sffamily\small Solution on p.\,\pageref*{sol:\thesection}\,\(\rightarrow\)}\par
+  \nobreak\vspace{-2pt}#1\par}
+\newcommand{\answer}[2]{\par\addvspace{9pt}\phantomsection\label{sol:#1}%
+ \hyperref[lesson:#1]{\sffamily\bfseries #1\enspace #2}\enspace\ignorespaces}
+\newcommand{\route}[3]{%
+ \hyperref[#1]{\sffamily\bfseries #2}& #3 &
+ \hyperref[#1]{\sffamily\bfseries\pageref*{#1}}\\[5pt]}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Th}[1]{\leavevmode{\sffamily\small\bfseries\color{Muted}#1}}
+\newenvironment{diagram}{\par\smallskip\begingroup\centering}{\par\endgroup\smallskip}
+\tikzset{arrow/.style={-{Stealth[length=5pt,width=4pt]},line width=.95pt,Teal},
+ point/.style={circle,minimum size=6mm,inner sep=0pt,fill=Wash,draw=Teal,thick,text=Ink},
+ note/.style={font=\sffamily\small,text=Muted}, every node/.style={inner sep=2pt}}
+% Notation used throughout the lessons.
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\cyc}[1]{\left(#1\right)}
+\newcommand{\angles}[1]{\langle #1\rangle}
+\newcommand{\derived}[2]{{#1}^{(#2)}}
+\newcommand{\examplepoly}{x^5-4x+2}
+\newcommand{\lessonlink}[1]{\hyperref[lesson:#1]{Lesson~#1}}
+\newcommand{\tip}[1]{{\sffamily\small\color{Muted}#1\par}}
+\newcommand{\ptlabel}[1]{\textcolor{Teal}{\mathbf{#1}}}
+\newcommand{\proofend}{\unskip\nobreak\hfill\textcolor{Rust}{\(\square\)}}
+\begin{document}
+\color{Text}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\input{00-opening}
+\input{01-symmetries}
+\input{02-fields}
+\input{03-radicals}
+\input{04-quintic}
+\input{05-solutions}
+\input{06-reading}
+\end{document}

@@ -1,0 +1,70 @@
+\thispagestyle{empty}
+\hypertarget{contents}{}\pdfbookmark[1]{Opening question and contents}{front}
+{\color{Teal}\smallcap{A first course in algebra}}\hfill
+{\sffamily\small\color{Muted}21 lessons with worked solutions}
+\par\vspace{4pt}{\color{Teal}\hrule height 1.15pt}
+\vspace{12pt}
+{\fontsize{42}{45}\selectfont\bfseries\color{Ink}The Quintic\par}
+{\sffamily\fontsize{18.5}{22}\selectfont\color{Teal}From group theory to the limits of radical formulas\par}
+\vspace{10pt}
+{\large An equilateral triangle has three corners. There are six ways to shuffle them,
+and every one is a symmetry. Now replace the corners with the roots of a
+polynomial. Which shuffles still make sense?\par}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \begin{scope}[shift={(2.1,0)}]
+  \draw[fill=Wash,draw=Teal,thick] (90:1.18)--(210:1.18)--(330:1.18)--cycle;
+  \foreach \ang/\n in {90/1,210/2,330/3}{\node[point,fill=white] at (\ang:1.18) {$\n$};}
+  \draw[arrow,Rust] (119:1.32) arc (119:181:1.32);
+  \node[note] at (0,-1.49) {Three vertices};
+ \end{scope}
+ \begin{scope}[shift={(7.05,0)}]
+   \foreach \k in {0,1,2,3,4}{
+     \pgfmathtruncatemacro{\j}{\k+1}
+     \draw[Hair,thick] (90+72*\k:1.22)--(90+72*\j:1.22);
+     \draw[Teal,thick] (90+72*\k:1.22)--(234+72*\k:1.22);}
+   \foreach \k in {0,1,2,3,4}{\fill[Teal] (90+72*\k:1.22) circle(2.65pt);}
+   \draw[Rust,line width=1.3pt] (90:1.22)--(234:1.22);
+   \foreach \k in {0,2}{\fill[Rust] (90+72*\k:1.22) circle(3pt);}
+   \node[note] at (0,-1.49) {Five root labels};
+ \end{scope}
+ \draw[Hair] (4.55,-1.16)--(4.55,1.36) (9.45,-1.16)--(9.45,1.36);
+ \node[align=center,Ink] at (12,.15) {\large $x^5-2=0$\\[12pt]\large $\examplepoly=0$};
+ \node[note] at (12,-1.49) {Two very different quintics};
+\end{tikzpicture}
+\end{diagram}
+A \term{quintic} is a polynomial of degree five. Each quintic above
+has five distinct complex roots. The first equation has the simple
+solution $\sqrt[5]{2}$. For the second, no root can be written using
+rational numbers, arithmetic, and finitely many nested roots.
+
+We will prove the difference by learning what a group is, building a
+group from the roots of an equation, and asking what happens to that
+group each time a formula takes a radical. The final step explains
+why degree five is the first degree with no general formula of this kind.
+
+\aside{Two questions}{Abel proved that no radical formula works for the
+general quintic. Galois gave a way to tell which particular equations
+admit radical solutions. The two equations above will let us see both
+results at work.}
+
+\vfill
+{\color{Rust}\smallcap{Reading guide}}\par
+Bring familiar algebra, functions, and basic set notation. We introduce
+groups and fields from scratch. We use the fact that complex polynomials
+split into linear factors and that a continuous real function changing
+sign has a zero. No calculus is needed.
+\par\medskip
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Start here} & \Th{Guiding question} & \Th{Page}\\
+\midrule
+\route{lesson:1}{Groups}{What changes between four and five labels?}
+\route{lesson:8}{Fields and roots}{Which permutations preserve arithmetic?}
+\route{lesson:13}{Galois's criterion}{What can a radical accomplish?}
+\route{lesson:17}{The quintic}{How do we prove a formula is impossible?}
+\route{answers-a}{Worked solutions}{How do the 21 exercises work out?}
+\route{reading}{Further reading}{Where do the results come from?}
+\bottomrule
+\end{tabularx}\par}
