@@ -1,0 +1,215 @@
+\startpart{I \quad Types and logic}
+\lesson{From membership to judgments}
+
+In set theory you might introduce a function by writing
+$f\colon A\to B$. Before writing $f(a)$, you check that $a$ belongs
+to its domain. Type theory makes this familiar check part of the
+rules for writing meaningful expressions.
+
+\subhead{Reading a judgment}
+An expression like $a:A$ is a \term{typing judgment}. Read it as
+\emph{$a$ is a term of type $A$}. A term might be a numeral, a variable,
+a pair, a function, or even a proof. A type with a term is
+\term{inhabited}. Here are three judgments we will use.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\Th{Judgment} & \Th{What it says}\\
+\midrule
+$\N\tp$ & The natural numbers form a type, starting at $0$.\\[3pt]
+$3:\N$ & The numeral $3$ has that type.\\[3pt]
+$n:\N,\ f:\N\to\N\ \vdash f(n):\N$ &
+Under the assumptions on the left, $f(n)$ is a natural number.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+The list to the left of $\vdash$ is the \term{context}, often called
+$\Gamma$. The turnstile separates assumptions from what we can derive.
+Replacing $n$ by $3$ gives $f(3):\N$ in the remaining context $f:\N\to\N$.
+This operation is \term{substitution}.
+
+\subhead{A type error and a false claim}
+In ordinary first-order set theory, $x\in A$ is a formula. It makes
+sense to assert it, deny it, or use it in a larger formula. Here
+$a:A$ records what the rules allow us to write. We cannot simply
+prefix it with a logical negation.
+
+Let $\Two$ have two values $\ff$ and $\ttt$ (false and true). Take
+$f:\N\to\N$ and assume no conversion from bits to numbers. The term
+$f(\ttt)$ fails the domain check. By contrast, $2=_{\N}3$ is a
+well-formed claim. Its two sides are numbers, so we can ask for a
+proof and even prove that any such proof would imply a contradiction.
+
+\subhead{What this buys us}
+The type $\N\to\N$ accepts both the identity function and the
+function that always returns zero. It specifies the input and output
+types. The richer types of \hyperref[lesson:5]{Lesson~5} can also say how
+the output must depend on the input.
+
+A mathematician can express a theorem as a type and supply a term for
+it. A proof assistant can check that term against the rules. Finding a
+term in the first place is the work of proving the theorem.
+
+\tryit{Suppose $g:\N\to\Two$ and $h:\Two\to\N$. Which of $h(g(4))$,
+$g(h(\ttt))$, and $g(g(4))$ are well typed? Give their types when possible.}
+
+\lesson{Functions, pairs, and computation}
+
+The \term{simply typed lambda calculus} starts with basic types and
+forms new types such as $A\to B$. In this lesson we also allow products
+$A\times B$. The result type $B$ in an arrow stays fixed as the input
+varies.
+
+\subhead{Two rules for an arrow}
+Read each fraction as an inference rule. If you can justify everything
+above the line, you may assert the judgment below it.
+\[
+ \underbrace{\dfrac{\Gamma,x:A\vdash t:B}
+ {\Gamma\vdash(\lam{x:A}t):A\to B}}_{\text{abstraction}}
+ \qquad
+ \underbrace{\dfrac{\Gamma\vdash f:A\to B\quad\Gamma\vdash a:A}
+ {\Gamma\vdash f(a):B}}_{\text{application}}
+\]
+In the first rule we work with an arbitrary $x:A$. When the calculation
+produces $t:B$, we bind $x$ to form a function. Thus $\lam{x:A}t$
+means $x\mapsto t$. The second rule lets us give that function an
+argument. We often omit an input type when the context supplies it.
+
+Arrows associate to the right. A term $k:A\to B\to C$ takes $a:A$ to
+a function $k(a):B\to C$, so $k(a)(b):C$ for $b:B$.
+
+Applying a function defined by a lambda triggers \term{beta reduction}.
+The notation $t[a/x]$ means that we substitute $a$ for the free
+occurrences of $x$ in $t$, renaming bound variables when necessary.
+\[
+   (\lam{x:A}t)(a)\go t[a/x].
+\]
+For example, $(\lam{n:\N} n+1)(4)\go 4+1$, which evaluates to $5$.
+
+\subhead{A function that swaps a pair}
+A pair $\pair{a}{b}:A\times B$ has projections
+$\pi_1\pair{a}{b}\go a$ and $\pi_2\pair{a}{b}\go b$. Suppose our
+goal is a function $A\times B\to B\times A$. Start by assuming
+$p:A\times B$. We need a $B$ and then an $A$. Both are in $p$.
+\[
+ \mathsf{swap}\defeq\lam{p:A\times B}\pair{\pi_2p}{\pi_1p}.
+\]
+Here $\defeq$ introduces a definition. We can now run our construction.
+\[
+ \mathsf{swap}(\pair{a}{b})
+ \go \pair{\pi_2\pair{a}{b}}{\pi_1\pair{a}{b}}
+ \go \pair{b}{a}.
+\]
+\aside{A useful habit}{Read the goal from the outside in. An arrow
+suggests assuming an input. A product suggests building a pair.
+These two moves already solve many proof problems.}
+
+\tryit{Construct a term of type $A\to(B\to A)$. Evaluate it on
+$a:A$ and then $b:B$. Which input did the body need?}
+
+\lesson{The Curry--Howard correspondence}
+
+A proof of $P\Rightarrow Q$ starts by assuming $P$ and ends by
+establishing $Q$. A function of type $P\to Q$ starts with an argument
+$p:P$ and produces a term of type $Q$. Compare this with the two
+inference rules on the previous page. Even the step of discharging
+an assumption has a counterpart in binding a variable.
+
+\subhead{A dictionary for intuitionistic logic}
+The \term{Curry--Howard correspondence} interprets propositions as
+types, proofs as terms, and proof simplification as computation.
+In the constructive interpretation below, $P$ and $Q$ stand for types
+of evidence. A theorem without assumptions requires a \emph{closed}
+proof term, one with no free variables.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+\Th{Claim} & \Th{Type of evidence} & \Th{How to construct evidence}\\
+\midrule
+$P\land Q$ & $P\times Q$ & Pair $p:P$ with $q:Q$.\\[3pt]
+$P\lor Q$ & $P+Q$ & Tag $p:P$ as left or $q:Q$ as right.\\[3pt]
+$P\Rightarrow Q$ & $P\to Q$ & Transform any proof of $P$ into one of $Q$.\\[3pt]
+$\top$ & $\One$ & Supply the unique value $\star$.\\[3pt]
+$\bot$ & $\Zero$ & There are no constructors.\\[3pt]
+$\neg P$ & $P\to\Zero$ & Derive a contradiction from $p:P$.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+Here $+$ is a disjoint union. Even when both sides are the same type,
+the two tags remain distinct. The symbols $\Zero$ and $\One$ name
+types, while $0$ and $1$ denote natural numbers.
+
+\subhead{Run a proof of modus ponens}
+Consider $\bigl(P\land(P\Rightarrow Q)\bigr)\Rightarrow Q$.
+Assume $z:P\times(P\to Q)$. Project both components of $z$
+and use the application rule from Lesson~2.
+\[
+ \dfrac{\pi_2z:P\to Q\qquad\pi_1z:P}{(\pi_2z)(\pi_1z):Q}
+\]
+The conclusion is a proof of $Q$ under our assumption. Binding $z$
+discharges the assumption and gives the complete proof term
+\[
+ m\defeq\lam{z}(\pi_2z)(\pi_1z)
+       \quad:\quad (P\times(P\to Q))\to Q.
+\]
+Now supply actual evidence $p:P$ and $f:P\to Q$.
+\[
+ m(\pair{p}{f})\go(\pi_2\pair{p}{f})(\pi_1\pair{p}{f})\go f(p).
+\]
+The pairing and both projections disappear. In a written proof we could
+also skip the detour of proving a conjunction only to take it apart.
+The program and the proof simplify in exactly the same way.
+
+\tryit{Write a term for $(P\Rightarrow Q)\Rightarrow
+((Q\Rightarrow R)\Rightarrow(P\Rightarrow R))$. Start by naming the
+three inputs and their types.}
+
+\lesson{What makes a proof constructive?}
+
+To establish $P\lor Q$ constructively, specify a side and provide the
+evidence for that side. The two constructors are
+\[
+ \inl:P\to P+Q,\qquad \inr:Q\to P+Q.
+\]
+To \emph{use} a term of $P+Q$ you must handle both possibilities.
+This is proof by cases, also called pattern matching.
+
+\subhead{Eliminate one possibility}
+Suppose $u:P+Q$ and $k:\neg P$. To obtain $Q$, inspect $u$.
+\[
+ \begin{aligned}
+  \mathsf{resolve}(\inl(p),k)&\go\absurd_Q(k(p)),\\
+  \mathsf{resolve}(\inr(q),k)&\go q.
+ \end{aligned}
+\]
+The first branch uses $\absurd_Q:\Zero\to Q$. Like the unique function
+from the empty set to any set, it has no input cases to handle.
+The second branch already holds precisely what we need.
+
+\subhead{Why double negation matters}
+From $p:P$ we can always prove $\neg\neg P$. Indeed, if someone
+offers a refutation $k:P\to\Zero$, we have $k(p):\Zero$. Our proof is
+\[
+  \lam{p}\lam{k}k(p):P\to((P\to\Zero)\to\Zero).
+\]
+In the reverse direction, $d:\neg\neg P$ can defeat any refutation
+of $P$. How could we get an actual $p:P$? Suppose we also have a
+decision $e:P+\neg P$. Now the same two-case method works.
+\[
+ \begin{aligned}
+   \mathsf{recover}(d,\inl(p))&\go p,\\
+   \mathsf{recover}(d,\inr(k))&\go\absurd_P(d(k)).
+ \end{aligned}
+\]
+Many individual claims are decidable. We can check whether a given
+natural number is zero by testing whether it is $0$ or a successor. A decision
+for \emph{every} proposition is the law of excluded middle. It is an
+additional principle in the constructive system used here.
+
+\aside{Why termination matters}{If a program that calls itself forever
+could count as a proof of any requested type, it could prove $\Zero$.
+The proof language here permits recursion with a justification that
+the computation terminates.}
+
+\tryit{Prove $\neg(P\land\neg P)$ by writing a function
+$P\times(P\to\Zero)\to\Zero$. Which earlier proof can you reuse?}

@@ -1,0 +1,151 @@
+\startpart{III \quad Equality and data}
+\lesson{Two ways to be equal}
+
+Suppose we ask a proof checker to verify $0+n=n$ and $n+0=n$.
+The two statements are equally familiar. Only the first follows
+immediately by the computation rules we chose.
+
+\subhead{Equality by definition}
+Write $t\equiv u:A$ for \term{judgmental} or \term{definitional
+equality}. The rules recognize the expressions as interchangeable.
+For instance $0+n\equiv n:\N$ since the left side reduces to the right.
+This equality supports the \term{conversion rule}
+\[
+  \dfrac{\Gamma\vdash t:A\qquad \Gamma\vdash A\equiv B\tp}
+        {\Gamma\vdash t:B}.
+\]
+For example, a list of length $0+n$ can be used wherever a list of
+length $n$ is expected. No separate proof term is required.
+
+\subhead{Equality as a type}
+For $a,b:A$ we can also form the \term{identity type}
+$\Id_A(a,b)$, written $a=_A b$. A term $p:a=_A b$ is a proof of
+\term{propositional equality}. Its basic constructor is reflexivity,
+$\refl_a:a=_A a$. By conversion, $\refl_n$ also proves $0+n=_{\N}n$.
+
+With $n$ an unknown variable, $n+0$ cannot reduce. The rule for
+addition must first see either $0$ or a successor. In intensional MLTT,
+having a proof of $a=_A b$ does not in general make $a\equiv b$.
+
+\subhead{Prove the missing direction by induction}
+Set $C(n)\defeq(n+0=_{\N}n)$. The base case reduces to $0=_{\N}0$.
+For the step, suppose $p:k+0=_{\N}k$. We need
+\[
+ \suc(k)+0=_{\N}\suc(k)
+ \quad\text{which reduces to}\quad
+ \suc(k+0)=_{\N}\suc(k).
+\]
+Functions preserve equality. Write $\ap_f(p)$ for the proof obtained
+by applying $f$ to both sides of $p$. Taking $f=\suc$ gives the
+required step. Now use induction to define the proof $r$ by cases.
+\[
+ \begin{aligned}
+ r&:\pdt{n:\N}(n+0=_{\N}n),\\
+ r(0)&\defeq\refl_0,\qquad
+ r(\suc(k))\defeq\ap_{\suc}(r(k)).
+ \end{aligned}
+\]
+We will derive $\ap$ from the rules of identity types on the next page.
+
+\tryit{Does $\refl_3$ prove $3+0=_{\N}3$? Why does the same trick
+fail for a variable $n$?}
+
+\lesson{Substitution along an equality}
+
+Let $B:A\to\U$ and $p:x=_A y$. If $u:B(x)$, ordinary mathematical
+practice lets us replace $x$ by $y$ and regard $u$ as evidence for
+$B(y)$. In intensional type theory this step has a name and a type.
+\[
+   \tr_B(p):B(x)\to B(y).
+\]
+It is called \term{transport}. We can derive it from a single
+elimination rule for equality.
+
+\subhead{Path induction, also called the J rule}
+Fix $x:A$. Suppose we want to prove $C(y,p)$ for every $y:A$ and
+every $p:x=_A y$. It suffices to prove $C(x,\refl_x)$.
+More precisely, given $c:C(x,\refl_x)$ we can form
+\[
+ J(c):\pdt{y:A}\pdt{p:x=_A y} C(y,p),
+ \qquad J(c)(x)(\refl_x)\equiv c .
+\]
+The family $C$ is implicit in $J(c)$. Think of $C$ as a template
+with two blanks, one for the endpoint and one for the equality proof.
+The rule says what we must put in the reflexivity case.
+
+\subhead{Two choices of the family}
+\term{Transport.} Set $C(y,p)\defeq B(x)\to B(y)$. At reflexivity
+we need a function $B(x)\to B(x)$, so take $\lam{u}u$.
+This yields $\tr_B(p)$ with $\tr_B(\refl_x)(u)\equiv u$.
+
+\term{Applying a function.} Given $f:A\to D$, take
+$C(y,p)\defeq(f(x)=_D f(y))$. At reflexivity provide
+$\refl_{f(x)}$. This defines $\ap_f(p)$, exactly the operation used
+in our induction proof.
+
+\subhead{A proof that the two bits differ}
+Define a family by cases, $B(\ff)\defeq\One$ and $B(\ttt)\defeq\Zero$.
+A hypothetical $p:\ff=_{\Two}\ttt$ would transport
+$\star:\One$ into $\Zero$. In full, our proof of $\ff\ne\ttt$ is
+\[
+   \lam{p}\tr_B(p)(\star):(\ff=_{\Two}\ttt)\to\Zero .
+\]
+\aside{Why the endpoint varies}{Path induction treats $y$ and $p$
+together. A claim about loops $p:x=x$ alone has already fixed $y$.
+To use $J$, first exhibit a family that makes sense as $y$ varies.
+This prevents a spurious proof that every loop is reflexivity.}
+
+\tryit{Derive symmetry from $J$. For $p:x=_A y$, specify the family
+$C(y,p)$ and the reflexivity case that give $p^{-1}:y=_A x$.}
+
+\lesson{How to take the first item safely}
+
+Fix a type $A$. A vector is a list with a specified length.
+We can define the type of vectors \emph{by recursion on the length},
+using the universe as the type of results.
+\[
+ \V{0}\defeq\One,\qquad \V{\suc(n)}\defeq A\times\V{n}.
+\]
+The empty vector is $\star$. A nonempty vector consists of a first
+entry and a shorter vector. For example, $[a,b]$ abbreviates
+$\pair{a}{\pair{b}{\star}}$.
+
+\subhead{Where did the empty case go?}
+An operation that takes the first entry can have the type
+\[
+  \first:\pdt{n:\N}\big(\V{\suc(n)}\to A\big),
+  \qquad \first(n)(v)\defeq\pi_1v.
+\]
+The length is a successor, so the input type reduces to a product.
+In particular, $\first(1)([a,b])$ reduces to $a$. A function that
+worked for \emph{all} types and \emph{all} lengths would let us put
+$A=\Zero$ and feed it the empty vector, obtaining a term of $\Zero$.
+
+\subhead{Generalize to any valid position}
+Define $\Fin(0)\defeq\Zero$ and
+$\Fin(\suc(n))\defeq\One+\Fin(n)$. The tag $\inl(\star)$ means the
+first position. The tag $\inr(i)$ means skip one entry and use $i$
+in the tail. Now every valid request has an answer.
+\[
+ \look:\pdt{n:\N}\big(\V{n}\to\Fin(n)\to A\big)
+\]
+We show the length as a subscript and use a comma for the next two
+arguments. The three clauses below cover every case.
+\[
+ \begin{aligned}
+ \look_0(v,i)&\defeq\absurd_A(i),\\
+ \look_{\suc(n)}(\pair{a}{v},\inl(\star))&\defeq a,\\
+ \look_{\suc(n)}(\pair{a}{v},\inr(i))&\defeq\look_n(v,i).
+ \end{aligned}
+\]
+The first clause uses the fact that $i:\Zero$. A caller who holds
+an arbitrary natural number must still check its bounds or supply
+a valid index before calling $\look$.
+
+\subhead{When a length needs a proof}
+Given $v:\V{n+0}$, the term $\tr_{\mathsf{Vec}_A}(r(n))(v)$ has
+type $\V{n}$. The direction of $r(n)$ from Lesson~8 is just right.
+It turns the arithmetic theorem into a way to reuse data.
+
+\tryit{Give the index of $b$ in $[a,b]$ using $\inl$ and $\inr$.
+Reduce the corresponding call to $\look_2$ one step at a time.}

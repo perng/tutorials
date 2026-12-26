@@ -1,0 +1,339 @@
+\startpart{IV \quad Homotopy type theory}
+\lesson{When equalities have structure}
+
+\term{Homotopy type theory} (HoTT) gives a geometric reading to
+intensional dependent type theory. Picture a type as a space, its
+terms as points, and a term $p:x=_A y$ as a path from $x$ to $y$.
+A path here is an identity proof. We need no coordinates, distances,
+or prior definition of continuity.
+
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[Wash] (0,0) .. controls (1.6,1.2) and (3.9,1.2) .. (5.5,0)
+                  .. controls (3.9,-1.2) and (1.6,-1.2) .. (0,0);
+ \draw[arrow] (0,0) .. controls (1.6,1.2) and (3.9,1.2) .. (5.5,0);
+ \draw[arrow] (0,0) .. controls (1.6,-1.2) and (3.9,-1.2) .. (5.5,0);
+ \node[above,Teal] at (2.75,.92) {$p$};
+ \node[below,Teal] at (2.75,-.92) {$q$};
+ \draw[arrow,Rust,dashed] (2.75,.81)--(2.75,-.81) node[midway,right=3pt] {$\alpha$};
+ \fill[Ink] (0,0) circle(2pt) node[left=4pt] {$x$};
+ \fill[Ink] (5.5,0) circle(2pt) node[right=4pt] {$y$};
+ \node[anchor=west,align=left,text=Ink] at (7,0)
+  {$p,q:x=_A y$\\[4pt]$\alpha:p=_{(x=_A y)}q$\\[7pt]
+   \sffamily\small A path between paths\\[-1pt]\sffamily\small keeps both endpoints fixed.};
+\end{tikzpicture}
+\end{diagram}
+
+A constant path is $\refl_x$. We can reverse a path to obtain
+$p^{-1}$, or follow $p:x=y$ by $r:y=z$ to obtain $p\cdot r:x=z$.
+To define this composition, use path induction on $r$ and set
+$p\cdot\refl_y\defeq p$.
+For example, to prove $p\cdot p^{-1}=\refl_x$, use path induction
+on $p$ with the other endpoint free. In the reflexivity case both
+operations on constant paths reduce to the constant path.
+
+\subhead{Which types behave like sets?}
+Identity types are themselves types. We can ask whether any two
+of their elements are equal, and then ask the question again one
+level up. Two stopping points have special names.
+\[
+ \begin{aligned}
+  \prop(P)&\defeq\pdt{x:P}\pdt{y:P}(x=_P y),\\
+  \isset(A)&\defeq\pdt{x:A}\pdt{y:A}\prop(x=_A y).
+ \end{aligned}
+\]
+A \term{mere proposition} has at most one element up to equality.
+Both $\Zero$ and $\One$ qualify. A \term{set} in HoTT may have
+many elements, but any two proofs of equality between the same
+elements agree. The natural numbers and $\Two$ are sets. The two
+bits differ, so $\Two$ itself is not a mere proposition.
+
+\subhead{What does a higher path mean?}
+In the picture, the shaded region suggests a continuous deformation
+of one route into the other, called a homotopy. Such a deformation may
+or may not exist. Assuming that any two parallel equality proofs agree
+for every type is called \emph{uniqueness of identity proofs} (UIP).
+We will find a counterexample in a univalent universe.
+
+\tryit{For $a,b:A$ with $A$ a set, must $a=_A b$ be inhabited?
+If $p,q:a=_A b$ are given, what does the set condition supply?}
+
+\lesson{What does existence remember?}
+
+Take a claim with two possible witnesses. Let $P(b)\defeq\One$ for
+each $b:\Two$. A witness-carrying proof that some bit satisfies $P$
+is an element of
+\[
+ W\defeq\smt{b:\Two}P(b).
+\]
+We get $w_{\ff}=\pair{\ff}{\star}$ and $w_{\ttt}=\pair{\ttt}{\star}$.
+They differ, since applying $\pi_1$ to any equality between them
+would contradict $\ff\ne\ttt$. Yet as a yes-or-no question, the claim
+has only one affirmative answer. How can we express just that answer?
+
+\subhead{Propositional truncation}
+In our version of HoTT, each type $X$ has a \term{propositional
+truncation} $\trunc{X}$. Each $x:X$ gives $|x|:\trunc{X}$, and
+any two inhabitants of $\trunc{X}$ are equal. In particular,
+$|w_{\ff}|=|w_{\ttt}|$.
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[point,minimum size=8.7mm] (l) at (0,.66) {$w_{\ff}$};
+ \node[point,minimum size=8.7mm] (r) at (0,-.66) {$w_{\ttt}$};
+ \node[point,minimum size=10mm] (mid) at (3.1,0) {$|w_{\ff}|$};
+ \draw[arrow] (l) -- (mid);
+ \draw[arrow] (r) -- (mid);
+ \node[anchor=west,align=left,text=Ink] at (4.2,0)
+    {$\exists x:A.\,P(x)\ \defeq\ \trunc{\smt{x:A}P(x)}$\\[6pt]
+     $P\lor Q\ \defeq\ \trunc{P+Q}$\\[5pt]
+     \sffamily\small Mere existence and mere disjunction in HoTT};
+\end{tikzpicture}
+\end{diagram}
+The basic elimination rule says that if $Q$ is a mere proposition,
+a map $f:X\to Q$ gives a map $\bar f:\trunc X\to Q$ satisfying
+$\bar f(|x|)=f(x)$. So we can use the witness while proving a mere
+proposition. The conclusion cannot distinguish different witnesses.
+
+For example, let $R$ be a mere proposition. If $g$ proves $R$ for
+every possible witness, so that $g:\pdt{x:A}(P(x)\to R)$, then
+$\lam{w}g(\pi_1 w)(\pi_2 w)$ proves $R$ from $\smt{x:A}P(x)$.
+The rule above extends this proof to the truncated existential.
+This is how the usual logic rule for using an existential reappears.
+
+\subhead{A projection that cannot survive}
+Could $\pi_1:W\to\Two$ pass through $\trunc W$? If
+$k:\trunc W\to\Two$ satisfied $k(|w|)=\pi_1w$ for every $w$,
+applying $k$ to $|w_{\ff}|=|w_{\ttt}|$ would give $\ff=\ttt$.
+So recovering the original bit is impossible.
+
+A \emph{constant} function $\trunc W\to\Two$ still exists.
+It can always return $\ff$. What if we ask for a single operation
+that chooses some inhabitant of \emph{every} inhabited type?
+That stronger question needs a new idea.
+
+\tryit{Let $P$ be a mere proposition. Use the elimination rule to
+construct $\trunc P\to P$. Which map should play the role of $f$?}
+
+\lesson{Univalence and a two-point type}
+
+You already know that any two sets with two elements admit a
+bijection. There may be several ways to match their elements. Can
+an equality between the sets remember \emph{which} matching we chose?
+
+\subhead{From paths to equivalences}
+An \term{equivalence} $e:A\simeq B$ is an invertible map in the
+type-theoretic sense. To show that a function is an equivalence it
+suffices to exhibit an inverse whose two composites are pointwise
+equal to the identities. For sets this recovers bijections.
+
+Let $A,B:\U$. Any path $p:A=_{\U}B$ transports elements along the
+family $T(X)\defeq X$. Write $p_*\defeq\tr_T(p):A\to B$.
+Transport back along $p^{-1}$ gives an inverse, as path induction
+shows. Hence we always have a canonical map
+\[
+ \mathsf{idtoequiv}:(A=_{\U}B)\to(A\simeq B).
+\]
+\aside{The univalence axiom}{Vladimir Voevodsky's univalence axiom
+says that this very map is an equivalence. Its inverse $\ua$ takes
+$e:A\simeq B$ to a path $\ua(e):A=_{\U}B$ for which
+$\ua(e)_*(a)=_B e(a)$ for all $a:A$.}
+
+\subhead{Two loops that we can tell apart}
+The bit swap $\flip$ interchanges $\ff$ and $\ttt$. It is its own
+inverse. Compare the action of two paths from $\Two$ to itself
+in the universe.
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \shift/\name in {0/{\refl_{\Two}},7.4/{p=\ua(\flip)}}{
+  \begin{scope}[xshift=\shift cm]
+   \node at (2.65,1.1) {$\name$};
+   \node[point] (a) at (1.4,.38) {$\ff$};
+   \node[point] (b) at (1.4,-.64) {$\ttt$};
+   \node[point] (c) at (3.9,.38) {$\ff$};
+   \node[point] (d) at (3.9,-.64) {$\ttt$};
+   \ifdim\shift pt=0pt
+     \draw[arrow] (a)--(c); \draw[arrow,Rust] (b)--(d);
+   \else
+     \draw[arrow] (a)--(d);
+     \draw[arrow,Rust,preaction={draw=white,line width=3.4pt,-}] (b)--(c);
+   \fi
+  \end{scope}}
+\end{tikzpicture}
+\end{diagram}
+If $p=\refl_{\Two}$, the two transports would agree at $\ff$.
+The diagram gives $\ttt=\ff$, contradicting Lesson~9. So $\U$
+has two distinct paths between the same endpoints and cannot be a set.
+
+The loop $p$ lives in $\U$, a level above the bits. It does not equate
+the two bits inside $\Two$. Also, $\ua(e)$ gives an identity proof
+without making $A$ and $B$ interchangeable by definition.
+
+Why is this useful? Given any construction $D:\U\to\U$, we can now
+move $u:D(A)$ to $\tr_D(\ua(e))(u):D(B)$. For example, take
+$D(X)=X\times X$. A chosen equivalence between two alphabets then
+carries ordered pairs of letters from one alphabet to the other.
+
+\tryit{Follow the swap loop twice. What does the resulting transport
+do to each bit? Which fact about $\flip$ explains the answer?}
+
+\lesson{Can one rule always choose?}
+
+We can now state the opening question precisely. In a univalent
+universe closed under propositional truncation, can there be a term
+\[
+   c:\pdt{X:\U}\big(\trunc X\to X\big)\,?
+\]
+It need only return \emph{some} element. It need never recover the
+particular witness used to establish $\trunc X$. We will prove that
+even this request is impossible.
+
+\subhead{Step 1 \quad A dependent function respects paths}
+Suppose we have $c$ and write $c_X$ for $c(X)$. Let $p:X=_{\U}Y$.
+It gives transports $p_*:X\to Y$ and
+$\bar p_*:\trunc X\to\trunc Y$, the latter in the family
+$Z\mapsto\trunc Z$. Starting with $u:\trunc X$, the two routes
+around this diagram give equal results.
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+ \node (a) at (0,1.55) {$\trunc X$}; \node (b) at (3.5,1.55) {$X$};
+ \node (c) at (0,0) {$\trunc Y$}; \node (d) at (3.5,0) {$Y$};
+ \draw[arrow] (a)--node[above] {$c_X$}(b);
+ \draw[arrow] (c)--node[below] {$c_Y$}(d);
+ \draw[arrow] (a)--node[left=2pt] {$\bar p_*$}(c);
+ \draw[arrow] (b)--node[right=2pt] {$p_*$}(d);
+ \node[anchor=west,text=Ink] at (5.3,.775)
+      {$p_*(c_X(u))=c_Y(\bar p_*(u)).$};
+\end{tikzpicture}
+\end{diagram}
+Why must the square commute? Use path induction on $p$ with $Y$
+free. When $p$ is reflexivity, both transports are identities. The
+required equation reduces to $c_X(u)=c_X(u)$, proved by reflexivity.
+
+\subhead{Step 2 \quad Use a symmetry with no fixed point}
+Take $X=Y=\Two$ and $p=\ua(\flip)$. Set $u=|\ff|$ and
+$b=c_{\Two}(u)$. Since $\trunc{\Two}$ is a mere proposition,
+$\bar p_*(u)=u$. Now follow the two routes.
+\[
+ \flip(b)=p_*(b)=c_{\Two}(\bar p_*(u))=c_{\Two}(u)=b.
+\]
+But $\flip(\ff)=\ttt$ and $\flip(\ttt)=\ff$. Neither bit is fixed.
+Both cases contradict Lesson~9, which rules out $c$.
+
+\subhead{Why taking the first item still works}
+An ordered pair supplies more than existence. Swapping its entries
+changes the input, and the first projection changes with it. Likewise,
+the proof in Lesson~6 contained actual witnesses. Our contradiction
+concerns a uniform choice from \emph{mere} inhabitation across a
+universe, a different statement from the ordinary set-theoretic
+axiom of choice.
+
+\tryit{If the input instead includes a distinguished $x:X$, write
+a chooser. Which equality in Step~2 would then be unjustified?}
+
+\lesson{Building a circle out of a loop}
+
+The rules for $\N$ supply $0$ and a way to build more points.
+A \term{higher inductive type} can also specify paths as constructors.
+For the circle $S^1$ we give a point and a loop at that point
+\[
+    b:S^1,\qquad \ell:b=_{S^1}b.
+\]
+There is no requirement that $\ell$ be the constant path. Can we
+prove that it is different?
+
+\subhead{Define a function out of the circle}
+The recursion rule for $S^1$ says that to define $F:S^1\to D$,
+we supply a point $d:D$ and a path $q:d=_D d$. We obtain
+$F(b)\equiv d$ and $\ap_F(\ell)=q$. In words, say where the
+point goes and where its loop goes.
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[Teal,very thick,postaction={decorate},
+    decoration={markings,mark=at position .35 with {\arrow{Stealth[length=5pt]}}}]
+       (1.5,.14) circle(1.04);
+  \node at (1.5,.14) {$S^1$};
+  \node[Teal] at (2.8,.8) {$\ell$};
+  \fill[Ink] (1.5,-.90) circle(2pt) node[below=2pt] {$b$};
+  \draw[arrow] (3.65,.14)--(5.6,.14) node[midway,above=2pt] {$F$};
+  \node[point] (t0) at (7.1,.68) {$\ttt$};
+  \node[point] (f0) at (7.1,-.4) {$\ff$};
+  \node[point] (t1) at (10.95,.68) {$\ttt$};
+  \node[point] (f1) at (10.95,-.4) {$\ff$};
+  \draw[arrow] (t0) to[out=0,in=180] (f1);
+  \draw[arrow,Rust,preaction={draw=white,line width=3.4pt,-}]
+     (f0) to[out=0,in=180] (t1);
+  \node[note] at (9.02,-1.10) {Transport after one turn};
+\end{tikzpicture}
+\end{diagram}
+
+\subhead{Detect one turn with a bit}
+Take $D=\U$, $d=\Two$, and $q=\ua(\flip)$. Our map $F:S^1\to\U$
+is now a family with two bits over the base point. Transport in $F$
+along $\ell$ acts by $\flip$, since transporting in a family is the
+same as transporting along the path of types $\ap_F(\ell)$.
+This last fact follows by path induction.
+
+If $\ell=\refl_b$, transport around $\ell$ would fix $\ff$.
+Instead it sends $\ff$ to $\ttt$. Thus $\ell\ne\refl_b$.
+A calculation with two bits has detected a geometric distinction.
+
+\subhead{What does this experiment miss?}
+Two turns restore the original bit. To count signed turns, replace
+$\Two$ with $\mathbb Z$ and $\flip$ with the equivalence $k\mapsto k+1$.
+Starting at zero now distinguishes any two different integer numbers
+of turns. The deeper theorem that this accounts for \emph{every}
+loop up to equality is $(b=_{S^1}b)\simeq\mathbb Z$.
+See \hyperref[reading]{Rijke, Theorem~22.4.1}, for the full proof.
+
+\tryit{Can the bit experiment distinguish $\ell$ from its reverse
+$\ell^{-1}$? What would the integer experiment report in each case?}
+
+\startpart{V \quad Comparing theories}
+\lesson{How the theories fit together}
+
+Type theories differ in what their types can express, what their
+terms can compute, and how they treat equality. Three questions help separate those choices.
+
+\subhead{What can the answer depend on?}
+\term{Simply typed lambda calculus.} With a fixed $A$, the identity
+function has type $A\to A$. We can repeat the construction for any
+chosen $A$. The type itself contains no quantifier over types.
+
+\term{System F.} Polymorphism lets one term accept a type argument.
+The capital lambda binds a type variable in
+\[
+   \Lambda A.\,\lam{x:A}x:\forall A.\,A\to A .
+\]
+Supply the type of numbers and then $3$ to get $3$. This is
+quantification over types. In System F with ordinary natural numbers,
+one still cannot put a number variable $n$ into a type like $\V{n}$.
+
+\term{Dependent type theories.} Here a term can occur in a type.
+MLTT uses this for propositions about values, for indexed data, and
+for induction. A universe also lets us quantify over small types.
+
+\subhead{What counts as equality?}
+\term{Intensional and extensional theories.} Our intensional rules
+keep computation distinct from internal identity proofs. An extensional
+version with \emph{equality reflection} lets us infer $x\equiv y$
+from $p:x=_A y$. This simplifies some substitutions but can make
+type checking undecidable. Function extensionality, which turns
+pointwise equality into a path between functions, is a separate principle.
+
+\term{HoTT and cubical type theory.} HoTT explores higher identities,
+often with univalence and higher inductive types. Cubical systems
+give explicit rules for paths, squares, and higher cubes.
+In the system of Cohen and colleagues, these rules make univalence
+provable and give it computational content.
+
+\subhead{How are proofs checked?}
+\term{Calculus of Inductive Constructions (CIC).} Rocq's core theory combines
+dependent functions, universes, and inductive definitions. It distinguishes logical propositions in
+$\mathsf{Prop}$ from general data in $\mathsf{Type}$. In particular,
+one cannot in general extract a data witness directly from a proof
+of a logical existential in $\mathsf{Prop}$. Tactics help build terms.
+A small checker called the \emph{kernel} checks them against the rules.
+
+\tryit{Which feature lets us express a result type $\V{n}$ for a
+number $n$? Which additional principle turned a bit swap into a path
+in the universe?}

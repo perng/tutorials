@@ -1,0 +1,58 @@
+\startpart{Reference}
+\auxpage{reading}{Quick reference}{Notation and further reading}
+
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Symbol} & \Th{How to read it} & \Th{Lesson}\\
+\midrule
+$\Gamma\vdash t:A$ & In context $\Gamma$, term $t$ has type $A$. & \hyperref[lesson:1]{1}\\[3pt]
+$\lam{x:A}t$ & A function taking $x$ to $t$. & \hyperref[lesson:2]{2}\\[3pt]
+$\defeq,\ \go$ & Defined to be, reduces to. & \hyperref[lesson:2]{2}\\[3pt]
+$A\times B,\ A+B$ & A pair, a tagged alternative. & \hyperref[lesson:3]{3}\\[3pt]
+$\Zero,\ \One,\ \Two$ & The empty type, the unit type, the bits. & \hyperref[lesson:3]{3}\\[3pt]
+$\smt{x:A} B(x)$ & A pair $\pair{x}{b}$ with $b:B(x)$. & \hyperref[lesson:5]{5}\\[3pt]
+$\pdt{x:A} B(x)$ & A rule returning a $B(x)$ for each $x:A$. & \hyperref[lesson:5]{5}\\[3pt]
+$\U_i$ & A universe at level $i$. & \hyperref[lesson:7]{7}\\[3pt]
+$a\equiv b,\ a=_A b$ & Definitional equality, the identity type. & \hyperref[lesson:8]{8}\\[3pt]
+$\ap_f(p),\ \tr_B(p)$ & Apply $f$ to a path, transport in a family. & \hyperref[lesson:9]{9}\\[3pt]
+$\trunc X$ & The mere proposition that $X$ is inhabited. & \hyperref[lesson:12]{12}\\[3pt]
+$A\simeq B,\ \ua(e)$ & An equivalence type, the path induced by $e$. &
+\hyperref[lesson:13]{13}\\
+\bottomrule
+\end{tabularx}
+
+\subhead{Read alongside the lessons}
+{\small
+\term{Logic and computation.}
+Philip Wadler, \href{https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf}{\emph{Propositions as Types}}.
+Read the opening discussion after Lesson~3 to see how the correspondence
+grew out of developments in both logic and computer science.
+
+\term{Constructive foundations.}
+Per Martin-L\"of, \href{https://archive-pml.github.io/martin-lof/pdfs/Bibliopolis-Book-1984.pdf}{\emph{Intuitionistic Type Theory}}
+(Bibliopolis, 1984), notes by Giovanni Sambin. Start with the account
+of judgments and the rules on pp.~24--32. The book presents an
+extensional theory. For a comparison, see Carlo Angiuli and Daniel
+Gratzer, \href{https://www.danielgratzer.com/papers/type-theory-book.pdf}{\emph{Principles of Dependent Type Theory}},
+Chapters~2 and~4.
+
+\term{Paths and proofs.}
+The Univalent Foundations Program,
+\href{https://homotopytypetheory.org/book/}{\emph{Homotopy Type Theory: Univalent Foundations of Mathematics}}.
+Chapters~1--3 develop the type theory, paths, and mere propositions.
+Sections~6.4 and~8.1 develop the circle and its loops.
+
+\term{The choice puzzle.}
+Egbert Rijke, \href{https://arxiv.org/abs/2212.11082}{\emph{Introduction to Homotopy Type Theory}}
+(arXiv edition). Compare Lesson~14 with Corollary~17.5.3 and
+Lesson~15 with Theorem~22.4.1. Section~14 treats truncation.
+
+\term{Other systems.}
+For Lesson~16, see Frank Pfenning's
+\href{https://www.cs.cmu.edu/afs/cs/Web/People/fp/courses/15814-f18/lectures/11-polymorphism.pdf}{\emph{Parametric Polymorphism}},
+the \href{https://rocq-prover.org/doc/V9.2.0/refman/language/core/index.html}{Rocq manual on the core language},
+and the paper \href{https://arxiv.org/abs/1611.02108}{\emph{Cubical Type Theory}}
+by Cyril Cohen, Thierry Coquand, Simon Huber, and Anders M\"ortberg.
+\par}
+\vfill
+\hyperlink{contents}{\sffamily\bfseries\small $\leftarrow$ Return to the reading guide}

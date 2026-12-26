@@ -1,0 +1,66 @@
+\thispagestyle{empty}
+\hypertarget{contents}{}\pdfbookmark[1]{Opening question and contents}{front}
+{\color{Teal}\smallcap{An introduction for students of logic}}\hfill
+{\sffamily\small\color{Muted}16 lessons with worked solutions}
+\par\vspace{4pt}
+{\color{Teal}\hrule height 1.15pt}
+\vspace{13pt}
+{\fontsize{41}{44}\selectfont\bfseries\color{Ink}Type Theories\par}
+{\sffamily\fontsize{19}{22}\selectfont\color{Teal}Proofs, programs, and paths\par}
+\vspace{12pt}
+{\large Pick an entry from a list of two distinct items. You could take
+the first. Now erase the order and keep just the two elements. What
+rule could you use if you knew nothing else about them?\par}
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[note] at (2.8,1.2) {An ordered pair};
+ \node[note] at (9.9,1.2) {Two points with a symmetry};
+ \draw[Hair,thick] (6.3,-1.32)--(6.3,1.32);
+ \draw[Teal,thick] (1.1,.49) --(.92,.49)--(.92,-.49)--(1.1,-.49)
+                    (3.13,.49)--(3.31,.49)--(3.31,-.49)--(3.13,-.49);
+ \node[point,fill=Teal,text=white] (x) at (1.6,0) {$a$};
+ \node[point] at (2.63,0) {$b$};
+ \draw[arrow] (3.62,0)--(4.58,0);
+ \node[point,fill=Teal,text=white] at (5.08,0) {$a$};
+ \node[note] at (2.8,-1.02) {The first position picks out $a$.};
+ \node[point] (a) at (8.75,0) {$a$};
+ \node[point] (b) at (11.05,0) {$b$};
+ \draw[arrow] (a) to[bend left=35] (b);
+ \draw[arrow] (b) to[bend left=35] (a);
+ \node[note] at (9.9,-1.02) {Swapping the points fixes neither.};
+\end{tikzpicture}
+\end{diagram}
+A \term{type} describes a kind of mathematical object, such as a
+number, a list of numbers, or a proof of a particular claim. A
+\term{type theory} gives formal rules for building these objects,
+using them, and determining when two expressions are equal by
+definition. These rules let us specify what a program must do.
+They can also serve as a foundation for mathematics by telling us how
+to construct and check proofs.
+
+We will use those rules to make the puzzle precise. In
+\hyperref[lesson:10]{Lesson~10} we build a function that takes the first
+entry of any nonempty list. In \hyperref[lesson:14]{Lesson~14} we ask
+whether one function can choose an element from every type given only
+that it has an element. The answer will depend on how the theory treats
+symmetry.
+\par\vfill
+{\color{Rust}\smallcap{Reading guide}}\par
+You need functions, ordered pairs, and the symbols $\land,\lor,\Rightarrow,
+\forall,\exists$. We will introduce the programming notation and the geometry
+as we go. Try each question before following its solution link.
+\par\medskip
+{\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Start here} & \Th{Guiding question} & \Th{Page}\\
+\midrule
+\route{lesson:1}{Types and logic}{How can a function be a proof?}
+\route{lesson:5}{Dependent types}{What information does a witness carry?}
+\route{lesson:8}{Equality and data}{When does a calculation need a proof?}
+\route{lesson:11}{Homotopy type theory}{How can an equality move a point?}
+\route{lesson:16}{Comparing theories}{Which rules change from system to system?}
+\route{answers-a}{Worked solutions}{How do the constructions fit together?}
+\route{reading}{Notation and reading}{Where can I learn more?}
+\bottomrule
+\end{tabularx}\par}

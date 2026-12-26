@@ -1,0 +1,107 @@
+\startpart{Worked solutions}
+\auxpage{answers-a}{Solutions \quad 01--08}{From judgments to induction}
+Each solution heading links back to its lesson. When several terms
+could work, one well-typed construction suffices.
+
+\answer{1}{Domain checks.}
+First $g(4):\Two$, so $h(g(4)):\N$. Similarly, $h(\ttt):\N$, so
+$g(h(\ttt)):\Two$. In $g(g(4))$ the outer $g$ requires a number but
+receives a bit. The expression has no type under these assumptions.
+
+\answer{2}{A constant function.}
+Assume $x:A$ and $y:B$. We already have the required result $x:A$.
+Abstract first over $y$ and then over $x$ to get the function below. Apply it to $a$ and then $b$.
+\[
+  (\lam{x:A}\lam{y:B}x)(a)(b)
+  \go (\lam{y:B}a)(b)\go a .
+\]
+The second input is unused. The example assumes the ordinary structural
+rules that allow an assumption to go unused.
+
+\answer{3}{Compose the evidence.}
+The inputs are $f:P\to Q$, $g:Q\to R$, and $p:P$. First $f(p):Q$,
+so $g(f(p)):R$. The complete term is
+$\lam{f}\lam{g}\lam{p}g(f(p))$. The order in the body is forced by
+the domains of the two functions.
+
+\answer{4}{Noncontradiction.}
+Use $m$ from Lesson~3 with $Q=\Zero$. Given
+$z:P\times(P\to\Zero)$ we have $\pi_1z:P$ and
+$\pi_2z:P\to\Zero$. Thus $\lam{z}(\pi_2z)(\pi_1z)$ has the
+required type. No decision about $P$ is needed.
+
+\answer{5}{An empty fiber.}
+There are $2+3+0=5$ valid tickets but $2\cdot3\cdot0=0$
+policies. An individual ticket may avoid the third route. A policy
+must supply a seat for that route, producing an element of $\Zero$.
+
+\answer{6}{Reassemble the witnesses.}
+Write $f=\pi_1w$ and $g=\pi_2w$. For each $x:A$, the term $g(x)$
+has type $R(x,f(x))$. Thus $\lam{x}\pair{f(x)}{g(x)}$ works.
+In particular, substituting the projections gives the explicit answer
+$\lam{x}\pair{(\pi_1w)(x)}{(\pi_2w)(x)}$.
+
+\answer{7}{Follow the recursive argument.}
+$1+2\go\suc(0+2)\go\suc(2)\equiv3$.
+For $n+0$ neither defining equation matches the unknown first
+argument. Knowing that the second argument is $0$ does not help
+this particular definition of addition.
+
+\answer{8}{A numeral and a variable.}
+Yes. $3+0$ reduces to $\suc(\suc(\suc(0+0)))$ and then to $3$,
+so conversion lets us use $\refl_3$. For an arbitrary $n$,
+$\refl_n$ only gives $n=n$ directly. The inductive proof $r(n)$
+handles the missing step.
+
+\auxpage{answers-b}{Solutions \quad 09--16}{From transport to symmetry}
+\answer{9}{Reverse a path.}
+Fix $x:A$ and take $C(y,p)\defeq(y=_A x)$. At $y=x$ and
+$p=\refl_x$ we need $x=_A x$, so provide $\refl_x$. The resulting
+$J(\refl_x)(y)(p)$ has type $y=_A x$ and computes to $\refl_x$
+on a constant path.
+
+\answer{10}{Look up the second entry.}
+The index is $\inr(\inl(\star)):\Fin(2)$. The outer tag skips
+the first entry. The inner tag selects the first position in the tail.
+\[
+ \look_2([a,b],\inr(\inl(\star)))
+ \go \look_1([b],\inl(\star))\go b .
+\]
+
+\answer{11}{Set-level equality.}
+The identity type may be empty. For instance, $\ff=_{\Two}\ttt$
+has no inhabitant. Given $s:\isset(A)$ and two paths $p,q:a=_A b$,
+the term $s(a)(b)(p)(q)$ does give a path $p=q$. The set condition
+guarantees agreement whenever both proofs are available.
+
+\answer{12}{Remove a truncation.}
+Let $f:P\to P$ be the identity. Since its target is a mere proposition,
+the elimination rule supplies $\bar f:\trunc P\to P$ with
+$\bar f(|p|)=p$. A type with two distinguishable values would fail
+the required condition on the target.
+
+\answer{13}{Two swaps.}
+Transport along a composite path is, up to equality, the composite of
+the transports. This follows by path induction. The two trips send
+$\ff\mapsto\ttt\mapsto\ff$ and $\ttt\mapsto\ff\mapsto\ttt$.
+Thus the composite acts as the identity because $\flip$ is its own
+inverse.
+
+\answer{14}{Choose a distinguished point.}
+With a point supplied we can take
+$\lam{X:\U}\lam{x:X}x:\pdt{X:\U}(X\to X)$.
+The input transport now acts on $\Two$ itself. It sends $\ff$ to
+$\ttt$, so we cannot assert that the transported input equals the
+original one. The commuting square still holds.
+
+\answer{15}{Reverse the trip.}
+Reversing a path inverts its transport. The inverse of the bit swap
+is the same swap, so the two directions look identical to this
+experiment. From $0:\mathbb Z$, forward transport gives $1$ and
+backward transport gives $-1$.
+
+\answer{16}{Separate the principles.}
+Term dependency allows the number $n$ to index $\V{n}$.
+Univalence supplies a path of types for the swap equivalence.
+The first feature alone gives us no general way to turn
+equivalences into paths.

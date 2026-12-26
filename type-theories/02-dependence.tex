@@ -1,0 +1,161 @@
+\startpart{II \quad Dependent types}
+\lesson{Types that depend on a value}
+
+Imagine a ticket office with two routes. Route $\ff$ has two seats,
+numbered $0,1$. Route $\ttt$ has three, numbered $0,1,2$. A seat
+number is valid only relative to a route. The expression $B(x)$
+denotes the type of valid seats on route $x:\Two$.
+
+\subhead{One ticket or a whole policy?}
+A \term{type family} assigns a type $B(x)$ to each $x:A$. We call
+$B(x)$ the \emph{fiber} over $x$. Dependent type theory lets such a
+term $x$ occur inside a type. Consider these two ways to use the
+same family.
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=.83cm]
+\foreach \shift/\captext in {0/{One ticket},7.6/{One choice per route}}{
+ \begin{scope}[xshift=\shift cm]
+ \node[note,font=\sffamily\bfseries] at (2.65,3.75) {\captext};
+ \foreach \xx/\lab/\m in {1.55/\ff/1,3.75/\ttt/2}{
+  \draw[Hair,line width=1.1pt] (\xx,.36)--(\xx,{\m+1});
+  \node at (\xx,-.13) {$\lab$};
+  \foreach \j in {0,...,\m}
+    \node[point,fill=white,draw=Hair] at (\xx,{\j+1}) {$\j$};
+ }
+ \draw[Hair] (.45,.35)--(4.85,.35);
+ \end{scope}}
+\node[point,fill=Teal,text=white] at (3.75,3) {$2$};
+\draw[Rust,line width=1.2pt,densely dashed] (9.15,2)--(11.35,1);
+\node[point,fill=Teal,text=white] at (9.15,2) {$1$};
+\node[point,fill=Teal,text=white] at (11.35,1) {$0$};
+\node[note] at (2.65,-.89) {$\pair{\ttt}{2}$ is one of $2+3=5$ pairs.};
+\node[note] at (10.25,-.89) {$s(\ff)=1,\ s(\ttt)=0$ is one of $2\cdot3=6$ policies.};
+\end{tikzpicture}
+\end{diagram}
+A \term{dependent sum} $\smt{x:A}B(x)$ contains pairs $\pair{x}{b}$
+with $x:A$ and $b:B(x)$. Think of the disjoint union of the fibers.
+From $z$ in this sum, we recover $\pi_1z:A$ and
+$\pi_2z:B(\pi_1z)$. The type of the second projection mentions the first.
+
+A \term{dependent product} $\pdt{x:A}B(x)$ contains functions $s$
+that give $s(x):B(x)$ for every $x:A$. To define one, take an arbitrary
+$x:A$, construct $b(x):B(x)$, and write $\lam{x}b(x)$. Such a
+function is also called a \emph{section} of the family.
+
+\subhead{Where ordinary pairs and functions fit}
+If every fiber is a fixed type $C$, the sum gives $A\times C$ and the
+product gives $A\to C$. For finite sets of sizes $m$ and $n$, these
+have $mn$ and $n^m$ elements. Both counts come from the same picture.
+
+\aside{Reading the symbols}{For $\Sigma$ choose one route and a
+seat on it. For $\Pi$ give a seat on each route. In these expressions
+the symbols form types. Counting their elements explains the names
+\emph{sum} and \emph{product}.}
+
+\tryit{Add a third route with no seats. How many tickets and how many
+policies remain? Explain what goes wrong when you try to build a policy.}
+
+\lesson{Quantifiers and witnesses}
+
+A predicate $P(x)$ can be represented by a family of types of evidence.
+Substituting a value for $x$ then determines which claim you must prove.
+Under the constructive reading of logic, we get two new entries in the
+Curry--Howard dictionary.
+\[
+ \begin{array}{rcll}
+  \forall x\in A\, P(x)&\rightsquigarrow&\pdt{x:A}P(x)
+       &\text{a proof for every input},\\[4pt]
+  \exists x\in A\, P(x)&\rightsquigarrow&\smt{x:A}P(x)
+       &\text{a witness and a proof}.
+ \end{array}
+\]
+The second line uses a \emph{witness-carrying} existential. Lesson~12
+will introduce a version that records only that a witness exists.
+
+\subhead{Extract a function from a proof}
+Let $R(x,y)$ express that $y:B$ is an acceptable answer for $x:A$.
+Suppose you have proved that every question has an answer by giving
+\[
+ h:\pdt{x:A}\smt{y:B}R(x,y).
+\]
+Freeze $x$ for a moment. What can you do with $h(x)$? Its first
+projection gives an answer. Its second certifies that very answer.
+Define
+\[
+ f\defeq\lam{x}\pi_1(h(x)),\qquad
+ g\defeq\lam{x}\pi_2(h(x)).
+\]
+Now $f:A\to B$ and $g:\pdt{x:A}R(x,f(x))$. Putting them together gives
+\[
+ \pair{f}{g}:\smt{f:A\to B}\pdt{x:A} R(x,f(x)).
+\]
+The original proof already supplied the means of choosing. This
+explains why this form of the \term{type-theoretic axiom of choice}
+is provable by projections. A choice principle formulated with mere
+existence has different premises.
+
+\subhead{Watch the order of the binders}
+For example, let $R(x,y)$ mean $x=y$ on $\N$. For each $x$ we can
+return $x$ itself, together with the proof that $x=x$.
+The extracted function is the identity. If we put $\Sigma y$
+\emph{before} $\Pi x$, we would have to give a single number equal
+to every $x$. It would have to equal both $0$ and $1$.
+\[
+ \underbrace{\pdt{x:\N}\smt{y:\N}(x=y)}_{\text{choose $y$ after seeing $x$}}
+ \qquad\qquad
+ \underbrace{\smt{y:\N}\pdt{x:\N}(x=y)}_{\text{choose $y$ before seeing $x$}}
+\]
+
+\tryit{Reverse the construction. Given $w:\smt{f:A\to B}\pdt{x:A}R(x,f(x))$,
+write an explicit term of type $\pdt{x:A}\smt{y:B}R(x,y)$.}
+
+\lesson{Martin-L\"of type theory}
+
+\term{Dependent type theory} names a broad class of systems.
+\term{Martin-L\"of type theory} (MLTT) is a family within it,
+designed as a foundation for constructive mathematics. We use an
+intensional version with dependent functions and pairs, inductive
+types, identity types, and universes. The word \emph{intensional}
+will matter when we study equality.
+
+\subhead{Four questions about a type}
+A good way to learn the rules is to apply them to the natural numbers.
+Write $\suc(n)$ for the successor of $n$. Thus $2$ abbreviates
+$\suc(\suc(0))$.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\Th{Rule} & \Th{What it gives us for natural numbers}\\
+\midrule
+\term{Formation} & $\N$ is a type.\\[3pt]
+\term{Introduction} & $0:\N$ and $\suc:\N\to\N$ construct numbers.\\[3pt]
+\term{Elimination} & To build $u(n):C(n)$ for all $n$, supply $b:C(0)$
+and $s:\pdt{k:\N}\big(C(k)\to C(\suc(k))\big)$.\\[3pt]
+\term{Computation} & $u(0)\go b$ and $u(\suc(k))\go s(k)(u(k))$.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+When $C(n)$ states a property, elimination is precisely induction.
+The input $u(k)$ to the step is the induction hypothesis. When
+$C(n)$ is a fixed type of results, the same rules define functions by
+primitive recursion.
+
+\subhead{Compute with the rules}
+Fix $m:\N$ and define $u(n)=n+m$. Use $m$ for the base and take
+the successor of the previous result at a step. We obtain
+\[
+ 0+m\go m,\qquad \suc(k)+m\go\suc(k+m).
+\]
+For instance, $2+m\go\suc(1+m)\go\suc(\suc(0+m))\go\suc(\suc(m))$.
+Our choice to inspect the \emph{first} argument will matter on the next page.
+
+\subhead{How can a family return a type?}
+In our notation a \term{universe} $\U$ is a type whose terms are
+themselves types.
+Now $B:A\to\U$ expresses a family inside the theory.
+We use levels $\N:\U_0$, $\U_0:\U_1$, $\U_1:\U_2$, and so on.
+This avoids the paradoxes of an unrestricted universe containing itself.
+We omit levels when they play no role.
+
+\tryit{Using the two rules above, reduce $1+2$ and then try to reduce
+$n+0$ with $n$ a variable. Where does the second calculation stop?}
