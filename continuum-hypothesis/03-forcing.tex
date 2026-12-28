@@ -1,0 +1,286 @@
+\startpart{III \quad Cohen forcing}
+\lesson{Build a new real one bit at a time}
+
+G\"odel restricted the sets we allow. Paul Cohen found a way to
+enlarge a model while controlling what becomes true. His method is
+called \term{forcing}. Start with just one new binary sequence.
+
+\subhead{Stand outside the model}
+For a concrete picture, suppose $M$ is a countable transitive model
+of $\ZFC$. We call $M$ the \term{ground model}. Here countable means
+countable to us, from outside. In particular we can list the reals
+in $M$, even though $M$ itself contains no such list.
+
+\subhead{Finite promises}
+A \term{condition} is a finite partial function
+$p:\omega\rightharpoonup\{0,1\}$. It specifies a few bits.
+Write $q\le p$ if $q$ extends $p$. The stronger condition has more
+information. A blank square is still undecided.
+\begin{diagram}
+\begin{tikzpicture}[x=.99cm,y=.76cm]
+ \foreach \j in {0,...,7}{\node[note] at (\j,.87) {$\j$};}
+ \foreach \name/\y in {p/0,q/-1,r/-2}{
+  \node[Ink] at (-1,\y) {$\name$};
+  \foreach \j in {0,...,7}{
+   \draw[Hair,rounded corners=2pt] (\j-.42,\y-.42) rectangle (\j+.42,\y+.42);}
+  \node at (8,\y) {$\cdots$};
+  \foreach \j/\bit in {1/1,4/0}{\node[Ink] at (\j,\y) {$\bit$};}}
+ \foreach \y in {-1,-2}{
+   \foreach \j/\bit in {0/0,6/1}{\node[Teal] at (\j,\y) {$\mathbf{\bit}$};}}
+ \foreach \j/\bit in {2/1,3/0,7/1}{\node[Rust] at (\j,-2) {$\mathbf{\bit}$};}
+ \node[Teal] at (9.9,-1) {$q\le p$};
+ \node[Rust] at (9.9,-2) {$r\le q$};
+\end{tikzpicture}
+\end{diagram}
+A set $D$ of conditions is \term{dense} if every condition has a
+stronger one in $D$. Consider two kinds of requirements.
+\[
+ \begin{aligned}
+ D_n &= \{p:n\in\dom(p)\},\\
+ D_x &= \{p:\text{for some }n\in\dom(p),\ p(n)\ne x(n)\}.
+ \end{aligned}
+\]
+For each $n$, $D_n$ is dense because we can fill in that bit. For
+each old real $x$, $D_x$ is dense because we can disagree with $x$
+at a fresh position.
+
+From outside, enumerate \emph{all} dense sets belonging to $M$.
+Build a descending chain meeting them in turn. The union is a total
+sequence by the $D_n$ requirements. It differs from every old real
+by the $D_x$ requirements.
+
+\tip{Why assume a countable transitive model? It makes the construction
+visible. Its existence is a stronger assumption than consistency alone.
+\lessonlink{16} explains how the relative consistency result avoids it.}
+
+\tryit{For row $r$ above and the old real $x=00100011\ldots$,
+give one extension in $D_5$. Is $r$ already in $D_x$?}
+
+\lesson{From a sequence to a model of set theory}
+
+We have found a real outside $M$. Simply putting that real into $M$
+would leave out its singleton, its pair with an old number, and many
+other required sets. How do we build a whole universe around it?
+
+\subhead{Keep the conditions that came true}
+Write $\PP$ for the ordered set of conditions. Two conditions are
+\term{compatible} if they have a common extension. A \term{filter}
+$G$ is a nonempty family of conditions closed under passing to weaker
+conditions, with a common stronger member in $G$ for every two members.
+
+For our chain, take $G$ to contain all conditions extended by some
+member of the chain. This filter meets every dense set belonging to
+$M$, making it \term{generic over $M$}. The new real is $\bigcup G$.
+
+\subhead{Names let the old model describe new objects}
+A \term{name} is a set of pairs $\pair{\sigma}{p}$, where $\sigma$
+is a simpler name and $p$ is a condition. Interpret names recursively
+by keeping precisely the pairs whose conditions belong to $G$.
+\[
+   \tau^G=\{\sigma^G:\text{some }p\in G\text{ has }\pair{\sigma}{p}\in\tau\}.
+\]
+Let $\mathbf{1}$ be the empty condition. It always belongs to $G$.
+An old set $x$ has a name
+$\check{x}=\{\pair{\check{y}}{\mathbf{1}}:y\in x\}$, so
+$\check{x}^G=x$. A name for the new subset of $\omega$ is
+\[
+       \dot X=\{ \pair{\check n}{p}: n\in\dom(p),\ p(n)=1\}.
+\]
+Its interpretation is exactly the set of positions holding a $1$.
+
+\aside{Input \(\cdot\) Forcing theorem and generic extension}{The
+interpretations of all names in $M$ form a transitive model $M[G]$
+of $\ZFC$ containing $M$ and $G$, with the same ordinals as $M$.
+A statement about names is true in $M[G]$ exactly when some $p\in G$
+forces it. The forcing relation is definable in $M$ for each formula.}
+
+Write $p\forcing\varphi$ when $p$ forces $\varphi$. This means
+$\varphi$ holds in every generic extension built with $p$ in the
+filter. For instance, $p(4)=0$ forces $\check 4\notin\dot X$.
+Stronger conditions preserve what was forced.
+
+Why does Choice survive? For any $\tau$, well-order the set of names
+in its pairs inside $M$. In the extension, order the elements of
+$\tau^G$ by their first surviving representatives. This well-orders
+every set in the full extension.
+
+\tryit{Suppose $\tau=\{\pair{\check 0}{p},\pair{\check 1}{q}\}$
+with $p\in G$ and $q\notin G$. Find $\tau^G$. What if $q\le p$?
+Would the assumptions still be possible?}
+
+\lesson{Add a whole array of reals}
+
+Adding a single point to an infinite, well-ordered set leaves its size unchanged.
+To refute CH we want at least $\aleph_2$ distinct reals in the new
+model. Let $\kappa=\omega_2^M$, the ordinal that the ground model
+$M$ regards as its second uncountable cardinal.
+
+\subhead{Give each ordinal its own row}
+Use finite partial functions
+\[
+                  p:\kappa\times\omega\rightharpoonup\{0,1\},
+\]
+again ordered by extension. A condition fills in just finitely many
+cells of a huge array. Its union with a compatible condition keeps
+every bit supplied by either one.
+
+\begin{diagram}
+\begin{tikzpicture}[x=.94cm,y=.72cm]
+ \foreach \i in {0,...,6}{\node[note] at (\i,.85) {$\i$};}
+ \foreach \j/\r in {0/0,1/1,2/{\alpha},3/{\beta}}{
+  \node[Teal] at (-1,-\j) {$\r$};
+  \foreach \i in {0,...,6}{
+    \draw[Hair] (\i-.45,-\j-.44) rectangle (\i+.45,-\j+.44);}
+  \node at (7,-\j) {$\cdots$};}
+ \foreach \i/\j/\b in {0/0/1,2/0/0,4/1/1,6/1/0,1/2/0,4/2/1,2/3/0,4/3/1}{
+    \node at (\i,-\j) {$\b$};}
+ \foreach \j/\b in {2/1,3/0}{
+   \fill[Wash] (4.58,-\j-.4) rectangle (5.42,-\j+.4);
+   \node[Rust] at (5,-\j) {$\mathbf{\b}$};}
+ \draw[arrow,Rust] (8,-2.5)--(5.44,-2.5);
+ \node[note,anchor=west,align=left] at (8,-2.5) {A fresh column\\separates the rows.};
+ \node[note] at (-1,-3.91) {$\vdots$};
+\end{tikzpicture}
+\end{diagram}
+
+Let $g=\bigcup G$ for a generic filter $G$. Requiring any particular
+cell to be filled is dense, so $g$ is total. For $\alpha<\kappa$ put
+$x_\alpha(n)=g(\alpha,n)$.
+
+\subhead{Can two rows turn out the same?}
+Fix $\alpha\ne\beta$. Given any condition, choose a column where
+neither row has an entry. Put a $1$ in one row and a $0$ in the other.
+Since this extension is always possible, disagreement is dense.
+Genericity handles every pair from $M$. So all rows are distinct.
+
+There is a second payoff. For any old real $x$ and any row $\alpha$,
+we can force a disagreement in a fresh column. Hence every row is new.
+The array itself belongs to $M[G]$, so the function
+$\alpha\mapsto x_\alpha$ is an injection there.
+
+\aside{One danger remains}{We have $\kappa$ many distinct reals.
+Forcing can sometimes add a bijection between two old ordinals of
+different sizes. If $\kappa$ shrank to size $\aleph_1$, the injection
+would leave CH open. We must rule out this \emph{collapse}.}
+
+\tryit{Why can we always find a fresh column? Could this argument
+fail if conditions were allowed to specify countably many entries?}
+
+\lesson{Why the old cardinals keep their size}
+
+Work in $M$. An \term{antichain} is a set of pairwise incompatible
+conditions. We will prove that each antichain in the array forcing is
+countable. This property is called the \term{countable chain condition},
+or ccc.
+
+\subhead{Find two conditions that agree where they overlap}
+Take an uncountable family of conditions. Only finitely many conditions
+can share a given finite domain. Thin the family to uncountably many
+different domains of the same size $n$. This uses Choice in $M$.
+
+We need a simple fact about finite sets. Among uncountably many
+distinct sets of size $n$ there is an uncountable subfamily whose
+pairwise intersections are all the same set $R$. Here is the induction.
+For $n=1$ the sets are disjoint. For larger $n$ there are two cases.
+
+\term{A point belongs to uncountably many sets.}
+Keep those sets, remove the point, apply induction, and put the point
+back. The common intersection gains that point.
+
+\term{Each point belongs to only countably many sets.}
+Choose pairwise disjoint sets for $\omega_1$ steps. At any stage,
+only countably many points have been used. Only countably many sets
+meet these points, so another disjoint set is available. Take
+$R=\varnothing$.
+
+Apply this fact, the \term{delta-system lemma}, to our domains. There
+are just $2^{|R|}$ possible assignments on the common part. Two
+conditions must agree there. Their union extends both, proving ccc.
+
+\subhead{Why this prevents a collapse}
+Suppose a condition $p$ forces a function $\dot f:\omega_1^M\to\omega_2^M$
+to be onto. For each input $\xi$ let $B_\xi$ contain the possible
+outputs, meaning ordinals that some extension of $p$ forces as the
+value at $\xi$. These sets can be formed in $M$ by the forcing theorem.
+
+Conditions forcing different values at a single input are incompatible.
+Choose one per possible value. By ccc every $B_\xi$ is countable.
+But then in $M$,
+\[
+       \left|\bigcup_{\xi<\omega_1^M} B_\xi\right|
+                 \le\aleph_1\cdot\aleph_0=\aleph_1<\aleph_2 .
+\]
+Here we used a basic fact of cardinal arithmetic with Choice.
+For infinite $\lambda$, $\lambda\cdot\aleph_0=\lambda$. For
+$\lambda=\aleph_1$ we can even place countable lists end to end.
+The $n$th entry of list $\xi$ sits at position $\omega\cdot\xi+n$,
+still a countable ordinal whenever $\xi$ is countable.
+
+Some ordinal can never be hit, contradicting surjectivity.
+The same argument with countably many inputs protects $\omega_1^M$.
+Thus these two ordinals remain the first two uncountable cardinals.
+
+\tryit{Why must conditions forcing $\dot f(7)=3$ and $\dot f(7)=8$
+be incompatible, assuming both force that $\dot f$ is a function?}
+
+\lesson{A world with a larger continuum}
+
+Combine the last two lessons. In $M[G]$ the map
+$\alpha\mapsto x_\alpha$ gives one real for each $\alpha<\omega_2^M$.
+The ordinal $\omega_2^M$ still has size $\aleph_2$ there. So
+\[
+                M[G]\models 2^{\aleph_0}\ge\aleph_2>\aleph_1 .
+\]
+The full extension satisfies $\ZFC$. This proves the key point of
+Cohen's argument that $\ZFC$ cannot prove CH if $\ZFC$ is consistent.
+
+The old reals are still there. If $M$ satisfied CH, its bijection
+between $\omega_1^M$ and its reals still exists. It now misses every
+new row. And those new rows together are too numerous for \emph{any}
+replacement bijection to work.
+
+\subhead{Can we tell exactly how large the continuum is?}
+We added $\aleph_2$ rows, but the extension also contains combinations
+of them. For instance we can interleave the even bits of one row with
+the odd bits of another. To bound the total, we must account for
+\emph{every} name for a real.
+
+Suppose the ground model satisfies $\GCH$, as in G\"odel's $L$.
+Write $\kappa=\omega_2^M$ again. Do the following counting inside $M$.
+
+\term{Encode each real by countably many decisions.}
+Suppose $p$ forces that $\dot x$ is a binary sequence. For each $n$,
+choose a maximal antichain below $p$ of conditions deciding $\dot x(n)$.
+Here maximal means we cannot add another deciding condition while
+keeping the members pairwise incompatible. We can build one by
+scanning a well-order of the deciding conditions, keeping each one
+incompatible with all earlier selections. Label each with its bit.
+
+Why does this work? Conditions deciding the bit are dense below $p$
+by the forcing theorem. By maximality, any extension of $p$ can be
+strengthened to extend a member of the antichain. Thus a generic
+filter containing $p$ meets the antichain, and compatibility makes
+the selected label unique.
+
+\term{Count the codes.}
+By ccc each antichain is countable. The condition $p$ and the
+countably many labeled antichains can be recorded in one countable
+list. Each entry has at most $\kappa$ possibilities since there are
+$\kappa$ finite conditions. By $\GCH$ in $M$,
+\[
+ \kappa^{\aleph_0}
+   =(2^{\aleph_1})^{\aleph_0}
+   =2^{\aleph_1\cdot\aleph_0}
+   =2^{\aleph_1}=\kappa .
+\]
+The middle identity views a sequence of subsets of $\omega_1$ as a
+single subset of $\omega\times\omega_1$.
+
+\aside{Both bounds meet}{The old list of codes still covers every
+real when interpreted with $G$, since each real has a name and some
+$p\in G$ forcing that it is a real. Hence in this extension
+$2^{\aleph_0}=\aleph_2$. Only the lower bound was needed to refute CH.}
+
+\tryit{Suppose $M$ satisfies CH and we add just one Cohen real as in
+Lesson~9. There are only countably many conditions. How many codes
+can there be in $M$? Does CH survive?}

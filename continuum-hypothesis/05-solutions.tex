@@ -1,0 +1,111 @@
+\startpart{Worked solutions}
+\auxpage{answers-a}{Solutions \quad 01--08}{Comparing sets and constructing L}
+\tip{Select an answer heading to return to its lesson.}
+
+\answer{1}{A new diagonal.}
+Call the enlarged list $t_0,t_1,\ldots$, so $t_0=d$ and
+$t_{n+1}=s_n$. Form $b(n)=1-t_n(n)$. The first bit of $b$ differs
+from that of $d$. At position $k+1$ it differs from $s_k$.
+Thus $b$ is missing even after the repair. Every proposed repair
+that gives a list admits its own diagonal argument.
+
+\answer{2}{The first difference wins.}
+The first unequal digits contribute a difference of magnitude
+$2/3^{n+1}$. Even if every later digit favors the other sequence,
+the total correction has magnitude at most
+\[
+       \sum_{k=n+1}^\infty \frac{2}{3^{k+1}}
+            =\frac{2}{3^{n+2}}\cdot\frac{1}{1-1/3}
+            =\frac{1}{3^{n+1}} .
+\]
+The two numbers are at least $1/3^{n+1}$ apart.
+
+\answer{3}{A common rule.}
+Set $f(i)=\min A_i$. Each finite nonempty set of reals has a unique
+least element, so the rule works for any index set. It breaks down
+on $(0,1)$ since $x/2$ is smaller than any proposed minimum $x$.
+This failure concerns just the rule. We could easily choose $1/2$
+from this particular interval.
+
+\answer{4}{Move the last point to the front.}
+Send $\omega$ to $0$ and each finite $n$ to $n+1$. Each natural
+number has exactly one preimage. An order isomorphism would have
+to send the last element to a last element, and $\omega$ has none.
+
+\answer{5}{Only one direction.}
+A proof of $\neg\AC$ in $\ZF$ would also be a proof in $\ZF+\AC$,
+contradicting its assumed consistency. To rule out a proof of $\AC$
+we still need the consistency of $\ZF+\neg\AC$.
+
+\answer{6}{The first four levels.}
+Write $a=\{\varnothing\}$. Then $L_0=\varnothing$,
+$L_1=\{\varnothing\}$, and $L_2=\{\varnothing,a\}$. Its four
+subsets give $L_3=\{\varnothing,\{\varnothing\},\{a\},\{\varnothing,a\}\}$.
+The formula $x=a$ over $L_2$ defines precisely $\{a\}$.
+
+\answer{7}{A unique first description.}
+A formula and a fixed parameter tuple determine one truth value for
+each candidate member, hence a unique subset. A subset can have many
+descriptions, but distinct subsets have disjoint sets of descriptions.
+Their least descriptions must therefore differ.
+
+\answer{8}{Which objects stay fixed?}
+A countable $H$ can have an uncountable set $u$ as one element, but it
+cannot contain all members of $u$. The collapse sees only $u\cap H$.
+Its image $\pi(u)$ is countable, so $\pi(u)\ne u$. For a real coded
+as a subset of $\omega$, all the required members were already in $H$.
+
+\auxpage{answers-b}{Solutions \quad 09--16}{Forcing, symmetry and independence}
+\tip{Select an answer heading to return to its lesson.}
+
+\answer{9}{Fill the blank.}
+Add $(5,0)$ to $r$, regarding it as a set of input-output pairs.
+This gives an extension in $D_5$. Adding $(5,1)$ would work too.
+Already $r(1)=1$ while $x(1)=0$, so $r\in D_x$ regardless of
+the decision at position $5$.
+
+\answer{10}{Filters keep weaker conditions.}
+Only the first pair contributes. Since $\check 0^G=0$, we get
+$\tau^G=\{0\}$. Having $q\le p$ is possible. Take $p$ empty
+and let $q$ assign $1$ to position $0$. A generic filter whose
+sequence starts with $0$ contains $p$ and omits $q$. A filter need
+not accept every proposed strengthening of a member.
+
+\answer{11}{The role of finiteness.}
+Two rows of a finite condition mention only finitely many columns.
+Choose a natural number larger than all those mentioned, or $0$ if
+there are none. With countable conditions one could already have put
+$0$ in every column of both rows. No extension could separate them.
+
+\answer{12}{Incompatible decisions.}
+A common extension would preserve both decisions. Every generic
+filter through it would then yield a function with values $3$
+and $8$ at the same input. A function has a unique output there.
+Thus the two conditions have no common extension.
+
+\answer{13}{One extra real.}
+In $M$, a code is a countable list drawn from a countable supply of
+entries. Its graph can be coded by a subset of $\omega\times\omega$,
+so there are at most $2^{\aleph_0}=\aleph_1$ codes in $M$. The
+forcing is countable and hence ccc. Thus $\aleph_1$ survives, and the
+old list of codes still bounds the continuum from above. Cantor gives
+the lower bound. CH survives, though the set of reals has grown.
+
+\answer{14}{A pair and a set.}
+The set $\{2,7\}$ supports both names. Swapping the two indices
+preserves the unordered set name, because it exchanges its two
+constituents. The ordered pair name becomes the name for
+$\pair{r_7}{r_2}$. Since the two rows differ, this changes the value.
+
+\answer{15}{A conflicting swap.}
+Let $q(i,0)=0$ and $q(j,0)=1$. The swap gives
+$(\pi q)(i,0)=1$ and $(\pi q)(j,0)=0$. Now the conditions disagree
+at both cells. Their union is no longer a function, so the argument
+using a common extension would fail.
+
+\answer{16}{Hold Choice fixed.}
+In the first and second rows we have Choice in both models, with CH
+true in the first and false in the second. Thus, assuming consistency,
+accepting Choice leaves CH undecided. The third row describes a model
+in which Choice fails, so it cannot by itself refute any claim
+specifically about what follows from $\ZFC$.

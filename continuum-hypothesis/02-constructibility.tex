@@ -1,0 +1,160 @@
+\startpart{II \quad G\"odel's constructible universe}
+\lesson{A universe built from definitions}
+
+Ordinary set theory builds a hierarchy of stages $V_\alpha$ indexed
+by ordinals. Start with nothing. At each successor stage take every
+subset of the previous stage. At a limit ordinal, one with no
+immediate predecessor, gather everything built so far.
+
+Kurt G\"odel made a small change with far-reaching consequences.
+At a successor stage keep only the subsets \emph{definable over}
+the preceding structure. Compare the two rules.
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\Th{Stage}&\Th{Cumulative hierarchy}&\Th{Constructible hierarchy}\\
+\midrule
+Start & $V_0=\varnothing$ & $L_0=\varnothing$\\[5pt]
+Successor & $V_{\alpha+1}=\pow(V_\alpha)$ &
+  $L_{\alpha+1}=\Def(L_\alpha)$\\[5pt]
+Limit & $V_\lambda=\bigcup_{\alpha<\lambda}V_\alpha$ &
+ $L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha$\\
+\bottomrule
+\end{tabular*}
+
+\subhead{Which definitions count?}
+A subset $Y$ belongs to $\Def(X)$ if there is a first-order formula
+$\varphi$ of set theory and finitely many parameters $a_1,\ldots,a_k$
+in $X$ such that
+\[
+  Y=\{x\in X:(X,\in)\models\varphi(x,a_1,\ldots,a_k)\}.
+\]
+All quantifiers in $\varphi$ range over $X$. A parameter lets us name
+a particular object already in the structure. For example, $x=a$
+defines the singleton $\{a\}$, and $x\in a$ picks out the members
+of $a$ that lie in $X$.
+
+\subhead{When do the rules first differ?}
+For a finite $X$, any subset can be described by listing its members
+as parameters and joining equalities with \emph{or}. The empty subset
+is defined by $x\ne x$. Hence $V_n=L_n$ for each finite $n$, and
+$V_\omega=L_\omega$ is countably infinite. List the finite
+stages in succession. Given a list at one stage, order its subsets
+at the next stage by their finite strings of membership bits.
+
+At the next stage the difference is dramatic. There are only countably
+many finite formulas and finite tuples of parameters from this
+list. So $L_{\omega+1}$ is countable, whereas Cantor's argument makes
+$V_{\omega+1}$ uncountable.
+
+\aside{Keep going}{The constructible universe $L$ is the union of
+$L_\alpha$ over \emph{all} ordinals. It is a proper class, a
+collection too large to be a set. A subset missing at one stage may
+become definable much later.}
+
+\tryit{Write out $L_0,L_1,L_2,L_3$. Give a formula with a parameter
+from $L_2$ that defines the subset $\{\{\varnothing\}\}$ of $L_2$.}
+
+\lesson{How definitions give a well-order}
+
+Why should a small collection of sets still satisfy the axioms? For
+example, if we discard subsets, what becomes of the power set axiom?
+
+\subhead{Look at the axiom from inside}
+Suppose $x\in L$. The power set that $L$ must contain is
+\[
+             \pow^L(x)=\{y\in L:y\subseteq x\}.
+\]
+This is a set in the surrounding universe, cut out of $\pow(x)$.
+For each such $y$ take the first stage where it appears. Replacement
+collects these stage numbers into a set of ordinals. A large enough
+$L_\theta$ therefore contains $x$ and every such $y$.
+
+The levels are \term{transitive}, meaning that members of their
+elements belong to the level too. So $y\subseteq x$ for objects of
+$L_\theta$ can be tested correctly inside it. This formula with
+parameter $x$ defines $\pow^L(x)$ over $L_\theta$. The required set
+appears by $L_{\theta+1}$.
+
+\aside{Input \(\cdot\) G\"odel's inner model theorem}{Working in
+$\ZF$, one proves that $L$ is a transitive class containing all
+ordinals and satisfying each axiom of $\ZF$. It computes the same
+constructible hierarchy from within, so $L\models V=L$. Checking
+Separation and Replacement requires more than the example above.}
+
+\subhead{Use the earliest description}
+Build a well-order of each level, always keeping the earlier elements
+first. At a successor stage, a new element has a description consisting
+of a formula and a finite tuple of parameters from the preceding level.
+
+\term{First} number the formulas once and for all, using their finite
+strings of symbols. Prefer the smallest formula number.
+
+\term{Then} for a given formula, compare the parameter tuples in
+lexicographic order using the preceding well-order. The tuple length
+is fixed, so every nonempty collection of such tuples has a first one.
+
+Give each new element its least description. At limit stages take the
+union of the orders already constructed. Each stage extends all earlier
+ones by appending a new block, so the result is still a well-order.
+
+This construction can be performed inside $L$. Every set there can
+therefore be well-ordered, and \lessonlink{4} gives $L\models\AC$.
+We have obtained Choice inside $L$ without assuming it outside.
+
+\tryit{Two formulas with different parameter tuples might define the
+same subset. Why does this fail to cause a tie between two different
+subsets when we order them by least description?}
+
+\lesson{Where all the constructible reals appear}
+
+Work \emph{inside} $L$ throughout this lesson. In particular $\omega_1$
+means the first uncountable ordinal as computed in $L$, and we may
+use Choice by Lesson~7. Think of a real as a subset of $\omega$.
+
+\subhead{The counting argument has a gap}
+If $\alpha<\omega_1$, then $L_\alpha$ is countable. Inductively,
+a successor step uses countably many formulas and parameter tuples.
+A countable limit stage is a countable union of countable sets.
+
+This bounds the size of $L_{\omega_1}$ by $\aleph_1$. But why should
+a subset of $\omega$ first defined using some very large ordinal
+already be in $L_{\omega_1}$?
+
+\subhead{Shrink the setting while fixing the real}
+Take a real $x$ in $L$. Choose a sufficiently large limit level $L_\theta$
+containing $x$ and $\omega$. We use two results from logic and set
+theory in the following form.
+
+\term{Input \(\cdot\) Downward L\"owenheim--Skolem.}
+There is a countable $H\subseteq L_\theta$ containing $x,\omega$
+and all natural numbers, elementary in $L_\theta$. That is, formulas
+with parameters from $H$ have the same truth values in both structures.
+
+\term{Input \(\cdot\) Condensation.}
+For a suitable such $\theta$, the transitive collapse of $H$ is some
+$L_\beta$. The collapse simply replaces each $u\in H$ by
+$\pi(u)=\{\pi(v):v\in H,\ v\in u\}$, preserving membership.
+\begin{diagram}
+\begin{tikzpicture}
+ \node[draw=Hair,fill=Wash,minimum width=3.6cm,minimum height=1.23cm,align=center] (h) at (0,0)
+  {$H\prec L_\theta$\\[-1pt]\small countable};
+ \node[draw=Hair,fill=Wash,minimum width=3.6cm,minimum height=1.23cm,align=center] (b) at (8.1,0)
+  {$L_\beta$\\[-1pt]\small countable};
+ \draw[arrow] (h)--(b) node[midway,above,note] {collapse $\pi$}
+    node[midway,below,Ink] {$x\longmapsto x$};
+\end{tikzpicture}
+\end{diagram}
+The collapse fixes each natural number by induction. Since every
+member of $x$ is one of those numbers and belongs to $H$, it fixes
+$x$ as well. Thus $x\in L_\beta$. The ordinal $\beta$ is countable
+since all smaller ordinals belong to this countable level.
+
+\aside{G\"odel's conclusion}{Every real of $L$ appears before
+$\omega_1$. Hence $\csize\le\aleph_1$, and Cantor gives the reverse
+inequality. So $L\models\CH$. The general argument gives
+$\GCH$, the assertion $2^\kappa=\kappa^+$ for every infinite
+cardinal $\kappa$, where $\kappa^+$ is the next cardinal.}
+
+\tryit{If we tried to replace $x\subseteq\omega$ by an uncountable
+set of ordinals, which part of the collapse argument would fail?}

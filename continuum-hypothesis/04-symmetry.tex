@@ -1,0 +1,174 @@
+\startpart{IV \quad Symmetry and independence}
+\lesson{Keep the reals and lose the list}
+
+Choice survived in the full forcing extension. To make it fail we
+will pass to a carefully chosen intermediate model. Start afresh
+over $M\models\ZFC$. This time use a countable array of bits, with
+conditions finite partial functions on $\omega\times\omega$.
+
+Call the generic rows $r_0,r_1,\ldots$. They are distinct by the
+same dense-set argument as before. In $M[G]$ we have both
+\[
+   A=\{r_i:i\in\omega\}
+   \qquad\text{and}\qquad
+   e=\{\pair{i}{r_i}:i\in\omega\}.
+\]
+The set $A$ tells us which reals occur. The function $e$ tells us
+which real occupies each position. Can we keep the first piece of
+information while losing the second?
+
+\subhead{Permute the row labels}
+A permutation $\pi$ of $\omega$ in $M$ moves a cell $(i,n)$ to
+$(\pi(i),n)$, carrying its bit along. This sends a condition $p$
+to $\pi p$. Act on names recursively by replacing each pair
+$\pair{\sigma}{p}$ with $\pair{\pi\sigma}{\pi p}$.
+
+For the usual row names, $\pi\dot r_i=\dot r_{\pi(i)}$. Every old
+name $\check x$ stays fixed. These permutations act on descriptions
+before we interpret them with $G$.
+
+A finite set $S$ of row labels \term{supports} a name if every
+permutation fixing each member of $S$ leaves the name unchanged.
+
+\term{One row.} The name $\dot r_7$ has support $\{7\}$.
+
+\term{The unordered set.} The name
+$\dot A=\{\pair{\dot r_i}{\mathbf 1}:i\in\omega\}$ has empty support.
+Every permutation just rearranges the same pairs.
+
+\term{The list.} The usual name for $e$ has no finite support.
+Swap two indices outside a proposed support. The natural numbers
+naming positions stay fixed, but the rows assigned to them exchange
+places.
+
+\aside{Input \(\cdot\) Symmetric model theorem}{Keep names with finite
+support whose constituent names also have finite support, recursively
+all the way down. Their interpretations form a transitive model $N$
+of $\ZF$ with $M\subseteq N\subseteq M[G]$. Such names are called
+\emph{hereditarily symmetric}.}
+
+Thus $A$ and every $r_i$ belong to $N$. To show that Choice fails
+we still have to rule out every alternative way of listing rows.
+
+\tryit{Give a finite support for the usual name of $\{r_2,r_7\}$.
+What does the swap of $2$ and $7$ do to that name? What does it
+do to the name of the ordered pair $\pair{r_2}{r_7}$?}
+
+\lesson{Why no sequence can select distinct rows}
+
+Suppose $N$ contains an injection $f:\omega\to A$. This is still
+an injection in $M[G]$, since the domain, the ordered pairs and
+their values are unchanged. Let $\dot f$ be a name for $f$ with
+finite support $S$.
+
+\subhead{Force a choice, then move it}
+Only finitely many rows have indices in $S$. Choose $k$ with
+$f(k)=r_i$ for some $i\notin S$. By the forcing theorem, some
+$q\in G$ forces both that $\dot f$ is a function and that
+$\dot f(\check k)=\dot r_i$.
+
+Choose $j$ outside $S\cup\{i\}$ so fresh that $q$ specifies no bit
+in row $j$. Let $\pi$ swap $i$ and $j$.
+
+\aside{Input \(\cdot\) Symmetry lemma}{If a condition forces a
+statement about names, the permuted condition forces the same
+statement about the permuted names. This follows from the recursive
+definition of forcing, which respects the order on conditions.}
+
+The swap fixes $\dot f$ and $\check k$. It changes $\dot r_i$ to
+$\dot r_j$. We obtain two promises.
+\begin{diagram}
+\begin{tikzpicture}
+ \node[Ink] (a) at (0,0) {$q\forcing\dot f(\check k)=\dot r_i$};
+ \node[Ink] (b) at (8,0) {$\pi q\forcing\dot f(\check k)=\dot r_j$};
+ \draw[arrow] (a)--(b) node[midway,above,note] {swap $i$ and $j$};
+ \node[fill=Wash,inner sep=5pt,text=Ink] (c) at (4,-1.45)
+    {$q\cup\pi q\forcing\dot r_i=\dot r_j$};
+ \draw[arrow] (a.south)--(c.west);
+ \draw[arrow] (b.south)--(c.east);
+\end{tikzpicture}
+\end{diagram}
+
+The two conditions agree wherever both are defined. The bits on row
+$i$ in $q$ are copied onto the unused row $j$ in $\pi q$. All other
+rows stay put. Their union extends both, so it forces equality of
+the two values. But we can extend that union further, writing
+different bits in a fresh column on rows $i$ and $j$. This is a
+contradiction. We never needed $\pi q$ to belong to $G$.
+
+\subhead{Exactly where Choice fails}
+In $N$, the set $A$ is infinite since it contains arbitrarily many
+distinct elements. Yet it admits no injection from $\omega$.
+Such a set is called \term{Dedekind-finite}.
+
+If there were a choice function on the nonempty subsets of $A$,
+we could repeatedly choose from what remains after deleting the
+previous choices. This would give precisely the forbidden injection.
+Hence $N\models\neg\AC$. \proofend
+
+\tip{Why can't we just take $r_0$, then $r_1$, and continue?
+We can do that from outside $N$. Inside $N$ each individual real is
+available, but the single function pairing all indices with their
+rows is missing. This is the quantifier distinction of \lessonlink{3}.}
+
+\tryit{If $j$ had already occurred in $q$, how could the two
+conditions have become incompatible? Give a two-cell example.}
+
+\lesson{What G\"odel and Cohen proved}
+
+Return to the two questions. Can we choose one element from every
+set in a family of nonempty sets? Does the continuum have the very
+next size after the natural numbers?
+
+\subhead{Three relative consistency results}
+Assume $\Con(\ZF)$. Each row gives a theory that is then consistent.
+The last two constructions can start with the $\ZFC$ supplied by
+the first row.
+\par\smallskip
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+\Th{Construction} & \Th{Key idea} & \Th{Consistent theory}\\
+\midrule
+G\"odel's $L$ & Order definitions and locate reals in countable levels. &
+ $\ZFC+\GCH$\\[5pt]
+Cohen forcing & Add $\aleph_2$ rows and preserve the two cardinals. &
+ $\ZFC+\neg\CH$\\[5pt]
+Symmetric model & Keep the set of rows but lose every infinite sequence of distinct rows. &
+ $\ZF+\neg\AC$\\
+\bottomrule
+\end{tabularx}\par}
+
+\term{Choice is independent of $\ZF$.} The first row rules out a
+proof of $\neg\AC$ from $\ZF$. The third rules out a proof of $\AC$.
+
+\term{CH is independent of $\ZFC$.} The first row includes CH as the
+case $\kappa=\aleph_0$ of GCH. It rules out a proof of $\neg\CH$.
+The second row rules out a proof of $\CH$.
+
+\subhead{How much did we assume?}
+In Lesson~9 we stood outside a countable transitive model. A mere
+consistency assumption does not entitle us to such a model.
+How can the conclusions above use just consistency?
+
+The formal proofs work on proofs themselves. Imagine a finite
+derivation of a contradiction in the theory of the first row.
+Restrict its quantifiers to $L$. Each translated axiom is provable
+in $\ZF$, so the translated derivation would contradict $\ZF$.
+
+For the second row, translate a sentence into the assertion that the
+empty condition forces it. The ground theory proves the translated
+axioms and verifies that the inference rules preserve forced truth.
+No condition forces a contradiction. For the last row the analogous
+argument uses forcing with quantifiers restricted to hereditarily
+symmetric names. These formal verification steps are part of the
+theorems used as inputs.
+
+\aside{What remains open to us}{Independence concerns a specified
+list of axioms. To settle CH by a proof one would need additional
+assumptions. The consistency results alone do not tell us which
+assumptions to adopt.}
+
+\tryit{A classmate suggests accepting Choice might settle CH.
+Which two rows answer this suggestion? Why would the third
+row alone have told you nothing about it?}

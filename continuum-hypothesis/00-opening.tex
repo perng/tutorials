@@ -1,0 +1,60 @@
+\thispagestyle{empty}
+\hypertarget{contents}{}\pdfbookmark[1]{Two questions about infinity}{front}
+{\color{Teal}\smallcap{Set theory}}\hfill
+{\sffamily\small\color{Muted}16 lessons with worked solutions}
+\par\vspace{4pt}{\color{Teal}\hrule height 1.15pt}
+\vspace{10pt}
+{\fontsize{31}{34}\selectfont\bfseries\color{Ink}The Continuum Hypothesis\\
+and the Axiom of Choice\par}
+\vspace{5pt}
+{\sffamily\fontsize{17}{20}\selectfont\color{Teal}How G\"odel and Cohen proved independence\par}
+
+\subhead{Is there a size in between?}
+The integers fit into a list. The real numbers do not. Could there be
+a set of real numbers too large to list, yet too small to pair off
+with the whole real line?
+\begin{diagram}
+\begin{tikzpicture}
+ \draw[arrow] (1.6,0)--(4.65,0);
+ \draw[arrow] (6.35,0)--(9.4,0);
+ \node[Ink] at (0,0) {\Large $\aleph_0$};
+ \node[draw=Rust,densely dashed,circle,minimum size=1.32cm,text=Rust] at (5.5,0)
+    {\Large\bfseries ?};
+ \node[Ink] at (11,0) {\Large $2^{\aleph_0}$};
+ \node[note] at (0,-1.02) {Natural numbers};
+ \node[note] at (5.5,-1.02) {An intermediate size};
+ \node[note] at (11,-1.02) {Real numbers};
+\end{tikzpicture}
+\end{diagram}
+The \term{continuum hypothesis} (CH) says there is no such size,
+assuming Choice. The \term{axiom of choice} (AC) asks us to accept
+another claim. Given any family of nonempty sets, we can select one
+member of each, all at once.
+
+\aside{The surprise}{In 1938, Kurt G\"odel announced a construction of
+a universe of sets where both claims hold. In 1963--64, Paul Cohen
+showed how to make CH fail while retaining Choice,
+and how to make Choice itself fail in a different model. These results
+show what the usual axioms can decide, assuming they are consistent.}
+
+\vfill
+{\color{Rust}\smallcap{Reading guide}}\par
+Bring sets, functions, and a little logic. We work out the key
+constructions and mark deeper theorems used without proof as
+\tagline{Input}. For a first pass, read Lessons 1--5 and the summary
+in \lessonlink{16}, then follow the two constructions.
+\par\medskip
+{\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Start here} & \Th{Guiding question} & \Th{Page}\\
+\midrule
+\route{lesson:1}{Infinite sets}{What are the two statements?}
+\route{lesson:5}{Independence}{What would count as a proof?}
+\route{lesson:6}{G\"odel's universe}{Why do definitions put a bound on the reals?}
+\route{lesson:9}{Cohen forcing}{Can we add reals without shrinking cardinals?}
+\route{lesson:14}{Symmetry}{How can an infinite set resist selection?}
+\route{answers-a}{Worked solutions}{How do the 16 exercises work out?}
+\route{reading}{Further reading}{Where are the detailed proofs?}
+\bottomrule
+\end{tabularx}\par}

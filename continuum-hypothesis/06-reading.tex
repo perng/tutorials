@@ -1,0 +1,60 @@
+\startpart{Reference}
+\auxpage{reading}{Quick reference}{Notation and further reading}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Notation} & \Th{Meaning here} & \Th{Lesson}\\
+\midrule
+$\omega,\aleph_0$ & The ordered natural numbers and their size. & \hyperref[lesson:1]{1}\\[4pt]
+$\bits,\pow(\omega)$ & Binary sequences and subsets of $\omega$. & \hyperref[lesson:1]{1}\\[4pt]
+$\csize$ & The size of the real line, $2^{\aleph_0}$. & \hyperref[lesson:2]{2}\\[4pt]
+$\AC$ & Every family of nonempty sets has a choice function. & \hyperref[lesson:3]{3}\\[4pt]
+$\omega_1,\aleph_1$ & The first uncountable ordinal and its size. & \hyperref[lesson:4]{4}\\[4pt]
+$\CH$ & The assertion $\csize=\aleph_1$. & \hyperref[lesson:4]{4}\\[4pt]
+$\ZF,\ZFC$ & Zermelo--Fraenkel set theory, then $\ZF$ with Choice. & \hyperref[lesson:5]{5}\\[4pt]
+$M\models\varphi$ & The sentence $\varphi$ is true in the model $M$. & \hyperref[lesson:5]{5}\\[4pt]
+$\Con(T)$ & No proof of a contradiction exists in $T$. & \hyperref[lesson:5]{5}\\[4pt]
+$L_\alpha,L$ & A constructible level and the class of all their elements. & \hyperref[lesson:6]{6}\\[4pt]
+$\GCH$ & For each infinite cardinal $\kappa$, $2^\kappa=\kappa^+$. & \hyperref[lesson:8]{8}\\[4pt]
+$q\le p$ & Condition $q$ extends condition $p$. & \hyperref[lesson:9]{9}\\[4pt]
+$\tau^G,M[G]$ & A name interpreted by $G$ and the full extension. & \hyperref[lesson:10]{10}\\[4pt]
+$p\forcing\varphi$ & Condition $p$ forces $\varphi$. & \hyperref[lesson:10]{10}\\[4pt]
+ccc & Every antichain is countable. & \hyperref[lesson:12]{12}\\[4pt]
+$N$ & The symmetric model between $M$ and $M[G]$. & \hyperref[lesson:14]{14}\\
+\bottomrule
+\end{tabularx}
+
+\subhead{Where to find the missing proofs}
+{\small
+\term{Constructibility.}
+Andrew Marks, \href{https://math.berkeley.edu/~marks/notes/set_theory_notes_4.pdf}{\emph{Set Theory}},
+Sections 20--21. Compare the condensation lemma (21.1) and the
+bound on stages (21.3) with Lesson~8. Corollaries 21.4 and 21.5
+explain how the same method handles higher cardinals.
+
+\term{Forcing.}
+Asaf Karagila,
+\href{https://karagila.org/files/Forcing-2023.pdf}{\emph{Lecture Notes: Forcing \& Symmetric Extensions}}.
+Chapter 2 develops the forcing machinery. Sections 3.1 and 3.4
+explain Cohen forcing and how to make CH fail.
+
+\term{Symmetric models.}
+Asaf Karagila and Philipp Schlicht,
+\href{https://arxiv.org/abs/1910.14480}{\emph{How to have more things by forgetting how to count them}}.
+Read Sections 2--3 for the symmetry lemma, the symmetric model
+theorem and the first Cohen model used in Lessons 14--15.
+\par}
+
+\subhead{Original papers}
+{\small
+Kurt G\"odel,
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1077160/}{\emph{The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis}}
+(1938). This short announcement describes the constructible universe.
+
+Paul J. Cohen, \emph{The Independence of the Continuum Hypothesis},
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC221287/}{Part I (1963)}
+and \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC300611/}{Part II (1964)}.
+The lessons use the modern language of names and filters to present
+the ideas behind these papers.
+\par}
+\vfill
+\hyperlink{contents}{\sffamily\bfseries\small $\leftarrow$ Return to the reading guide}

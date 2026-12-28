@@ -1,0 +1,280 @@
+\startpart{I \quad Comparing infinite sets}
+\lesson{A list that misses a row}
+
+We say $A$ and $B$ have the same \term{cardinality}, written
+$|A|=|B|$, if a bijection pairs each member of $A$ with exactly
+one member of $B$ and leaves nobody out. For an infinite set, a
+proper part can have the same size as the whole. The map $n\mapsto2n$
+pairs the natural numbers with the even natural numbers.
+
+Write $\omega=\{0,1,2,\ldots\}$ and $\aleph_0=|\omega|$. An infinite
+set is \term{countably infinite} if a list indexed by $\omega$ includes
+each of its elements exactly once. For example, we can list the
+integers as $0,1,-1,2,-2,\ldots$. We use \emph{countable} to include
+finite sets too.
+
+\subhead{Try to list every infinite sequence of zeros and ones}
+Suppose a proposed list begins like this. Follow the highlighted
+diagonal. At position $n$, record the opposite of the bit in row $n$,
+column $n$.
+\begin{diagram}
+\begin{tikzpicture}[x=1.05cm,y=.61cm]
+ \foreach \i in {0,...,4}{
+  \node[note] at (\i,.88) {$\i$};
+  \node[Teal] at (-1.23,-\i) {$s_{\i}$};
+  \fill[Wash,rounded corners=2pt] (\i-.36,-\i-.45) rectangle (\i+.36,-\i+.45);
+  \node at (5,-\i) {$\cdots$};}
+ \foreach \vals [count=\i from 0] in {{1,0,0,1,0},{1,0,1,1,0},{0,1,0,0,0},{1,1,0,1,1},{0,1,1,1,0}}{
+  \foreach \v [count=\j from 0] in \vals {
+    \ifnum\i=\j\node[Rust] at (\j,-\i) {$\mathbf{\v}$};
+    \else\node at (\j,-\i) {$\v$};\fi}}
+ \draw[Hair] (-.58,1.2)--(-.58,-5.56) (-1.73,-4.65)--(5.42,-4.65);
+ \foreach \v [count=\j from 0] in {0,1,1,0,1}{\node[Teal] at (\j,-5.24) {$\mathbf{\v}$};}
+ \node[Teal] at (-1.23,-5.24) {$d$};
+ \node at (5,-5.24) {$\cdots$};
+ \node[anchor=west,align=left,Ink] at (6,-2.05)
+  {$d(0)\ne s_0(0)$\\[5pt]$d(1)\ne s_1(1)$\\[5pt]$d(2)\ne s_2(2)$\\[2pt]\qquad$\vdots$};
+\end{tikzpicture}
+\end{diagram}
+Call the resulting sequence $d$. Its rule is $d(n)=1-s_n(n)$.
+If $d$ appeared in row $k$, the two sequences would agree at every
+position, including $k$. But they disagree at $k$ by construction.
+Every proposed list therefore misses a sequence. This is
+\term{Cantor's diagonal argument}.
+
+\subhead{Turn a sequence into a set}
+Let $\bits$ denote all infinite binary sequences. Identify $s$ with
+the subset $\{n\in\omega:s(n)=1\}$. This is a bijection from $\bits$
+to the \term{power set} $\pow(\omega)$, the set of all subsets of
+$\omega$. Their common size is written $2^{\aleph_0}$.
+
+\aside{The same trick works for every set}{If $F:X\to\pow(X)$
+were onto, the subset $D=\{x\in X:x\notin F(x)\}$ would equal $F(a)$
+for some $a$. Then $a\in D$ exactly when $a\notin D$. So no such
+map is onto. Since $x\mapsto\{x\}$ is an injection, this proves
+\emph{Cantor's theorem}, $|X|<|\pow(X)|$.}
+
+\tryit{A friend adds $d$ as the first row and moves each old row down
+one place. How do you know the enlarged list still misses a sequence?}
+
+\lesson{How many points lie on a line?}
+
+The \term{continuum} is the real line $\R$. To see why infinite bit
+sequences can stand in for real numbers, we will encode each kind of
+object by the other. Neither encoding needs the axiom of choice.
+
+\subhead{From bits to real numbers}
+Reading a sequence as a binary fraction can be ambiguous. In base two,
+$0.0111\ldots=0.1000\ldots$. Instead, use only the digits $0$ and $2$
+in base three. Send $s\in\bits$ to
+\[
+               x_s=\sum_{n=0}^\infty\frac{2s(n)}{3^{n+1}} .
+\]
+Each bit tells us to keep the left or right third of our current
+interval. The first two choices look like this.
+
+\begin{diagram}
+\begin{tikzpicture}[x=12cm,y=.83cm]
+ \foreach \y/\n in {0/1,-1/3,-2/9}{
+  \draw[Hair] (0,\y)--(1,\y);}
+ \draw[Teal,line width=4pt] (0,0)--(1,0);
+ \foreach \x/\lab in {0/0,2/1}{
+  \draw[Teal,line width=4pt] (\x/3,-1)--({(\x+1)/3},-1);
+  \node[note,above] at ({(\x+.5)/3},-.93) {$\lab$};}
+ \foreach \x/\lab in {0/00,2/01,6/10,8/11}{
+  \draw[Rust,line width=4pt] (\x/9,-2)--({(\x+1)/9},-2);
+  \node[note,below] at ({(\x+.5)/9},-2.08) {$\lab$};}
+ \node[above] at (0,.03) {$0$};
+ \node[above] at (1,.03) {$1$};
+\end{tikzpicture}
+\end{diagram}
+Once two sequences disagree, they enter disjoint intervals. Their
+points must differ. So we have an \term{injection}, a function taking
+distinct inputs to distinct outputs.
+
+\subhead{From a real number back to bits}
+List the rationals as $q_0,q_1,\ldots$ by considering fractions
+$a/b$ with $b>0$ in increasing order of $|a|+b$, breaking ties
+by numerator and skipping repeats. For $x\in\R$, set the $n$th
+bit to $1$ if $q_n<x$ and to $0$ otherwise. Between distinct reals
+there is a rational number, so some bit distinguishes them.
+
+\aside{Input \(\cdot\) Cantor--Bernstein}{If each of two sets injects
+into the other, there is a bijection between them. Thus
+$\csize=|\R|=|\pow(\omega)|=2^{\aleph_0}$.}
+
+We write $|A|\le |B|$ when $A$ injects into $B$, and $|A|<|B|$
+if also there is no bijection. Lesson~1 gives $\aleph_0<\csize$.
+How large is this jump?
+
+\tryit{Suppose two sequences first differ at position $n$. Bound
+the total possible contribution from later ternary digits. Why can
+it never cancel that first difference?}
+
+\lesson{What does Choice actually choose?}
+
+Suppose a family of sets $(A_i)_{i\in I}$ is indexed by a set $I$.
+Every $A_i$ is nonempty. A \term{choice function} is one function $f$
+on $I$ such that $f(i)\in A_i$ for every $i$.
+
+\begin{diagram}
+\begin{tikzpicture}
+ \foreach \x/\i/\num/\j in {0/0/3/2,3.6/1/4/1,7.2/2/2/2}{
+   \begin{scope}[xshift=\x cm]
+   \node[Teal] at (0,1.38) {$A_{\i}$};
+   \draw[Hair,thick,fill=Wash] (0,.45) ellipse (1.45cm and .63cm);
+   \foreach \k in {1,...,\num}{
+    \pgfmathsetmacro{\pos}{.62*(\k-.5*(\num+1))}
+    \ifnum\k=\j
+     \draw[arrow,Rust] (0,-.92)--(\pos,.28);
+     \fill[Rust] (\pos,.45) circle (4.3pt);
+    \else
+     \fill[Teal] (\pos,.45) circle (3pt);
+    \fi}
+   \node[Ink] at (0,-1.19) {$\i$};
+   \end{scope}}
+ \node[Ink] at (10,.4) {$\cdots$};
+ \node[Ink] at (10,-1.19) {$\cdots$};
+\end{tikzpicture}
+\end{diagram}
+\aside{Axiom of choice}{Every set-indexed family of nonempty sets has
+a choice function. Equivalently, their Cartesian product
+$\prod_{i\in I}A_i$, whose elements are just such functions, is nonempty.}
+
+\subhead{Where is the logical step?}
+Nonemptiness gives $\forall i\in I\ \exists x\in A_i$. Choice gives
+$\exists f\ \forall i\in I\ (f(i)\in A_i)$. The second statement
+collects all witnesses into a single set of ordered pairs. The axiom
+asserts existence even when we have no rule for making the selections.
+
+For finitely many sets we can choose one witness, then another, and
+finish by induction. Even for infinitely many sets, a common rule may
+solve the problem. If every $A_i$ is a nonempty subset of $\omega$,
+take its least element. The difficulty concerns arbitrary families.
+
+\subhead{Another formulation}
+A map $h:X\to I$ is \term{onto} if every $i$ has at least one
+preimage. The sets $A_i=\{x\in X:h(x)=i\}$ are then nonempty.
+Choosing from each produces $f:I\to X$ with $h(f(i))=i$.
+
+Conversely, given any family of nonempty sets, form
+$X=\{(i,x):i\in I,\ x\in A_i\}$. Projection $(i,x)\mapsto i$
+is onto. Any right inverse selects a pair above each $i$. Taking
+its second coordinate gives a choice function. Thus AC is equivalent
+to the assertion that every onto map has a right inverse.
+
+\tryit{Let each $A_i$ be a nonempty \emph{finite} subset of $\R$.
+Can you make the choices without AC, even for uncountably many
+indices? What happens to your rule if $A_i=(0,1)$?}
+
+\lesson{The next well-ordered size}
+
+A \term{well-order} is a linear order in which every nonempty subset
+has a least element. The usual order on $\omega$ works. The usual
+order on $\R$ fails because, for example, $(0,1)$ has no least member.
+Could some other order on the reals work?
+
+\subhead{Ordinals count positions}
+An \term{ordinal} records the order type of a well-ordered set.
+After the finite ordinals comes $\omega$. Putting one more point
+after this whole list gives $\omega+1$. These two order types differ
+but their cardinalities agree.
+
+We represent each ordinal by the set of all earlier ordinals.
+Thus $0=\varnothing$, $1=\{0\}$, $2=\{0,1\}$ and
+$\omega+1=\omega\cup\{\omega\}$. In this representation
+$\alpha<\beta$ means $\alpha\in\beta$.
+
+All countable ordinals together, in order, form $\omega_1$, the
+first uncountable ordinal. If it were countable, it would itself
+be among the ordinals strictly below it. Its size is $\aleph_1$,
+the first uncountable \emph{well-ordered} cardinal. Similarly
+$\omega_2$ is the first ordinal of size $\aleph_2$, the next such
+cardinal.
+
+\subhead{The well-ordering theorem}
+If every set can be well-ordered, well-order the union of a family
+of nonempty sets. Selecting the least member of each set proves AC.
+
+Conversely, assume AC. Given $X$, fix one choice function on all
+nonempty subsets of $X$. Choose a first point, then choose from
+what remains. At a stage with no immediate predecessor, remove
+\emph{all} points chosen earlier before applying the same function.
+
+\term{Input \(\cdot\) Hartogs's theorem.} For any set $X$ there is an
+ordinal that does not inject into $X$. Our process must therefore
+stop, since otherwise the stages would give such an injection.
+The order of selection well-orders $X$.
+
+\aside{The continuum hypothesis}{With Choice, every size is
+well-orderable. So saying that no cardinal lies strictly between
+$\aleph_0$ and $\csize$ is equivalent to
+\[
+                        \CH\colon\quad 2^{\aleph_0}=\aleph_1.
+\]
+Cantor proved a strict increase. CH says it is the smallest possible
+increase.}
+
+In the absence of Choice, a set may have no well-order. The two
+formulations need no longer agree. In this tutorial $\CH$ always
+means the displayed equality, which itself implies that $\R$ can
+be well-ordered.
+
+\tryit{Give a bijection between $\omega+1$ and $\omega$. Why can
+no such bijection preserve the order?}
+
+\lesson{What does independence mean?}
+
+The \term{Zermelo--Fraenkel axioms}, abbreviated $\ZF$, give rules
+for building and comparing sets. They include an infinite set,
+power sets, and rules such as Separation (cut a subset out of a given
+set by a formula) and Replacement (collect the outputs of a definable
+function on a set). Adding the axiom of choice gives $\ZFC$.
+
+\subhead{Truth inside a model}
+A \term{model} of a theory $T$ is a structure satisfying all its
+axioms. In set theory the structure has a domain and a relation
+interpreting membership. Write $M\models\varphi$ when the sentence
+$\varphi$ is true in $M$. Quantifiers range over the domain of $M$.
+
+For example, $M$ calls a set $X$ countably infinite if it has
+\emph{in $M$} a bijection $\omega\to X$. An observer outside $M$
+may know a function that $M$ lacks. Even the power set of $\omega$
+inside $M$ contains only the subsets available there.
+
+\subhead{Two ways to defeat a proof}
+A statement is \term{independent} of $T$ if $T$ proves neither the
+statement nor its negation. Every theorem of $T$ is true in every
+model of $T$. This is the soundness theorem of logic.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\Th{If we can exhibit} & \Th{Then we have ruled out}\\
+\midrule
+A model of $T+\varphi$ & A proof of $\neg\varphi$ from $T$.\\[4pt]
+A model of $T+\neg\varphi$ & A proof of $\varphi$ from $T$.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+For a familiar analogy, some groups commute and others do not.
+The group axioms alone cannot decide commutativity. Our task is to
+vary a universe of sets while still satisfying its many axioms.
+
+What can vary? Two models might agree on the natural numbers
+and disagree about which sets of natural numbers exist. A list
+that covers every real in the first model could miss many reals
+in the second.
+
+\aside{The precise goal}{Write $\Con(T)$ for the assertion that $T$
+has no proof of a contradiction. A \term{relative consistency} proof
+establishes a conditional statement, for example
+\[
+       \Con(\ZFC)\ \Longrightarrow\ \Con(\ZFC+\neg\CH).
+\]
+If $\ZFC$ proved CH, adding its negation would produce an
+inconsistent theory. This implication therefore rules out that proof
+provided $\ZFC$ is consistent.}
+
+\tryit{Suppose all you know is $\Con(\ZF)\Rightarrow
+\Con(\ZF+\AC)$, and assume $\ZF$ is consistent. Which proposed proof
+does this exclude? What is still missing for independence?}

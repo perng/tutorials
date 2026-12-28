@@ -10,6 +10,7 @@ Each tutorial has its own folder with a PDF to read and the source files to edit
 | [Type Theories](type-theories/) | Basic set theory and mathematical logic | [Read the PDF](type-theories/type-theories.pdf) · [LaTeX source](type-theories/main.tex) |
 | [The Quintic — From Group Theory to the Limits of Radical Formulas](galois-theory/) | School algebra, functions, and sets | [Read the PDF](galois-theory/galois-theory.pdf) · [LaTeX source](galois-theory/main.tex) |
 | [Fermat’s Last Theorem — A Guided Proof Sketch](fermats-last-theorem/) | Algebra, prime factorization, and remainders | [Read the PDF](fermats-last-theorem/fermats-last-theorem.pdf) · [LaTeX source](fermats-last-theorem/main.tex) |
+| [The Continuum Hypothesis and the Axiom of Choice](continuum-hypothesis/) | Sets, functions, and elementary logic | [Read the PDF](continuum-hypothesis/continuum-hypothesis.pdf) · [LaTeX source](continuum-hypothesis/main.tex) |
 
 ## Build the PDFs
 
@@ -21,6 +22,7 @@ one, use its folder name.
 make type-theories
 make galois-theory
 make fermats-last-theorem
+make continuum-hypothesis
 ```
 
 Each command updates the PDF in the corresponding folder after a successful

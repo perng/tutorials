@@ -13,5 +13,10 @@
     "title": "Fermat’s Last Theorem",
     "lessons": 14,
     "description": "Follow a hypothetical counterexample from the Frey curve to the contradiction at the heart of Wiles’s proof."
+  },
+  "continuum-hypothesis": {
+    "title": "The Continuum Hypothesis and the Axiom of Choice",
+    "lessons": 16,
+    "description": "Is there an infinity between the integers and the real line? Follow Gödel and Cohen to see why the usual axioms leave this question open."
   }
 }
