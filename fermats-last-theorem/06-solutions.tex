@@ -1,0 +1,113 @@
+\startpart{Worked solutions}
+\auxpage{answers-a}{Solutions \quad 01--07}{From exponents to point counts}
+
+Select any solution heading to return to its lesson.
+
+\answer{1}{Reduce the exponent.}
+For $12$ we can take $3$ or $4$. For $25$ we take $5$. For $32$
+only $4$ works, and for $77$ either $7$ or $11$ works.
+The substitution for $32$ is $X=x^8$, $Y=y^8$, $Z=z^8$. It gives
+\[
+          X^4+Y^4=(x^8)^4+(y^8)^4=z^{32}=Z^4.
+\]
+The argument only needs one permissible divisor for each $n$.
+
+\answer{2}{Choose a statement that survives descent.}
+The construction produces $u^4+v^4=r^2$. To descend within the
+original equation we would need $r$ to be a square, which the
+construction has not shown. Starting with $x^4+y^4=z^2$ makes the
+new triple a solution of exactly the same kind. Moreover $r^2=m$
+and $z=m^2+n^2>m\ge r$.
+
+\answer{3}{The three root differences.}
+Their absolute values are $1,32,31$. Hence the original equation
+has discriminant
+\[
+          \Delta=16\cdot1^2\cdot32^2\cdot31^2=2^{14}\cdot31^2.
+\]
+Among odd primes, the exponent of $31$ is $2$, which is not divisible
+by $10$. The exponent of $2$ includes the extra $4$ from the factor $16$.
+
+\answer{4}{Watch the roots collide.}
+Modulo $3$ we have $x(x+1)(x+2)$, with roots $0,2,1$.
+They are distinct, so the curve has good reduction. Modulo $31$
+we have $x(x+1)^2$. The last two roots merge at $-1$ and the first
+remains distinct. The resulting node gives multiplicative reduction.
+
+\answer{5}{Improve the equation at two.}
+We have $(B-A-1)/4=8$ and $-AB/16=2$, so the equation becomes
+$Y^2+XY=X^3+8X^2+2X$. Dividing the first discriminant by $2^{12}$
+gives $\Dmin=2^2\cdot31^2=3844$. The bad primes are $2$ and $31$.
+Each occurs once in the conductor $N=62$.
+
+\answer{6}{Count modulo five.}
+As $y$ runs from $0$ to $4$, the values of $y^2+y$ are
+$0,2,1,2,0$. The list for $x^3-x^2$ is $0,0,4,3,3$.
+Only the two zeros on the right have matches, two each. The four
+affine points and the point at infinity give $a_5(D)=6-5=1$.
+Omitting infinity would give $2$.
+
+\answer{7}{Compare the symmetries.}
+If $6\mid c$, then $2\mid c$, so $\Gamma_0(6)$ is contained in
+$\Gamma_0(2)$. The matrix with rows $(1,0)$ and $(2,1)$ has
+determinant one, but its lower-left entry is divisible only by $2$
+among these two levels. The level-two rule thus includes a
+transformation that the level-six rule does not require.
+
+\auxpage{answers-b}{Solutions \quad 08--14}{From torsion to the contradiction}
+
+\answer{8}{Read a trace modulo five.}
+We counted five points at $\ell=3$ on $D$, so $a_3(D)=-1$.
+Its remainder modulo $5$ is $4$. This is the trace on $D[5]$.
+The group $D[5]$ has $5^2=25$ points over the algebraic numbers.
+These two counts answer different questions.
+
+\answer{9}{A prime that survives.}
+At $31$ the valuation is $v_{31}(\Dmin)=2$.
+The condition $5\mid v_{31}(\Dmin)$ fails. In contrast, a genuine
+fifth-power solution with $31\mid abc$ would give
+$v_{31}(\Dmin)=10\,v_{31}(abc)$. We have identified a precise
+place where the proof needs the sum to equal a fifth power.
+
+\answer{10}{Room for one initial coefficient.}
+The bound is $m\le 2\cdot12/12=2$. A series starting with $q$
+has $m=1$, so the form in Lesson~6 passes this test. The bound
+restricts the possibilities. By itself it does not construct any form.
+
+\answer{11}{What semistability gives.}
+The curve $D$ is semistable and has conductor $11$. Modularity
+puts its form at level $11$. The extra conditions in Lesson~9 come
+from a hypothetical Fermat solution. Semistability alone gives no
+such reduction to level $2$, where the cusp space is zero.
+
+For a direct check of the bad prime, write $Y=2y+1$ to get
+$Y^2=4x^3-4x^2+1$. Modulo $11$ the right side equals
+$4(x-8)^2(x-7)$, giving a node. At all other primes the original
+equation has good reduction since its discriminant is $-11$.
+
+\answer{12}{Respect the action.}
+All two-dimensional vector spaces over $\F_5$ are isomorphic.
+We need an isomorphism $h$ respecting the extra structure. It must
+satisfy $h(\sigma P)=\sigma h(P)$ for every Galois symmetry $\sigma$
+and point $P$. This lets one change of basis identify \emph{all}
+the matrices, which is why modularity transfers.
+
+\answer{13}{Test the variable.}
+The first map sends $t$ to zero. Any ring map through it must also
+send $t$ to zero, whereas $\phi(t)=3$. Thus $\phi$ does not factor
+through $T$. The two maps become identical after reduction modulo
+$3$, illustrating why information about a lift can be lost.
+
+\answer{14}{Track the unit.}
+Multiplication by $\omega$ sends a coefficient pair $(a,b)$ to
+$(-b,a-b)$ because $\omega^2=-1-\omega$. Start with
+$(1-\omega)(U+V\omega)$ and apply this rule twice.
+\[
+\begin{array}{c|rr|r}
+ j & \text{constant} & \text{coefficient of }\omega & \text{sum}\\ \hline
+ 0 & U+V & 2V-U & 3V\\
+ 1 & U-2V & 2U-V & 3(U-V)\\
+ 2 & V-2U & -U-V & -3U
+\end{array}
+\]
+Since $3\mid V$ and $3\nmid U$, only $j=0$ permits $9\mid x+y$.

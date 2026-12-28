@@ -1,0 +1,165 @@
+\startpart{II \quad The Frey curve}
+\lesson{Hide three powers in a cubic}
+
+Fix a prime $p\ge5$ and assume a primitive solution exists. Because
+$p$ is odd we can move a term across the equality by changing the
+sign of its base. In $x^p+y^p+(-z)^p=0$, put the even term second,
+then move the third term to the right. Negate all three bases if
+necessary so the first is $-1$ modulo $4$. We now have
+\[
+  \eqn,\qquad b\text{ even},\qquad a\equiv-1\pmod4 .
+\]
+The integers may be negative. All are nonzero and pairwise coprime.
+Set $A=a^p$, $B=b^p$, and $C=c^p$. The equation says $A+B=C$.
+
+\subhead{Why choose these three roots?}
+Imagine marking $0,A,-B$ on a number line. Up to signs, their three
+pairwise differences are exactly $A$, $B$, and $C$. The last difference
+is $A-(-B)=A+B$. This suggests the equation studied by
+Yves Hellegouarch and later by Gerhard Frey. We call $E$ the
+\term{Frey curve}.
+\[
+                         E\colon\quad \Frey .
+\]
+The cubic has three distinct roots. This gives a smooth curve, and
+adjoining one point at infinity $\Opoint$ makes it an \term{elliptic
+curve} over the rational numbers $\Q$. We will see why smoothness
+matters in the next lesson.
+
+For this equation the \term{discriminant} is $16$ times the product
+of the squared root differences. It vanishes exactly when two roots
+coincide. We have arranged that
+\[
+                    \Delta=16A^2B^2C^2=16(abc)^{2p}.
+\]
+
+\subhead{A near miss to calculate with}
+Try $p=5$, $a=-1$, $b=2$. The sum $-1+32=31$ is no fifth power.
+We can still draw the three roots of the cubic $x(x+1)(x+32)$.
+\begin{diagram}
+\begin{tikzpicture}
+ \draw[Muted,thin] (-.55,0)--(12.6,0);
+ \foreach \x/\u in {0/{-32},9.75/{-1},12/0}{
+  \fill[Teal] (\x,0) circle(2.6pt) node[below=3pt,Ink] {$\u$};}
+ \draw[Teal,thick] (0,.17) --(0,.42)--(9.75,.42)--(9.75,.17);
+ \draw[Rust,thick] (9.75,.17)--(9.75,.42)--(12,.42)--(12,.17);
+ \node[Teal,above] at (4.87,.44) {$31$};
+ \node[Rust,above] at (10.87,.44) {$1$};
+ \draw[Teal,thick] (0,-.68)--(0,-.88)--(12,-.88)--(12,-.68);
+ \node[Teal,fill=white] at (6,-.88) {$32$};
+ \node[note,anchor=west] at (9,-1.24) {Schematic spacing};
+\end{tikzpicture}
+\end{diagram}
+The factor $31$ occurs twice in $\Delta$. For a genuine solution,
+every odd prime in $\Delta$ would occur a multiple of $2p$ times.
+
+\tryit{Compute the discriminant of the near miss as a product of
+prime powers. Which odd prime has exponent indivisible by $2p$?}
+
+\lesson{What happens at an odd prime?}
+
+Choose a prime $\ell$. Reduce the coefficients of a curve's equation
+modulo $\ell$, doing arithmetic in the field of remainders $\F_\ell$.
+Its elements are $0,1,\ldots,\ell-1$, with all results reduced
+modulo $\ell$. Two distinct integers can become equal. For example, $-32$ and $-1$
+become the same root modulo $31$.
+
+\subhead{Smooth curves and nodes}
+For $\ell$ odd, a curve $y^2=h(x)$ with $h$ a monic cubic is
+\term{smooth} if the roots of $h$ are distinct. A repeated root $r$
+produces a singular point $(r,0)$. One way to see the distinction is
+to write $x=r+u$. At a simple root the equation has a nonzero term
+linear in $u$, which gives a single tangent. At a double root the
+linear terms disappear.
+
+\begin{diagram}
+\begin{tikzpicture}
+ \foreach \off in {0,7.2}{
+  \begin{scope}[xshift=\off cm,x=1.82cm,y=1.1cm]
+   \draw[Hair,-Stealth] (-1.44,0)--(1.58,0);
+   \draw[Hair,-Stealth] (0,-1.35)--(0,1.38);
+   \ifdim\off pt<1pt
+    \draw[Teal,very thick,domain=0:360,samples=125,variable=\t]
+     plot ({(cos(\t)-1)/2},{sin(\t)*sqrt((3-cos(\t))/2)/2});
+    \draw[Teal,very thick,domain=-.61:.61,samples=91,variable=\t]
+     plot ({1+\t*\t},{\t*sqrt((1+\t*\t)*(2+\t*\t))});
+    \node[note] at (0,-1.74) {Smooth \enspace $y^2=x(x-1)(x+1)$};
+   \else
+    \draw[Teal,very thick,domain=-1.37:1.37,samples=155,variable=\t]
+     plot ({\t*\t-1},{\t*(\t*\t-1)});
+    \draw[Rust,dashed] (-.64,-.64)--(.65,.65) (-.64,.64)--(.65,-.65);
+    \fill[Rust] (0,0) circle(2.2pt);
+    \node[note] at (0,-1.74) {Node \enspace $y^2=x^2(x+1)$};
+   \fi
+  \end{scope}}
+\end{tikzpicture}
+\end{diagram}
+\tip{These are real pictures of the two shapes. Over a finite field,
+we detect the change algebraically.}
+
+If $h(x)=(x-r)^2(x-s)$ with $r\ne s$, the lowest degree terms give
+$y^2=(r-s)u^2$. This gives two distinct tangent directions, allowing
+a square root in a larger field if necessary. Such a singularity is
+a \term{node}.
+
+\subhead{Apply this test to $0,A,-B$}
+If $\ell\nmid abc$, all three differences stay nonzero. The Frey
+curve has \term{good reduction} there.
+
+If $\ell\mid abc$, it divides exactly one of $a,b,c$ by pairwise
+coprimality. Precisely two roots coincide. The node means that the
+curve has \term{multiplicative reduction} there.
+
+\aside{What remains}{A curve with good or multiplicative reduction
+at every prime is \term{semistable}. Our calculation treats all odd
+primes. At $2$, the two signs of a square root coincide, so we need
+a better equation.}
+
+\tryit{Reduce $x(x+1)(x+32)$ modulo $3$ and modulo $31$. Which roots
+coincide in each case, and what kind of reduction results?}
+
+\lesson{Why the prime two is different}
+
+The same curve can have several equations with integer coefficients.
+An unfortunate choice of coordinates can make the reduction look
+worse than it is. To measure the damage at a prime we use an integral
+equation whose discriminant contains as few factors of that prime
+as possible. Such an equation is called \term{minimal} there.
+
+\subhead{Put the parity information to work}
+Recall that $A=a^p\equiv-1\pmod4$, since $p$ is odd. Also $32\mid B$
+because $B=b^p$ with $b$ even and $p\ge5$. In our original equation
+substitute $x=4X$ and $y=8Y+4X$. Expand and divide by $64$ to obtain
+\[
+       Y^2+XY=X^3+\frac{B-A-1}{4}X^2-\frac{AB}{16}X.
+\]
+Both fractions are integers, and the last coefficient is even.
+Modulo $2$ the equation is $Y^2+XY=X^3+dX^2$, with $d=0$ or $1$.
+
+At the origin the tangent equation is $Y^2+XY+dX^2=0$. The slopes
+satisfy $t^2+t+d=0$. For $d=0$ the roots are $0,1$. For $d=1$
+the roots lie in a larger field and are still distinct, since a square
+$(t-u)^2$ in characteristic two has no linear term. We have a node.
+
+\aside{Input \(\cdot\) Minimal equation test}{A smooth or nodal
+Weierstrass equation is minimal at the prime in question. Changing
+coordinates as above divides the discriminant by $2^{12}$. At odd
+primes this division changes no prime exponents.}
+
+\subhead{Two numbers that measure different things}
+For a nonzero integer $m$, let $v_\ell(m)$ count the factors of
+$\ell$ in $m$. Our curve is now known to be semistable. Its
+\term{conductor} $N$ lists its bad primes, each occurring once
+for a semistable curve. Its minimal discriminant retains multiplicities.
+\[
+       N=\prod_{\ell\mid abc}\ell,\qquad
+       \Dmin=\frac{16(abc)^{2p}}{2^{12}}=\frac{(abc)^{2p}}{2^8}.
+\]
+The product is over distinct primes. At every odd bad prime,
+$v_\ell(\Dmin)=2p\,v_\ell(abc)$ is divisible by $p$. At $2$ we get
+$2p\,v_2(b)-8$, positive and \emph{not} divisible by $p$.
+That exception will determine the final level.
+
+\tryit{For the near miss $A=-1$, $B=32$, $C=31$, find the new equation,
+the minimal discriminant, and the conductor. Use $ABC$ in place
+of $(abc)^p$.}

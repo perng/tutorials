@@ -1,0 +1,58 @@
+\thispagestyle{empty}
+\hypertarget{contents}{}\pdfbookmark[1]{The argument in one page}{front}
+{\color{Teal}\smallcap{Number theory}}\hfill
+{\sffamily\small\color{Muted}14 lessons with worked solutions}
+\par\vspace{4pt}{\color{Teal}\hrule height 1.15pt}
+\vspace{12pt}
+{\fontsize{37}{40}\selectfont\bfseries\color{Ink}Fermat's Last Theorem\par}
+{\sffamily\fontsize{18.5}{22}\selectfont\color{Teal}A guided proof sketch\par}
+\vspace{9pt}
+{\large We know that $3^2+4^2=5^2$. Can two positive cubes add up
+to a cube? What happens if we try fifth powers instead?\par}
+\aside{Fermat's Last Theorem}{For every integer $n>2$, the equation
+$x^n+y^n=z^n$ has no solution in positive integers $x,y,z$.}
+
+\subhead{The proof in one picture}
+It suffices to treat exponent four and the odd primes. Classical
+arguments settle four and three. Now suppose that a solution exists
+for a prime $p\ge5$. Write it in the form $\eqn$ with suitable
+signs. From it we construct a single elliptic curve, the Frey curve.
+
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[draw=Teal,thick,fill=Wash,minimum height=.88cm,minimum width=8.35cm] (E) at (0,0)
+     {$\displaystyle y^2=x(x-a^p)(x+b^p)$};
+ \draw[arrow] (-1.9,-.46)--(-1.9,-.70)--(-3.75,-.70)--(-3.75,-1.13);
+ \draw[arrow,Rust] (1.9,-.46)--(1.9,-.70)--(3.75,-.70)--(3.75,-1.13);
+ \node[align=center,text=Teal,font=\sffamily\bfseries] at (-3.75,-1.49) {The curve must be modular};
+ \node[align=center,text=Rust,font=\sffamily\bfseries] at (3.75,-1.49) {The curve cannot be modular};
+ \node[align=center,font=\small] at (-3.75,-2.18) {It is semistable, so Wiles's\\ modularity theorem applies.};
+ \node[align=center,font=\small] at (3.75,-2.18) {Ribet's theorem would force a nonzero\\ form where only the zero form exists.};
+ \draw[Hair] (0,-1.18)--(0,-2.65);
+\end{tikzpicture}
+\end{diagram}
+Both conclusions concern the \emph{same} curve. The contradiction
+eliminates the supposed solution. The remarkable part is how the
+exponent $p$ forces the space on the right to be so small.
+
+\vfill
+{\color{Rust}\smallcap{Reading guide}}\par
+Bring school algebra, prime factorization, and remainders. We explain
+the new objects through examples. Theorems labeled \tagline{Input}
+are used without proof. Lessons 1--11 give the main argument. The
+last three lessons explore two difficult parts in more detail.
+\par\medskip
+{\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Start here} & \Th{Guiding question} & \Th{Page}\\
+\midrule
+\route{lesson:1}{Exponents}{Which exponents need a proof?}
+\route{lesson:3}{The Frey curve}{How can a curve remember three powers?}
+\route{lesson:6}{Modularity}{What does a curve have to do with a series?}
+\route{lesson:9}{The contradiction}{Why does only level two remain?}
+\route{lesson:12}{Further ideas}{How did Wiles prove modularity?}
+\route{answers-a}{Solutions}{How do the exercises work out?}
+\route{reading}{References}{Which results were used?}
+\bottomrule
+\end{tabularx}\par}

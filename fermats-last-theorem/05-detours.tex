@@ -1,0 +1,160 @@
+\startpart{V \quad Further ideas}
+\lesson{Why Wiles used three and five}
+
+We now look inside the theorem used in Lesson~7. For this lesson
+let $E$ be \emph{any} semistable elliptic curve over $\Q$. We may
+choose a small prime $r$ to study $E[r]$ independently of the
+exponent $p$ in Fermat's equation.
+
+\subhead{Start with a finite action}
+Knowing the action on $E[r]$ tells us the traces only modulo $r$.
+Knowing the compatible actions on $E[r],E[r^2],E[r^3],\ldots$
+tells us the traces to every power of $r$. These data together form
+an \term{$r$-adic representation}. No two distinct integers agree
+modulo every power of $r$.
+
+\aside{Input \(\cdot\) Modularity lifting}{For the semistable curves
+and primes $r=3,5$ considered here, if the action on $E[r]$ is
+irreducible and modular, then the full $r$-adic representation is
+modular, and so is $E$. The proof uses additional local conditions
+satisfied in this setting.}
+
+If $E[3]$ is irreducible, a consequence of work of Langlands and
+Tunnell gives its modularity. Lift at $3$ and we are done.
+The small size of $\GL_2(\F_3)$ matters here. Its group structure
+allows their theorem on solvable images to apply.
+
+\subhead{If the first attempt fails}
+Suppose $E[3]$ is reducible. Two further results make a detour possible.
+First, $E[5]$ is then irreducible for a semistable curve over $\Q$.
+Second, one can find another semistable curve $D'$ such that $D'[3]$
+is irreducible and $D'[5]\cong E[5]$ with their Galois actions.
+
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \x/\name/\desc in
+ {0/{D'[3]}/{modular},4.1/{D'}/{modular},8.2/{E[5]}/{modular},12.3/{E}/{modular}}{
+   \node[fill=Wash,text=Ink,minimum width=2.48cm,minimum height=.87cm] at (\x,0) {$\name$};
+   \node[note] at (\x,-.77) {\desc};}
+ \foreach \x/\how in {0/{lift at $3$},4.1/{share $5$-torsion},8.2/{lift at $5$}}{
+  \draw[arrow] (\x+1.31,0)--(\x+2.79,0);
+  \node[font=\sffamily\small,text=Teal] at (\x+2.05,.75) {\how};}
+\end{tikzpicture}
+\end{diagram}
+Apply the first argument to $D'$. Reduce its modular representation
+modulo $5$, transfer across the isomorphism, then lift for the original
+curve $E$. This is the \term{three--five trick}. The existence of
+$D'$ is a theorem about a family of curves with prescribed $5$-torsion.
+
+\tryit{Every elliptic curve over $\Q$ has $25$ points in its $5$-torsion
+over the algebraic numbers. Why does this alone fail to justify the
+middle arrow?}
+
+\lesson{Why identifying two rings proves modularity}
+
+One danger in the word \emph{lifting} is that it sounds automatic.
+The numbers $2,5,8$ agree modulo $3$ but differ modulo $9$. Even if
+we know a modular form giving the right answers modulo $3$, why
+should some form work to every higher power at once?
+
+\subhead{Compare all possible lifts}
+Fix an irreducible modular representation $\bar\rho$ modulo $r$ as in
+Lesson~12. A \term{lift} is a representation with more precise entries
+whose reduction gives $\bar\rho$. Impose the determinant and local
+conditions required of the representations under study.
+
+A ring is a system in which we can add, subtract, and multiply.
+Two rings organize the possible answers to the lifting problem.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\Th{Ring} & \Th{What it records}\\
+\midrule
+$R$ & The \term{deformation ring} describes all allowed lifts,
+up to the appropriate changes of basis. A lift with entries in a
+coefficient ring $B$ corresponds to a suitable map $R\to B$.\\[5pt]
+$T$ & The \term{Hecke algebra} records operators on a chosen space
+of modular forms. Taking their eigenvalues on a relevant eigenform
+gives a map from $T$ to its coefficient ring.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+The Galois representations attached to forms give a natural surjection
+$R\twoheadrightarrow T$ in this setting. In other words, every
+element of $T$ is hit. The question is whether
+passing to $T$ imposes extra equations that exclude our curve's lift.
+
+\subhead{Why an isomorphism changes everything}
+The key result, usually written \term{$R=T$}, says the map is an
+isomorphism in the required cases. Now the curve's own map
+$\phi_E\colon R\to B$ gives a Hecke eigenvalue system by composition.
+\[
+   T\ \xrightarrow[\text{inverse}]{\ \sim\ }\ R\
+      \xrightarrow{\ \phi_E\ }\ B .
+\]
+In characteristic zero this system yields a modular form whose
+Galois representation matches the curve's lift. This is how a
+statement about rings can prove modularity.
+
+\aside{Inside the hard step}{Taylor and Wiles introduced carefully
+chosen auxiliary primes. At these enlarged levels they could control
+the number of generators and relations. Combining compatible data
+from these problems, a method called \emph{patching}, was crucial
+to proving the isomorphism.}
+
+\tryit{Take $R=\Z[t]$ and let $R\to T=\Z$ evaluate at $t=0$.
+Can the map $\phi\colon R\to\Z$ evaluating at $t=3$ factor through
+this surjection? The two evaluations agree modulo $3$.}
+
+\lesson{Why two positive cubes cannot sum to a cube}
+
+Suppose $x^3+y^3=z^3$ has a solution in nonzero signed integers.
+Choose one minimizing $\max(|x|,|y|,|z|)$. It is primitive. Cubes are
+$0,1,-1$ modulo $9$. Three signed ones cannot add to zero modulo $9$,
+so some base is divisible by $3$. Move terms so that $3\mid z$.
+Neither $x$ nor $y$ is divisible by $3$, and $3\mid x+y$.
+
+\subhead{Separate the factor of three}
+Write $z^3=(x+y)M$, where $M=x^2-xy+y^2=(x+y)^2-3xy$.
+Thus $3$ divides $M$ exactly once. The only common prime of $x+y$
+and $M$ is $3$, since $x,y$ are coprime. Comparing prime exponents
+gives $x+y=9d^3$ and $M=3e^3$ for integers $d\ne0$, $e>0$.
+
+\aside{Input \(\cdot\) Eisenstein integers}{Take a complex cube root
+of unity $\omega\ne1$, so $\omega^2=-1-\omega$. The numbers
+$m+n\omega$ with $m,n\in\Z$ have unique factorization up to the
+units $\pm1,\pm\omega,\pm\omega^2$. The element $\lambda=1-\omega$
+is prime, and $\lambda^2=-3\omega$.}
+
+Modulo $\lambda$ we have $\omega\equiv1$. Thus $\lambda$ divides
+$m+n\omega$ exactly when $3$ divides $m+n$. To see the integer
+part of this test, note that $\lambda$ divides $3$ and so cannot
+divide any integer coprime to $3$.
+
+Factor $M=(x+y\omega)(x+y\omega^2)$. A common prime divides
+$y\omega\lambda$, their difference. It cannot divide $y$, since it
+would divide $x$ too. Thus only $\lambda$ is shared. It divides
+$x+y\omega=(x+y)-y\lambda$ exactly once because $3\mid x+y$ and
+$3\nmid y$. Every other prime exponent is a multiple of three.
+Absorb a sign into a cube to get
+\[
+ x+y\omega=\omega^j\lambda(r+s\omega)^3,\qquad j=0,1,2.
+\]
+
+\subhead{Find the smaller triple}
+Write $(r+s\omega)^3=U+V\omega$. Expanding gives
+\[
+    U=r^3+s^3-3rs^2,\qquad V=3rs(r-s).
+\]
+Now $U\equiv r+s\not\equiv0\pmod3$, since $\lambda\nmid r+s\omega$.
+For $j=0,1,2$ respectively, the sum of the coefficients on the right
+is $3V,3(U-V),-3U$. Only the first is divisible by $9$.
+
+Hence $9d^3=x+y=3V$, giving $d^3=rs(r-s)$. The integers $r,s$
+are coprime, since a common prime would divide $x,y$. Therefore
+$r,s,r-s$ are pairwise coprime signed cubes. Write them as
+$u^3,v^3,w^3$. We get $v^3+w^3=u^3$, with each base of absolute
+value at most $|uvw|=|d|<|z|=3|d|e$. This contradicts minimality.\proofend
+
+\tryit{Verify the three possible coefficient sums by multiplying
+$U+V\omega$ by $1-\omega$, then successively by $\omega$.}

@@ -1,0 +1,164 @@
+\startpart{IV \quad The contradiction}
+\lesson{Ribet lowers the level to two}
+
+One representation can come from forms at different levels.
+Jean-Pierre Serre predicted a level far below $N$ for the Frey
+curve. Kenneth Ribet proved the crucial level-lowering result.
+
+\subhead{What has to stay the same?}
+A normalized newform has its own Galois representation modulo $p$,
+with traces given by its coefficients modulo $p$ at the good primes
+away from $p$. If the coefficients are algebraic numbers, we use a
+prime above $p$ in their number field to take remainders.
+
+In our irreducible case the form attached to $E$ gives the action
+on $E[p]$ up to a basis change and extension of scalars. We seek a
+form of lower level giving the \emph{same action}. The conductor
+of $E$ stays $N$.
+
+\subhead{Read the prime exponents}
+An action is \term{irreducible} if there is no line through zero in
+$E[p]$ preserved by every matrix. A consequence of Mazur's work
+gives irreducibility here since $E$ is semistable, its $2$-torsion
+is rational, and $p\ge5$.
+
+\aside{Input \(\cdot\) Level lowering for the Frey curve}{If this
+curve is modular, its mod $p$ representation comes from a nonzero
+weight-two cusp form of level $2$ with trivial character. In symbols,
+some $g\ne0$ belongs to $\Sspace$.}
+
+The local results behind this special case distinguish three situations.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\Th{Prime}&\Th{Why it disappears or stays}\\
+\midrule
+Odd $\ell\mid N$, $\ell\ne p$ &
+$p\mid v_\ell(\Dmin)$. The action on $E[p]$ is unramified
+there, so this prime can be removed.\\[4pt]
+The prime $p$ &
+Good reduction or $p\mid v_p(\Dmin)$ gives the required
+finite flat condition. This permits weight two and a level prime to $p$.\\[4pt]
+$2$ & $v_2(\Dmin)\equiv-8\pmod p$. The action remains
+ramified, leaving a single factor of $2$.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\term{Input \(\cdot\) How divisibility enters.} At a multiplicative
+prime $\ell\ne p$, the local symmetries called inertia act on $E[p]$
+in suitable coordinates by powers of
+\[
+             (u,v)\longmapsto (u+mv,v),\qquad m=v_\ell(\Dmin).
+\]
+The action is trivial, or \emph{unramified}, exactly when $p\mid m$.
+The finite flat condition at $p$ is a separate extension property
+of the torsion.
+
+\tryit{Our near miss has conductor $62$ and $\Dmin=2^2\cdot31^2$.
+At $p=5$, why can't we use the first row to remove $31$?}
+
+\lesson{How much room is there at level two?}
+
+To finish, we need to know how soon a nonzero modular form must show
+its first nonzero coefficient. The stronger the symmetry requirements,
+the sooner it must appear.
+
+\aside{Input \(\cdot\) Vanishing bound}{Suppose a nonzero holomorphic
+modular form of weight $k$ for $\Gamma_0(N)$ begins with $b_m q^m$,
+where $b_m\ne0$. Then
+\[
+           m\le \frac{k}{12}\,[\SL_2(\Z):\Gamma_0(N)].
+\]
+The bracket counts the cosets of the subgroup inside the group of all
+integer matrices of determinant one.}
+
+\subhead{Count the cosets with two bits}
+For $N=2$, two matrices $U,V$ belong to the same coset
+$\Gamma_0(2)V$ precisely when $UV^{-1}$ has even lower-left entry.
+If their bottom rows are $(c,d)$ and $(c',d')$, that entry is
+$cd'-dc'$. A bottom row cannot be $(0,0)$ modulo $2$ since the
+determinant is one.
+
+There are just three possible nonzero bottom rows modulo $2$.
+Two give an even $cd'-dc'$ exactly when they agree modulo $2$.
+All three occur, as the following matrices show.
+\[
+  \begin{pmatrix}1&0\\0&1\end{pmatrix}\qquad
+  \begin{pmatrix}0&-1\\1&0\end{pmatrix}\qquad
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}
+\]
+Thus the index is $3$. With weight $2$ the bound becomes
+\[
+                 m\le \frac{2\cdot3}{12}=\frac12 .
+\]
+
+\subhead{The missing constant term}
+A nonzero cusp form starts with some integer exponent $m\ge1$ because
+its constant term vanishes. No such integer is at most $1/2$. Hence
+\[
+                  \boxed{\displaystyle \Sspace=\{0\}.}
+\]
+The word \emph{cusp} matters. The argument allows a modular form
+whose first term is constant.
+
+\tip{Where the bound comes from. Multiply the transforms of a form
+over coset representatives, including the identity. The product has
+full symmetry, weight $k$ times the index, and vanishes to order at
+least $m$ at infinity. The classical valence formula bounds that order
+by its weight divided by $12$.}
+
+\tryit{The index at level $11$ is $12$. What bound does this give at
+weight two? Does it rule out the series of Lesson~6?}
+
+\lesson{Put the proof together}
+
+Suppose there are positive integers $x,y,z$ and an integer $n>2$
+with $x^n+y^n=z^n$. By \lessonlink{1}, a solution would give one for
+exponent four or an odd prime. The descent in \lessonlink{2} excludes
+four. The classical cubic case, explored in \lessonlink{14}, excludes
+three. We are left with a prime $p\ge5$.
+
+\subhead{One equation produces both sides of the contradiction}
+Normalize as in \lessonlink{3}. The same curve $E$ has two features.
+Its mild reduction at every prime makes it modular. The particular
+powers in its discriminant let us lower the level.
+
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ box/.style={draw=Hair,thick,minimum width=6.35cm,minimum height=1.18cm,
+   align=center,font=\small},
+ proofname/.style={font=\sffamily\small\bfseries,text=Teal,fill=white,align=center}]
+  \node[fill=Ink,minimum width=13.27cm,minimum height=.91cm,text=white] (f) at (0,0)
+    {$\displaystyle \eqn\quad\Longrightarrow\quad E\colon\ y^2=x(x-a^p)(x+b^p)$};
+  \node[box] (s) at (-3.46,-1.66)
+    {Good or multiplicative reduction\\ at every prime};
+  \node[box] (d) at (3.46,-1.66)
+    {Semistable with rational $E[2]$\\ and $\Dmin=(abc)^{2p}/2^8$};
+  \draw[arrow] (-3.46,-.46)--(s.north);
+  \draw[arrow] (3.46,-.46)--(d.north);
+  \node[box] (m) at (-3.46,-3.99)
+    {The action on $E[p]$ comes from\\ a newform of level $N$.};
+  \node[box] (l) at (3.46,-3.99)
+    {The action is irreducible and has\\ the local properties of Lesson~9.};
+  \draw[arrow] (s.south)--(m.north) node[midway,proofname]{Wiles and Taylor--Wiles};
+  \draw[arrow] (d.south)--(l.north) node[midway,proofname]{Mazur and local theory};
+  \draw[arrow] (m.south)--(-3.46,-5.07)--(0,-5.07)--(0,-5.8);
+  \draw[Teal,thick] (l.south)--(3.46,-5.07)--(0,-5.07);
+  \node[proofname] at (0,-5.07) {Ribet};
+  \node[fill=Ink,minimum width=13.27cm,minimum height=.88cm,text=white] at (0,-6.29)
+     {There must be a nonzero $g\in\Sspace$.};
+\end{tikzpicture}
+\end{diagram}
+
+But \lessonlink{10} proves that this space contains only the zero form.
+So there is no such $E$, and hence no solution for $p\ge5$. This
+exhausts the exponents and proves Fermat's Last Theorem.\proofend
+
+\aside{Where the original equation mattered}{The sum $A+B=C$ made
+three root differences fit together. The fact that \emph{all three}
+are $p$th powers made every odd bad prime removable. In the near miss
+$-1+32=31$, the surviving prime $31$ blocks exactly that step.}
+
+\tryit{A friend says that semistability alone forces every elliptic curve
+over $\Q$ to give a form of level $2$. Use the curve of Lesson~6
+to explain the mistake.}

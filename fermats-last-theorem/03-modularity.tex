@@ -1,0 +1,164 @@
+\startpart{III \quad What modularity means}
+\lesson{Count points, then read a coefficient}
+
+How can we compare an equation in two variables with a function of
+one complex variable? Give both a sequence of numbers, one for each
+good prime. To see how this works, take a curve whose existence we
+do know.
+\[
+                    D\colon\quad y^2+y=x^3-x^2.
+\]
+Its conductor is $11$ (see \hyperref[sol:11]{Solution~11}). At a prime $\ell\ne11$, count all the pairs
+$(x,y)$ of remainders that satisfy the equation, plus one point at
+infinity. Write this total as $\#D(\F_\ell)$ and set
+\[
+                   a_\ell(D)=\ell+1-\#D(\F_\ell).
+\]
+
+\subhead{Count by hand modulo three}
+For $y=0,1,2$, the possible values of $y^2+y$ are $0,2,0$ modulo $3$.
+Now try the three values of $x$.
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+\Th{Input $x$}&\Th{$x^3-x^2$ modulo $3$}&\Th{Matching $y$}&\Th{Points}\\
+\midrule
+$0$&$0$&$0,2$&$2$\\
+$1$&$0$&$0,2$&$2$\\
+$2$&$1$&none&$0$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+This gives $2+2+0+1=5$ points including infinity. Thus $a_3(D)$
+is $3+1-5=-1$. Here are three more counts for comparison.
+\[
+ \begin{array}{c|rrrr}
+ \ell &2&3&5&7\\ \hline
+ \#D(\F_\ell)&5&5&5&10\\
+ a_\ell(D)&-2&-1&1&-2
+ \end{array}
+\]
+
+\subhead{A second way to get the same numbers}
+Consider a power series built by multiplying simple factors.
+\[
+ \begin{aligned}
+ f_{11}(q)&=q\prod_{m\ge1}(1-q^m)^2(1-q^{11m})^2\\
+ &=q\ptlabel{{}-2q^2-q^3}+2q^4\ptlabel{{}+q^5}+2q^6
+          \ptlabel{{}-2q^7}+\cdots .
+ \end{aligned}
+\]
+Look at the coefficients in positions $2,3,5,7$. They are exactly
+the four numbers in the bottom row. The agreement continues at
+\emph{every} prime other than $11$. A few counts suggest the pattern.
+The hard part is proving that every semistable curve has a
+matching modular form, whose series may look quite different.
+
+\tryit{Check $a_5(D)$ by listing $y^2+y$ and $x^3-x^2$ modulo $5$.
+Why would forgetting the point at infinity spoil the match?}
+
+\lesson{What does it mean to be modular?}
+
+Anyone can put point counts into a power series. The surprise is that
+a single function obeying stringent symmetry rules can supply them all.
+
+\subhead{Weight, level, and the vanishing constant}
+Take a complex number $\tau$ with positive imaginary part and write
+$q=e^{2\pi i\tau}$, so $|q|<1$. A \term{modular form} of weight
+two for $\Gamma_0(N)$ is a holomorphic function $f$ on this upper
+half-plane, also well behaved at specified boundary points called
+cusps. Holomorphic means complex differentiable. Its symmetry rule is
+\[
+   f\left(\frac{a\tau+b}{c\tau+d}\right)=(c\tau+d)^2 f(\tau)
+   \qquad\text{for }\;
+   \begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_0(N).
+\]
+Here $\Gamma_0(N)$ consists of integer matrices with $ad-bc=1$ and
+$N\mid c$. The exponent $2$ gives the \term{weight}. The divisibility
+condition gives the \term{level} $N$. Smaller levels dividing $N$
+impose more symmetries.
+
+The matrix with rows $(1,1)$ and $(0,1)$ gives $f(\tau+1)=f(\tau)$.
+Periodicity and regularity at infinity give a series in $q$.
+A \term{cusp form} vanishes at every cusp. At infinity that means
+the constant term is zero.
+\[
+       f(\tau)=b_1q+b_2q^2+b_3q^3+\cdots .
+\]
+Write $S_2(\Gamma_0(N))$ for the space of these cusp forms.
+
+\subhead{Match the coefficients}
+An elliptic curve $E$ over $\Q$ of conductor $N$ is \term{modular}
+if a normalized newform $f$ in this space satisfies
+\[
+       b_\ell=a_\ell(E)=\ell+1-\#E(\F_\ell)
+              \qquad\text{at every prime }\ell\nmid N.
+\]
+Normalized means $b_1=1$. A newform is a cusp form with a common
+eigenvector property for certain linear maps called Hecke operators,
+in the part of the space new at this level. For $D$ in Lesson~6,
+the product $f_{11}$ is exactly such a newform.
+
+\aside{Input \(\cdot\) Semistable modularity}{Every semistable elliptic
+curve over $\Q$ is modular. Andrew Wiles proved this with a crucial
+joint argument with Richard Taylor. By Lesson~5 the Frey curve is semistable, so it has a newform
+at level~$N$.}
+
+\tryit{Why does a form for $\Gamma_0(2)$ have to obey the symmetry
+rule for every matrix in $\Gamma_0(6)$? Give a matrix that illustrates
+the extra requirement at level $2$.}
+
+\lesson{Keep only the remainders}
+
+The level $N$ still depends on the unknown integers $a,b,c$. How
+can we get rid of those primes? The key move is to retain only part
+of the arithmetic of $E$. Recall that $p$ is the exponent in Fermat's
+equation, while $\ell$ denotes a prime at which we count points.
+
+\subhead{A finite set with a symmetry group}
+Points on an elliptic curve can be added. On the Frey model, a line
+through two points meets the cubic a third time, counting multiplicity.
+Reflect the third point across the horizontal axis to get the sum.
+Use the tangent for doubling. A vertical line gives the identity
+$\Opoint$, the point at infinity. These rules give a group, so we
+can add any number of copies of a point.
+
+\aside{Input \(\cdot\) Torsion points}{For any prime $r$, the points
+with algebraic coordinates killed by adding them to themselves $r$
+times form a two-dimensional vector space
+$E[r]\cong\F_r^2$, including $\Opoint$. In particular there are $r^2$
+such points. Choosing two basis points lets us label them by
+pairs $(u,v)$ of remainders modulo $r$.}
+
+For example, negation on the Frey model sends $(x,y)$ to $(x,-y)$.
+Every point with $y=0$ is its own negative. We can see all four points of $E[2]$ at once.
+\[
+                   \Opoint,\quad (0,0),\quad(A,0),\quad(-B,0).
+\]
+Their coordinates are rational. In general the coordinates of $E[p]$
+are algebraic numbers, meaning roots of rational polynomials.
+
+\subhead{Who moves the points?}
+Let $\GQ$ be the group of arithmetic-preserving permutations of the
+algebraic numbers that fix every rational number. Such a permutation
+acts on the coordinates of our points. It respects addition, since
+the curve and its addition law are defined over $\Q$. In a basis of
+$E[p]$ each action is an invertible two-by-two matrix. Together
+these matrices give a \term{Galois representation}
+\[
+                \rhop\colon \GQ\longrightarrow \GL_2(\F_p).
+\]
+
+\term{Input \(\cdot\) Frobenius traces.}
+At a good prime $\ell\ne p$, raising coordinates modulo $\ell$ to
+their $\ell$th powers gives the Frobenius action. The trace, or sum
+of the diagonal entries, of its matrix on the reduced $p$-torsion is
+\[
+           \tr\bigl(\rhop(\Frob_\ell)\bigr)
+                \equiv a_\ell(E)\equiv b_\ell\pmod p.
+\]
+The last equality uses modularity. The representation retains these
+remainders as well as information at bad primes.
+
+\tryit{For the curve $D$ of Lesson~6, what is the trace at $\ell=3$
+on $D[5]$? How many elements are there in $D[5]$?}

@@ -1,0 +1,61 @@
+\startpart{Reference}
+\auxpage{reading}{Quick reference}{Notation and sources}
+
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\Th{Notation}&\Th{Meaning here}&\Th{Lesson}\\
+\midrule
+$p$ & The prime exponent of the proposed solution, $p\ge5$. & \hyperref[lesson:3]{3}\\[4pt]
+$A,B,C$ & The signed powers $a^p,b^p,c^p$ with $A+B=C$. & \hyperref[lesson:3]{3}\\[4pt]
+$\ell,\F_\ell$ & A prime and its field of remainders. & \hyperref[lesson:4]{4}\\[4pt]
+$v_\ell(m)$ & The exponent of $\ell$ in a nonzero integer $m$. & \hyperref[lesson:5]{5}\\[4pt]
+$\Dmin,N$ & Minimal discriminant and conductor of a curve. & \hyperref[lesson:5]{5}\\[4pt]
+$a_\ell(E)$ & The integer $\ell+1-\#E(\F_\ell)$ at a good prime. & \hyperref[lesson:6]{6}\\[4pt]
+$q,b_m$ & The variable $e^{2\pi i\tau}$ and coefficient of $q^m$. & \hyperref[lesson:7]{7}\\[4pt]
+$S_2(\Gamma_0(N))$ & Cusp forms of weight two and level $N$. & \hyperref[lesson:7]{7}\\[4pt]
+$E[p],\rhop$ & The $p$-torsion points and the Galois action on them. & \hyperref[lesson:8]{8}\\[4pt]
+$r$ & An auxiliary prime for lifting, typically $3$ or $5$. & \hyperref[lesson:12]{12}\\
+\bottomrule
+\end{tabularx}
+
+\subhead{Where to check the argument}
+{\small
+\term{Classical descent.}
+For Lesson~2 see Keith Conrad,
+\href{https://kconrad.math.uconn.edu/ross2007/descent.pdf}{\emph{Proofs by Descent}},
+Section 3. For Lesson~14 the UC Irvine notes on
+\href{https://www.math.uci.edu/~ndonalds/math180b/6gaussian.pdf}{\emph{Gaussian Integers and Rings of Algebraic Integers}},
+Section 6.5, develop a proof using the Eisenstein integers.
+
+\term{The Frey curve and the modern proof.}
+Henri Darmon, Fred Diamond, and Richard Taylor,
+\href{https://wstein.org/edu/2011/581g/misc/Darmon-Diamond-Taylor-Fermats_Last_Theorem.pdf}{\emph{Fermat's Last Theorem}}.
+Start with the introduction. Section 2.2, especially Theorem 2.9, Proposition 2.12,
+and Theorem 2.15, explains the local and irreducibility results. Sections
+3.5--3.6 cover lifting, the three--five trick, and the deduction of
+Fermat's theorem. The authors use $\ell$ for our exponent $p$.
+
+\term{Two ways to check the numbers.}
+Compare the LMFDB entries for
+\href{https://www.lmfdb.org/EllipticCurve/Q/11/a/3}{elliptic curve 11.a3}
+and \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/}{newform 11.2.a.a}
+for Lesson~6. For the bound in Lesson~10 see the valence formula in
+Larry Rolen's \href{https://math.vanderbilt.edu/rolenl/ModularFormsLecture12.pdf}{\emph{Spaces of Modular Forms}}.
+\par}
+
+\subhead{Original papers}
+{\small
+Kenneth A. Ribet,
+\href{https://math.berkeley.edu/~ribet/Articles/invent_100.pdf}{\emph{On modular representations of
+$\Gal(\overline{\Q}/\Q)$ arising from modular forms}},
+\emph{Inventiones Mathematicae} 100 (1990), 431--476.
+
+Andrew Wiles,
+\href{https://annals.math.princeton.edu/1995/141-3/p01}{\emph{Modular elliptic curves and Fermat's Last Theorem}},
+and Richard Taylor and Andrew Wiles,
+\href{https://annals.math.princeton.edu/1995/141-3/p02}{\emph{Ring-theoretic properties of certain Hecke algebras}},
+\emph{Annals of Mathematics} 141 (1995). Read the introduction of
+the first paper for the strategy behind Lessons 12 and 13.
+\par}
+\vfill
+\hyperlink{contents}{\sffamily\bfseries\small $\leftarrow$ Return to the reading guide}

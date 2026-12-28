@@ -1,0 +1,104 @@
+\startpart{I \quad Choosing the exponent}
+\lesson{Why primes and four suffice}
+
+A counterexample at a large exponent would give counterexamples at
+smaller ones. Suppose, for instance, that $x^{30}+y^{30}=z^{30}$.
+Regard each term as a fifth power.
+\[
+              (x^6)^5+(y^6)^5=(z^6)^5 .
+\]
+The new numbers $x^6,y^6,z^6$ would still be positive integers.
+The same move works whenever $d$ divides $n$. Just put
+$X=x^{n/d}$, $Y=y^{n/d}$, $Z=z^{n/d}$ to get $X^d+Y^d=Z^d$.
+
+\subhead{A short list of cases}
+If $n$ has an odd prime divisor, take that divisor for $d$. Otherwise
+$n$ is a power of two, and because $n>2$, it is divisible by four.
+Using $d=2$ would tell us little. We already know that sums of two
+squares can be squares.
+\begin{diagram}
+\begin{tikzpicture}
+ \node[font=\sffamily\bfseries,Ink] at (0,0) {Any exponent $n>2$};
+ \draw[arrow] (0,-.34)--(0,-.54)--(-4.85,-.54)--(-4.85,-.93);
+ \draw[arrow] (0,-.34)--(0,-.93);
+ \draw[arrow] (0,-.54)--(4.85,-.54)--(4.85,-.93);
+ \foreach \x/\d/\name in
+ {-4.85/{d=4}/{Infinite descent},0/{d=3}/{Classical cubic case},4.85/{d=p\ge5}/{Frey curve}}{
+   \node[fill=Wash,text=Teal,minimum height=.67cm,minimum width=3.55cm]
+         at (\x,-1.34) {$\d$};
+   \node[note] at (\x,-2.02) {\name};}
+\end{tikzpicture}
+\end{diagram}
+We prove the case $4$ next. For $3$ we use a classical result.
+
+\aside{Input \(\cdot\) The cubic case}{No two positive cubes add
+up to a positive cube. \lessonlink{14} gives a descent proof using
+a larger number system.}
+
+\subhead{Remove common factors}
+For a prime $p\ge5$, suppose $x^p+y^p=z^p$. Divide all three
+numbers by their greatest common divisor. The equation survives
+because each term is divided by the same $p$th power. We now have
+a \term{primitive solution}.
+
+In fact, the numbers are \term{pairwise coprime}. Any prime dividing
+two of them must divide the $p$th power of the third, and hence the
+third number itself. This would contradict primitivity.
+
+Exactly one of $x,y,z$ is even. Two even entries would share a factor,
+and three odd entries are impossible because odd plus odd is even.
+We will soon use both restrictions to understand the curve.
+
+\tryit{For each of $n=12,25,32,77$, list all the divisors $d$ on
+our short list. Show explicitly how a solution at $32$ would give
+one at $4$.}
+
+\lesson{Fermat's descent for fourth powers}
+
+We will prove something stronger. Even $x^4+y^4=z^2$ has no solution
+in positive integers. A fourth power $w^4$ is a square $(w^2)^2$,
+so this includes the case we need.
+
+\subhead{Start with the smallest possible square}
+Suppose a solution exists. Choose one with $z$ as small as possible.
+If a prime divides both $x$ and $y$, its fourth power divides $z^2$.
+Dividing $x,y$ by that prime and $z$ by its square would give a smaller
+solution. Hence $\gcd(x,y)=1$.
+
+The two numbers cannot both be odd, since then $z^2$ would be $2$
+modulo $4$, whereas squares are $0$ or $1$. Take $x$ odd and $y$
+even. Then $z$ is odd and $x^2,y^2,z$ are the sides of a right
+triangle with no common factor.
+
+\subhead{Split two products}
+The integers $(z+x^2)/2$ and $(z-x^2)/2$ are coprime, since a
+common divisor divides their sum $z$ and difference $x^2$. Their
+product is $(y^2/2)^2$. When coprime positive integers multiply to
+a square, each is a square, by prime factorization. Call them $m^2$
+and $n^2$, respectively. Thus
+\[
+       x^2=m^2-n^2,\qquad y^2=2mn,\qquad z=m^2+n^2.
+\]
+Here $m,n$ are coprime and of opposite parity. Since $x^2$ is $1$
+modulo $4$, $m$ must be odd and $n$ even. Now
+$(y/2)^2=m(n/2)$, another product of coprime integers. Write
+$m=r^2$ and $n=2s^2$.
+
+\subhead{Produce a smaller square}
+Since $m^2-x^2=n^2$, we get
+\[
+           \frac{m+x}{2}\cdot\frac{m-x}{2}
+                    =\frac{n^2}{4}=s^4 .
+\]
+These factors are positive integers and coprime, because
+$\gcd(m,x)=1$ follows from $\gcd(m,n)=1$. Both factors must be
+fourth powers, say $u^4,v^4$. Adding them gives
+\[
+                  u^4+v^4=m=r^2,\qquad 0<r<z.
+\]
+This contradicts the choice of $z$. A proposed solution would always
+produce a smaller one. This is \term{infinite descent}.\proofend
+
+\tryit{Why is it useful to prove the stronger statement with $z^2$?
+In the descent, what would we still have to show about $r$ to obtain
+a smaller solution with a fourth power on the right?}
