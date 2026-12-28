@@ -1,5 +1,6 @@
 # Tutorials
 
+Read the [tutorials on ai.perng.com](https://ai.perng.com/tutorials/).
 Each tutorial has its own folder with a PDF to read and the source files to edit.
 
 ## Catalog
@@ -30,5 +31,27 @@ build. Temporary files stay in the tutorial's `.build/` folder.
 1. Create a folder with a short name such as `graph-theory/`.
 2. Keep the source and figures together in that folder. For LaTeX, use
    `main.tex` as the entry point so Make can find it automatically.
-3. Build and review the PDF, then add a row to the catalog and commit the
-   source and PDF together.
+3. Build and review the PDF. Name it after the folder, for example
+   `graph-theory/graph-theory.pdf`. Use lowercase letters, digits, and
+   hyphens in folder names.
+4. Add a row to the catalog and commit the source and PDF together.
+   Pushing the PDF to `main` publishes it automatically.
+
+## Publishing
+
+The host checks public `main` every ten minutes. It copies new and changed
+tutorial PDFs and writes the [HTML index](https://ai.perng.com/tutorials/)
+last. A tutorial with no entry in [site/catalog.json](site/catalog.json)
+uses the PDF title and subject. Add an optional title, description, and
+lesson count there for a shorter listing. Page counts come from the PDFs.
+
+To preview the site, run `python3 site/build.py .build/preview` with Python
+3.10 or newer and Poppler's `pdfinfo` installed. Use an empty destination.
+The output includes a local `site.txt` for manual syncs. Leave that control
+file out of the public directory.
+
+The scheduled publisher runs a private copy of `site/refresh.py`,
+`site/build.py`, and `site/index.template.html` on the host. It reads only
+catalog data and matching PDFs from GitHub. Changes to the publisher or
+its template require a separate host update. No server credentials are
+needed in GitHub. Existing files are never deleted by a refresh.

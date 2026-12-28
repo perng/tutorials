@@ -1,0 +1,17 @@
+{
+  "type-theories": {
+    "title": "Type Theories",
+    "lessons": 16,
+    "description": "How can a proof double as a program? Explore the Curry–Howard correspondence, dependent types, and homotopy type theory."
+  },
+  "galois-theory": {
+    "title": "The Quintic",
+    "lessons": 21,
+    "description": "Start with the symmetries of a triangle and discover why there’s no general formula by radicals for fifth-degree equations."
+  },
+  "fermats-last-theorem": {
+    "title": "Fermat’s Last Theorem",
+    "lessons": 14,
+    "description": "Follow a hypothetical counterexample from the Frey curve to the contradiction at the heart of Wiles’s proof."
+  }
+}
