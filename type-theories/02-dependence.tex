@@ -1,59 +1,333 @@
 \startpart{II \quad Dependent types}
-\lesson{Types that depend on a value}
+\lesson[1 of 5]{What is a fiber?}
 
-Imagine a ticket office with two routes. Route $\ff$ has two seats,
-numbered $0,1$. Route $\ttt$ has three, numbered $0,1,2$. A seat
-number is valid only relative to a route. The expression $B(x)$
-denotes the type of valid seats on route $x:\Two$.
+\emph{Can I book seat 2?} The ticket clerk needs one more piece of
+information. Which route are you taking?
 
-\subhead{One ticket or a whole policy?}
-A \term{type family} assigns a type $B(x)$ to each $x:A$. We call
-$B(x)$ the \emph{fiber} over $x$. Dependent type theory lets such a
-term $x$ occur inside a type. Consider these two ways to use the
-same family.
+Use the two bits $\ff$ and $\ttt$ from Lesson~1 as names for two routes.
+Route $\ff$ has seats $0$ and $1$. Route $\ttt$ has seats $0$, $1$ and
+$2$. So the clerk can book seat $2$ only on route $\ttt$.
+
+\subhead{A rule that gives you a type}
+Write $A\defeq\Two$ for the type of routes. Let $B$ be the rule that
+takes a route and gives the \emph{type of all valid seats on that route}.
+Such a rule is called a \term{type family} over $A$. Here is the whole
+family, with each seat type drawn as a box.
+
 \begin{diagram}
-\begin{tikzpicture}[x=1cm,y=.83cm]
-\foreach \shift/\captext in {0/{One ticket},7.6/{One choice per route}}{
- \begin{scope}[xshift=\shift cm]
- \node[note,font=\sffamily\bfseries] at (2.65,3.75) {\captext};
- \foreach \xx/\lab/\m in {1.55/\ff/1,3.75/\ttt/2}{
-  \draw[Hair,line width=1.1pt] (\xx,.36)--(\xx,{\m+1});
-  \node at (\xx,-.13) {$\lab$};
-  \foreach \j in {0,...,\m}
-    \node[point,fill=white,draw=Hair] at (\xx,{\j+1}) {$\j$};
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[note] at (0,1.1) {Route $x$};
+ \node[note] at (5.05,1.1) {Seat type $B(x)$};
+ \node[note] at (10.6,1.1) {One possible seat $b$};
+ \foreach \y/\rt/\last/\chosen in {0/\ff/1/1,-1.6/\ttt/2/2}{
+  \node[point] (route) at (0,\y) {$\rt$};
+  \draw[arrow] (route.east)--(2.17,\y) node[midway,above,Ink] {$B$};
+  \draw[Teal,fill=Wash,rounded corners=6pt] (2.32,\y-.59) rectangle (7.75,\y+.59);
+  \node[Ink] at (3.32,\y) {$B(\rt)$};
+  \foreach \j in {0,...,\last}{
+   \node[point,draw=Teal,fill=white] at (4.71+1.16*\j,\y) {$\j$};}
+  \node[point,draw=Rust,fill=Rust,text=white] at (4.71+1.16*\chosen,\y) {$\chosen$};
+  \node[Ink] at (10.6,\y) {$\textcolor{Rust}{\mathbf{\chosen}}:B(\rt)$};
  }
- \draw[Hair] (.45,.35)--(4.85,.35);
- \end{scope}}
-\node[point,fill=Teal,text=white] at (3.75,3) {$2$};
-\draw[Rust,line width=1.2pt,densely dashed] (9.15,2)--(11.35,1);
-\node[point,fill=Teal,text=white] at (9.15,2) {$1$};
-\node[point,fill=Teal,text=white] at (11.35,1) {$0$};
-\node[note] at (2.65,-.89) {$\pair{\ttt}{2}$ is one of $2+3=5$ pairs.};
-\node[note] at (10.25,-.89) {$s(\ff)=1,\ s(\ttt)=0$ is one of $2\cdot3=6$ policies.};
 \end{tikzpicture}
 \end{diagram}
-A \term{dependent sum} $\smt{x:A}B(x)$ contains pairs $\pair{x}{b}$
-with $x:A$ and $b:B(x)$. Think of the disjoint union of the fibers.
-From $z$ in this sum, we recover $\pi_1z:A$ and
-$\pi_2z:B(\pi_1z)$. The type of the second projection mentions the first.
 
-A \term{dependent product} $\pdt{x:A}B(x)$ contains functions $s$
-that give $s(x):B(x)$ for every $x:A$. To define one, take an arbitrary
-$x:A$, construct $b(x):B(x)$, and write $\lam{x}b(x)$. Such a
-function is also called a \emph{section} of the family.
+\aside{The fiber over $x$}{Fix a route $x$. The whole box for that
+route is the \term{fiber} $B(x)$. A term $b:B(x)$ is one seat in that
+box. The colored dots show two possible choices. Erase the coloring
+and the family $B$ stays exactly the same.}
 
-\subhead{Where ordinary pairs and functions fit}
-If every fiber is a fixed type $C$, the sum gives $A\times C$ and the
-product gives $A\to C$. For finite sets of sizes $m$ and $n$, these
-have $mn$ and $n^m$ elements. Both counts come from the same picture.
+\subhead{Read the notation one piece at a time}
+If you have seen an indexed family of sets $(B_x)_{x\in A}$, read
+$B(x)$ much as you would read $B_x$. We use braces below to list the
+available seat labels. Each numeral stands for a seat in the indicated
+type, just as a seat number on a ticket gets its meaning from the route.
 
-\aside{Reading the symbols}{For $\Sigma$ choose one route and a
-seat on it. For $\Pi$ give a seat on each route. In these expressions
-the symbols form types. Counting their elements explains the names
-\emph{sum} and \emph{product}.}
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+\Th{Expression} & \Th{Question it answers} & \Th{On the second route}\\
+\midrule
+$x:A$ & Which route have we fixed? & $x=\ttt$\\[4pt]
+$B(x)$ & Which seats are available? & $B(\ttt)$ has labels $\{0,1,2\}$.\\[4pt]
+$b:B(x)$ & Which one have we picked? & $2:B(\ttt)$\\
+\bottomrule
+\end{tabularx}
 
-\tryit{Add a third route with no seats. How many tickets and how many
-policies remain? Explain what goes wrong when you try to build a policy.}
+In the language of \hyperref[lesson:1]{Lesson~1}, we write
+$x:A\vdash B(x)\tp$. This says that once we have a route $x$, we
+can form its seat type. We can do that before anyone chooses a seat.
+
+Suppose the clerk changes the route to $\ff$. Substitute $\ff$ for
+$x$ in $b:B(x)$. Now we need $b:B(\ff)$. Seat $1$ works. Seat $2$
+fails the check. This is the \term{dependence} in dependent type
+theory. Substituting a value for $x$ changes the type we check $b$
+against.
+
+\vfill
+\tagline{Check yourself}\enspace Does $B(\ttt)$ mean the number $3$?
+\par
+No. The number $3$ counts the seats. $B(\ttt)$ is the type of seats
+we counted. A passenger may choose seat $2$, but there is no seat $3$.
+
+\lessonpage{fiber:map}{2 of 5}{Why call it a fiber?}
+
+There is a familiar way to recover the two boxes from the previous
+page. Imagine the ticket office gives you a pile containing one copy
+of every possible ticket. Sort the tickets by route. Each pile you
+make is a fiber.
+
+\subhead{The set theory behind the picture}
+Write $E$ for the set of tickets. A ticket has two entries,
+$\pair{x}{b}$, giving its route and seat. Consider the function
+$p:E\to A$ that reads only the route.
+\[
+  p(\pair{x}{b})=x
+  \qquad\text{so, for example,}\qquad p(\pair{\ttt}{2})=\ttt .
+\]
+Each ticket below sits above the route to which $p$ sends it.
+
+\begin{diagram}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[note,anchor=east] at (-2.32,2.88) {Tickets in $E$};
+ \node[note,anchor=east] at (-2.32,0) {Routes in $A$};
+ \foreach \xx/\route/\m/\col in {0/\ff/1/Teal,6.65/\ttt/2/Rust}{
+   \pgfmathsetmacro{\w}{1.05+.95*\m}
+   \draw[\col,fill=\col!6!white,rounded corners=6pt] (\xx-\w,2.35) rectangle (\xx+\w,3.41);
+   \node[point,draw=\col,fill=\col!7!white] (r) at (\xx,0) {$\route$};
+   \foreach \j in {0,...,\m}{
+      \pgfmathsetmacro{\pos}{\xx+1.9*(\j-.5*\m)}
+      \node[draw=\col!55,fill=white,rounded corners=2pt,minimum width=1.44cm,
+         minimum height=.69cm,text=Ink] at (\pos,2.88) {$\pair{\route}{\j}$};
+      \draw[arrow,\col] (\pos,2.32)--(r);
+   }
+   \node[note,text=\col] at (\xx,3.86) {Fiber of $p$ over $\route$};
+ }
+ \node[note,align=center] at (3.06,1.28) {$p$ forgets\\the seat.};
+\end{tikzpicture}
+\end{diagram}
+
+\subhead{Now read the arrows backwards}
+Fix a route, say $\ttt$. Which tickets land there? In set theory
+the \term{fiber of $p$ over $\ttt$} is the inverse image of the
+singleton $\{\ttt\}$.
+\[
+ \begin{aligned}
+ p^{-1}(\{\ttt\})
+    &=\{z\in E:p(z)=\ttt\}\\
+    &=\{\pair{\ttt}{0},\pair{\ttt}{1},\pair{\ttt}{2}\}.
+ \end{aligned}
+\]
+Here $p^{-1}$ asks for \emph{all} the inputs giving this output.
+It works even though $p$ has no inverse function.
+
+\subhead{Why can we call the seat type a fiber too?}
+Every ticket in the right pile starts with $\ttt$. Once we know the
+pile, that first entry tells us nothing new. Cross it out to recover
+the seat. To go back, put the fixed route in front of the seat.
+\[
+    \pair{\ttt}{0}\longleftrightarrow 0
+   \qquad \pair{\ttt}{1}\longleftrightarrow 1
+   \qquad \pair{\ttt}{2}\longleftrightarrow 2
+\]
+These operations undo each other. The tickets over $\ttt$ therefore
+correspond one for one to the seats of $B(\ttt)$. The same argument
+works over any $x$.
+
+\vfill
+\aside{Keep the two rules straight}{$B$ takes a route and gives its
+seat type. The map $p$ takes a ticket and gives its route. The word
+\emph{fiber} connects these two descriptions of the same choices.}
+
+\lessonpage{fiber:sum}{3 of 5}{One ticket is a dependent pair}
+
+A customer wants \emph{one} ticket. First choose a route. That
+determines which seats you can choose next. The type that records
+both choices is called a \term{dependent sum}, or \term{Sigma type}.
+\[
+   E\defeq\smt{x:A}B(x).
+\]
+Read this from left to right. The part $x:A$ introduces a name for
+the first choice. The $x$ in $B(x)$ refers to that very choice.
+If $a:A$ and $b:B(a)$, we can form $\pair{a}{b}:E$.
+
+\subhead{Build a ticket}
+Suppose you want seat $2$ on route $\ttt$. To check the pair, put
+the chosen route into the type of its second entry.
+\begin{diagram}
+\begin{tikzpicture}
+ \node[fill=Wash,rounded corners=4pt,inner sep=7pt,minimum width=3.7cm,align=center] (a) at (0,0)
+  {\sffamily\small Choose a route\\[4pt]$\ttt:A$};
+ \node[fill=Wash,rounded corners=4pt,inner sep=7pt,minimum width=3.9cm,align=center] (b) at (5.15,0)
+  {\sffamily\small Check the seat\\[4pt]$2:B(\ttt)$};
+ \node[fill=Wash,rounded corners=4pt,inner sep=7pt,minimum width=3.7cm,align=center] (c) at (10.3,0)
+  {\sffamily\small Form the pair\\[4pt]$\pair{\ttt}{2}:E$};
+ \draw[arrow] (a)--(b);
+ \draw[arrow] (b)--(c);
+\end{tikzpicture}
+\end{diagram}
+
+Try changing just the first entry to $\ff$. The middle check now
+asks for seat $2$ in $B(\ff)$, which has only $0$ and $1$. That is
+why $\pair{\ff}{2}$ fails to form a ticket.
+
+\subhead{Why a sum?}
+List the possibilities by first entry. Each row comes from one fiber.
+\[
+ \begin{array}{c@{\qquad}lll}
+  \text{Route }\ff &\pair{\ff}{0}&\pair{\ff}{1}&\\[3pt]
+  \text{Route }\ttt&\pair{\ttt}{0}&\pair{\ttt}{1}&\pair{\ttt}{2}
+ \end{array}
+\]
+We add the row sizes to get $2+3=5$ tickets. The two tickets labeled
+$0$ stay distinct because they have different routes. This is why a
+set theorist calls the construction a \emph{disjoint union}.
+
+An ordinary pair type $A\times C$ would allow every seat in the same
+type $C$ on both routes. If $C$ had labels $0,1,2$, it would allow
+all six pairs, including the impossible ticket $\pair{\ff}{2}$.
+
+\subhead{Take a ticket apart}
+Given an unknown ticket $z:E$, what type should we give its seat?
+Use the first projection from Lesson~2 to read the route.
+\[
+       \pi_1 z:A
+       \qquad\qquad
+       \pi_2 z:B(\pi_1 z).
+\]
+The first projection is the map $p$ on the previous page. Read the
+second judgment as \emph{the seat on $z$ is valid for the route on $z$}.
+
+\vfill
+\aside{Trace the substitution}{Take $z=\pair{\ttt}{2}$. Its route
+$\pi_1z$ reduces to $\ttt$, so the expected type $B(\pi_1z)$ reduces
+to $B(\ttt)$. Its seat $\pi_2z$ reduces to $2$, exactly the value we
+checked when we built the ticket.}
+
+\lessonpage{fiber:product}{4 of 5}{One rule for every route}
+
+Now the clerk wants a policy that assigns a seat to \emph{every}
+route. A passenger will supply the route later.
+
+The type of all such policies is a \term{dependent product}, or
+\term{Pi type}. A term $s$ of this type is a dependent function.
+\[
+    s:\pdt{x:A} B(x)
+    \qquad\text{means that for each }x:A,\quad s(x):B(x).
+\]
+Notice the two jobs. $B(x)$ specifies the allowed answers. $s(x)$
+gives one of those answers. In general, if we can construct
+$b(x):B(x)$ for an arbitrary $x:A$, we can use the lambda notation
+of Lesson~2 to write the whole function as $\lam{x}b(x)$.
+
+\subhead{Build a policy and run it}
+The rule \emph{choose the last seat} gives a valid policy. Define
+$s$ by cases and check the output type separately in each case.
+\[
+  \begin{array}{c@{\qquad}c@{\qquad}l}
+   \text{\Th{Input}}&\text{\Th{Rule}}&\text{\Th{Check}}\\[3pt]
+   \ff & s(\ff)\defeq 1 & 1:B(\ff)\\[3pt]
+   \ttt & s(\ttt)\defeq 2 & 2:B(\ttt)
+  \end{array}
+\]
+The rule \emph{always return seat $2$} gives the same answer on route
+$\ttt$, but fails on $\ff$. A policy has to pass both checks.
+
+\subhead{Why a product?}
+Record a policy as a row of two answers $[s(\ff),s(\ttt)]$. Each
+choice for the first answer can be combined with \emph{any} choice for
+the second. Here are all six possible records.
+
+\begin{diagram}
+\begin{tikzpicture}[x=2.14cm,y=.83cm]
+ \node[note] at (2,1.67) {Seat on route $\ttt$};
+ \node[note,anchor=east] at (-.46,-.5) {Seat on route $\ff$};
+ \foreach \c in {0,1,2}{
+  \node[Ink] at (1+\c,.88) {$\c$};
+  \foreach \r in {0,1}{
+   \node[draw=Hair,fill=Wash,rounded corners=2pt,minimum width=1.89cm,minimum height=.69cm]
+    at (1+\c,-\r) {$[\r,\c]$};}}
+ \foreach \r in {0,1}{\node[Ink] at (.13,-\r) {$\r$};}
+ \node[fill=Teal,text=white,rounded corners=2pt,minimum width=1.89cm,minimum height=.69cm]
+   (chosen) at (3,-1) {$[1,2]$};
+ \node[note,anchor=west,align=left] (last) at (4.03,-1) {Last seat\\on each route};
+ \draw[arrow] (last.west)--(chosen.east);
+\end{tikzpicture}
+\end{diagram}
+
+Thus $2\cdot3=6$ policies. The highlighted $[1,2]$ describes how
+to answer \emph{two} different questions. The ticket $\pair{\ttt}{2}$
+on the previous page records one route and one seat.
+
+\subhead{Why the word section?}
+Use a policy to issue a ticket for any requested route. The function
+$u\defeq\lam{x}\pair{x}{s(x)}$ has type $A\to E$. Reading the route
+back always gives $p(u(x))=x$. A function with this property is called
+a \term{section} of $p$. We also call $s$ a section of the family
+because it picks one point in every fiber.
+
+\vfill
+\aside{Read the symbols as types}{$\Sigma$ builds the type of tickets.
+$\Pi$ builds the type of policies. Counting their members gives $5$ and $6$.}
+
+\lessonpage{fiber:strings}{5 of 5}{From tickets to strings}
+
+Here is a way to recognize a family in a new problem. Ask
+\emph{what must I know before I can say which answers are allowed?}
+
+Suppose a computer requests a string of exactly $n$ bits. The input
+is now a length $n:\N$. Let $W(n)$ be the type of all bit strings
+of length $n$. Write the bits as $\mathtt 0$ and $\mathtt 1$, and use
+$\varepsilon$ for the empty string.
+
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}llYl@{}}
+\toprule
+\Th{Length}&\Th{Fiber}&\Th{All strings in the fiber}&\Th{One choice $s(n)$}\\
+\midrule
+$0$ & $W(0)$ & $\varepsilon$ & $\varepsilon$\\[3pt]
+$1$ & $W(1)$ & $\mathtt{0},\ \mathtt{1}$ & $\mathtt{0}$\\[3pt]
+$2$ & $W(2)$ & $\mathtt{00},\ \mathtt{01},\ \mathtt{10},\ \mathtt{11}$ & $\mathtt{00}$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+Look at row $2$. The string $\mathtt{01}$ has type $W(2)$.
+The string $\mathtt{1}$ would fail the length check even though both
+strings end in the same bit.
+
+\subhead{Who gets to choose the length?}
+\term{I choose it.} To give a term of $\smt{n:\N}W(n)$, I can send
+$\pair{2}{\mathtt{01}}$. You can read back both the length and a
+string of that length. This is the analogue of one ticket.
+
+\term{You choose it.} To give a term of $\pdt{n:\N}W(n)$, I must
+accept any length you request. One rule is to start with the empty
+string and append a zero $n$ times. This defines the function $s$
+in the last column. Even $s(0)$ works. An empty string is one
+perfectly good answer, so its fiber $W(0)$ is inhabited.
+
+\subhead{What if all the fibers are the same type?}
+Suppose $B(x)$ is always a fixed type $C$. If our finite sets $A$
+and $C$ have $m$ and $k$ elements, respectively, we recover two
+familiar constructions from Lesson~2.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+\Th{With a fixed fiber}&\Th{Familiar type}&\Th{Number of possibilities}\\
+\midrule
+$\smt{x:A}C$ & $A\times C$ & $m\cdot k$ pairs, $k$ per input.\\[4pt]
+$\pdt{x:A}C$ & $A\to C$ & $k^m$ functions, $k$ choices at each input.\\
+\bottomrule
+\end{tabularx}
+
+\aside{Next, replace strings with proofs}{If $P(x)$ is the type
+of proofs of a claim about $x$, a pair gives one $x$ and its proof.
+A function supplies a proof for every $x$. These are the two
+quantifiers in \hyperref[lesson:6]{Lesson~6}.}
+
+\tryit{Enlarge the type of routes to include a third route $r$ with no seats.
+What is $B(r)$? How does it differ from $W(0)$? How many tickets and
+policies are possible now? Explain the counts.}
 
 \lesson{Quantifiers and witnesses}
 
